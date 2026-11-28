@@ -78,5 +78,7 @@ static_assert(static_cast<long long>(QStyle::SP_DialogRetryButton) == 75LL, "QSt
 static_assert(static_cast<long long>(QStyle::SP_DialogIgnoreButton) == 76LL, "QStyle::SP_DialogIgnoreButton");
 static_assert(static_cast<long long>(QStyle::SP_RestoreDefaultsButton) == 77LL, "QStyle::SP_RestoreDefaultsButton");
 static_assert(static_cast<long long>(QStyle::SP_TabCloseButton) == 78LL, "QStyle::SP_TabCloseButton");
+#if QT_VERSION < QT_VERSION_CHECK(6, 12, 0)
 static_assert(static_cast<long long>(QStyle::NStandardPixmap) == 79LL, "QStyle::NStandardPixmap");
+#endif
 static_assert(static_cast<long long>(QStyle::SP_CustomBase) == 4026531840LL, "QStyle::SP_CustomBase");

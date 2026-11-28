@@ -20,13 +20,14 @@ sources:
 For enums too long to hand-copy (`QEvent\Type` 176 cases, `Qt\WidgetAttribute` 103).[^gen]
 
 ```bash
-php scripts/gen-enum.php <header> <C++ enum> <C++ scope> <PHP enum> [strip-prefix] [--since=<major>.<minor>:<Name>,…]
+php scripts/gen-enum.php <header> <C++ enum> <C++ scope> <PHP enum> [strip-prefix] [--since=<major>.<minor>:<Name>,…] [--until=<major>.<minor>:<Name>,…]
 php scripts/gen-enum.php $QT/QtCore/qcoreevent.h Type QEvent 'QEvent\Type' \
   --since=6.6:DevicePixelRatioChange --since=6.7:ChildWindowAdded,ChildWindowRemoved,ParentWindowAboutToChange,ParentWindowChange
 php scripts/gen-enum.php $QT/QtCore/qnamespace.h WidgetAttribute Qt 'Qt\WidgetAttribute' WA_
 php scripts/gen-enum.php $QT/QtCore/qnamespace.h ItemDataRole Qt 'Qt\ItemDataRole' \
   --since=6.10:RangeModelDataRole,StandardItemFlagsRole,FileInfoRole --since=6.11:RangeModelAdapterRole
 php scripts/gen-enum.php $QT/QtCore/qnamespace.h Key Qt 'Qt\Key' Key_ --since=6.7:Key_micro --since=6.10:Key_Keyboard
+php scripts/gen-enum.php $QT/QtWidgets/qstyle.h StandardPixmap QStyle 'QStyle\StandardPixmap' SP_ --until=6.12:NStandardPixmap
 ```
 
 Output:
@@ -43,6 +44,7 @@ Rules the generator applies:
 * Preprocessor follows a default Qt build: `#ifndef` / `#if` blocks kept, `#ifdef` blocks skipped, `#else` flips.
 * `Q_DECL_ENUMERATOR_DEPRECATED` names kept; the macro and its message (which may hold a comma, as `Key_mu`'s does) are dropped before the body is split.
 * `--since` wraps the named checks in `#if QT_VERSION >= QT_VERSION_CHECK(major, minor, 0)`: values newer than the floor (Qt 6.4) are proven on a Qt that has them, skipped on one that does not. Repeat per version.
+* `--until` wraps the named checks in `#if QT_VERSION < QT_VERSION_CHECK(major, minor, 0)`: values that Qt changes in that version, proven on a Qt before it and skipped on that Qt and later. A count such as `NStandardPixmap` grows when Qt adds members.
 
 Guards in force (`QEvent_Type.inc`, generated from Qt 6.8.2's `qcoreevent.h`; Qt 6.11 adds nothing the stub carries):
 
@@ -58,6 +60,12 @@ Guards in force (`QEvent_Type.inc`, generated from Qt 6.8.2's `qcoreevent.h`; Qt
 | `Key_micro` (6.4 spells 0xb5 `Key_mu`) | 6.7 |
 | `Key_Keyboard`, `RangeModelDataRole`, `StandardItemFlagsRole`, `FileInfoRole` | 6.10 |
 | `RangeModelAdapterRole` | 6.11 |
+
+`QStyle_StandardPixmap.inc` was generated from Qt 6.11.2's `qstyle.h`. Qt 6.12.0 adds `SP_TabScrollLeftButton`, `SP_TabScrollRightButton`, `SP_TabScrollUpButton` and `SP_TabScrollDownButton` (79–82), and `NStandardPixmap` goes from 79 to 83. The four are not in the stub until the development Qt is 6.12 (0.11.4):
+
+| Enumerator | Until |
+|---|---|
+| `NStandardPixmap` | 6.12 |
 
 A whole enum newer than the floor has its stub enum under `#if QT_VERSION >= QT_VERSION_CHECK(…)` and its `.inc` included under the same guard: `QIcon\ThemeIcon` (6.7; `QIcon_ThemeIcon.inc` from Qt 6.11.2's `qicon.h`, identical in 6.7.0 and 6.8.2). `Qt_CursorShape.inc` and `QLineEdit_ActionPosition.inc` are from Qt 6.11.2; both enums are the same on the floor.
 
