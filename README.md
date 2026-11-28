@@ -99,7 +99,7 @@ $ php --ri qt
 qt
 
 qt support => enabled
-Version => 0.11.2
+Version => 0.11.3
 Qt => 6.11.2 (built 6.11.2)
 ```
 
