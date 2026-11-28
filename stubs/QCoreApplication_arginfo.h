@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: ef4cc6151c27fbe0cf5460994a07984aa4b7cb2b */
+ * Stub hash: 5e1339f9c2fa0f551af8e4cc0edc1737f9b829f0 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QCoreApplication___construct, 0, 0, 2)
 	ZEND_ARG_TYPE_INFO(1, argc, IS_LONG, 0)
@@ -99,6 +99,15 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_QApplication_activeModalWidget arginfo_class_QApplication_focusWidget
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QApplication_setStyle, 0, 1, QStyle, 1)
+	ZEND_ARG_TYPE_INFO(0, style, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QApplication_setPalette, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, palette, QPalette, 0)
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, className, IS_STRING, 1, "null")
+ZEND_END_ARG_INFO()
+
 ZEND_METHOD(QCoreApplication, __construct);
 ZEND_METHOD(QCoreApplication, instance);
 ZEND_METHOD(QCoreApplication, sendEvent);
@@ -129,6 +138,8 @@ ZEND_METHOD(QApplication, __construct);
 ZEND_METHOD(QApplication, widgetAt);
 ZEND_METHOD(QApplication, focusWidget);
 ZEND_METHOD(QApplication, activeModalWidget);
+ZEND_METHOD(QApplication, setStyle);
+ZEND_METHOD(QApplication, setPalette);
 
 static const zend_function_entry class_QCoreApplication_methods[] = {
 	ZEND_ME(QCoreApplication, __construct, arginfo_class_QCoreApplication___construct, ZEND_ACC_PUBLIC)
@@ -169,6 +180,8 @@ static const zend_function_entry class_QApplication_methods[] = {
 	ZEND_ME(QApplication, widgetAt, arginfo_class_QApplication_widgetAt, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(QApplication, focusWidget, arginfo_class_QApplication_focusWidget, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(QApplication, activeModalWidget, arginfo_class_QApplication_activeModalWidget, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(QApplication, setStyle, arginfo_class_QApplication_setStyle, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(QApplication, setPalette, arginfo_class_QApplication_setPalette, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_FE_END
 };
 

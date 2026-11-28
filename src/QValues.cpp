@@ -20,6 +20,7 @@ static_assert(QKeySequence::NativeText == 0 && QKeySequence::PortableText == 1,
 zend_class_entry *phpqt_ce_QPoint;
 zend_class_entry *phpqt_ce_QPointF;
 zend_class_entry *phpqt_ce_QSize;
+zend_class_entry *phpqt_ce_QSizeF;
 zend_class_entry *phpqt_ce_QRect;
 zend_class_entry *phpqt_ce_QRectF;
 zend_class_entry *phpqt_ce_QDate;
@@ -59,6 +60,8 @@ void phpqt_register_QValues()
 	phpqt_value_setup(phpqt_ce_QPointF);
 	phpqt_ce_QSize = register_class_QSize();
 	phpqt_value_setup(phpqt_ce_QSize);
+	phpqt_ce_QSizeF = register_class_QSizeF();
+	phpqt_value_setup(phpqt_ce_QSizeF);
 	phpqt_ce_QRect = register_class_QRect();
 	phpqt_value_setup(phpqt_ce_QRect);
 	phpqt_ce_QRectF = register_class_QRectF();
@@ -220,6 +223,26 @@ PHPQT_VALUE_INT(QRect, y)
 PHPQT_VALUE_INT(QRect, width)
 PHPQT_VALUE_INT(QRect, height)
 PHPQT_VALUE_BOOL(QRect, isValid)
+
+ZEND_METHOD(QSizeF, __construct)
+{
+	double w;
+	double h;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_DOUBLE(w)
+		Z_PARAM_DOUBLE(h)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!phpqt_value_fresh(Z_OBJ_P(ZEND_THIS))) {
+		RETURN_THROWS();
+	}
+	phpqt_construct_value(Z_OBJ_P(ZEND_THIS), new QSizeF(w, h));
+}
+
+PHPQT_VALUE_FLOAT(QSizeF, width)
+PHPQT_VALUE_FLOAT(QSizeF, height)
+PHPQT_VALUE_BOOL(QSizeF, isValid)
 
 ZEND_METHOD(QRectF, __construct)
 {

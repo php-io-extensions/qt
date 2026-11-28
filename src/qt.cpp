@@ -47,6 +47,7 @@ static_assert(int(Qt::ColorScheme::Unknown) == 0 && int(Qt::ColorScheme::Light) 
 #include "checks/Qt_WidgetAttribute.inc"
 #include "checks/Qt_AlignmentFlag.inc"
 #include "checks/QStyle_SubElement.inc"
+#include "checks/QStyle_StandardPixmap.inc"
 #include "checks/QKeySequence_StandardKey.inc"
 #include "checks/QInputMethodEvent_AttributeType.inc"
 #include "checks/Qt_TextInteractionFlag.inc"
@@ -68,6 +69,7 @@ static_assert(int(Qt::ColorScheme::Unknown) == 0 && int(Qt::ColorScheme::Light) 
 #include "checks/Qt_ImageConversionFlag.inc"
 #include "checks/Qt_BrushStyle.inc"
 #include "checks/QPalette_ColorRole.inc"
+#include "checks/QPalette_ColorGroup.inc"
 #include "checks/Qt_ConnectionType.inc"
 #include "checks/Qt_ApplicationAttribute.inc"
 #include "checks/Qt_ItemDataRole.inc"
@@ -136,6 +138,7 @@ zend_class_entry *phpqt_ce_QSizePolicy_Policy;
 zend_class_entry *phpqt_ce_QLayout;
 zend_class_entry *phpqt_ce_QStyle;
 zend_class_entry *phpqt_ce_QStyle_SubElement;
+zend_class_entry *phpqt_ce_QStyle_StandardPixmap;
 zend_class_entry *phpqt_ce_QStyleOption;
 zend_class_entry *phpqt_ce_QStyleOptionButton;
 zend_class_entry *phpqt_ce_QBoxLayout;
@@ -165,6 +168,7 @@ zend_class_entry *phpqt_ce_QColor;
 zend_class_entry *phpqt_ce_QBrush;
 zend_class_entry *phpqt_ce_QPalette;
 zend_class_entry *phpqt_ce_QPalette_ColorRole;
+zend_class_entry *phpqt_ce_QPalette_ColorGroup;
 zend_class_entry *phpqt_ce_QTextFormat;
 zend_class_entry *phpqt_ce_QTextCharFormat;
 zend_class_entry *phpqt_ce_QTextCursor;
@@ -207,6 +211,10 @@ zend_class_entry *phpqt_ce_QUrl;
 zend_class_entry *phpqt_ce_QAudioOutput;
 zend_class_entry *phpqt_ce_QMediaPlayer;
 zend_class_entry *phpqt_ce_QVideoWidget;
+zend_class_entry *phpqt_ce_QGraphicsVideoItem;
+zend_class_entry *phpqt_ce_QGraphicsObject;
+zend_class_entry *phpqt_ce_QGraphicsScene;
+zend_class_entry *phpqt_ce_QGraphicsView;
 zend_class_entry *phpqt_ce_QWebEngineView;
 zend_class_entry *phpqt_ce_QWebEnginePage;
 zend_class_entry *phpqt_ce_QWebEngineLoadingInfo;
@@ -339,6 +347,8 @@ PHP_MINIT_FUNCTION(qt)
 	phpqt_register_QItemView();
 	/* After QItemView: QPaintDelegate extends QStyledItemDelegate. */
 	phpqt_register_QtGlue();
+	/* Before QMultimedia: QGraphicsVideoItem extends QGraphicsObject. */
+	phpqt_register_QGraphicsView();
 	phpqt_register_QMultimedia();
 	phpqt_register_QWebEngine();
 	phpqt_register_QInputEvents();

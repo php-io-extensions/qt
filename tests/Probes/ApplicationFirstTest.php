@@ -42,6 +42,12 @@ it('refuses the call before an application, which Qt dies on without the refusal
         '$bytes = new QByteArray(str_repeat("\0", 4), 4); QPixmap::fromImage(new QImage($bytes->pointer(), 1, 1, 4, QImage\Format::RGB32)); return "built";',
         PROBE_SIGABRT],
     // Site qguiapp-web-engine-console-page: Qt WebEngine qFatals with no QGuiApplication (it reaches QFontDatabase).
-    'a console page' => ['qguiapp-web-engine-console-page', 'new QWebEngineConsolePage(fn () => null); return "built";', PROBE_SIGABRT],
+    // Qt 6.4.2 segfaults in libQt6WebEngineCore before that qFatal.
+    'a console page' => ['qguiapp-web-engine-console-page', 'new QWebEngineConsolePage(fn () => null); return "built";',
+        str_starts_with(qVersion(), '6.4.') ? PROBE_SIGSEGV : PROBE_SIGABRT],
+    // Site qapp-graphics-view: QGraphicsView goes through phpqt_construct_widget's qapp-widget check.
+    'a graphics view' => ['qapp-widget', 'new QGraphicsView(); return "built";', PROBE_SIGABRT],
+    // Site qapp-graphics-scene: the scene dereferences the missing application.
+    'a graphics scene' => ['qapp-graphics-scene', 'new QGraphicsScene(); return "built";', PROBE_SIGSEGV],
     'a Vulkan instance created' => ['qguiapp-vulkan-create', '(new QVulkanInstance())->create(); return "built";', PROBE_SIGSEGV],
 ]);

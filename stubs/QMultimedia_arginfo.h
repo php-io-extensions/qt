@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: f5e9645689e8539db08615d3c628d63eef4a357a */
+ * Stub hash: a2ad8f233bacac5cfe64cf3b71f5a96bd97405cc */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QUrl___construct, 0, 0, 1)
 	ZEND_ARG_TYPE_INFO(0, url, IS_STRING, 0)
@@ -90,6 +90,14 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QVideoWidget___construct, 0, 0, 0)
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, parent, QWidget, 1, "null")
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QGraphicsVideoItem___construct, 0, 0, 0)
+	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, parent, QGraphicsObject, 1, "null")
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QGraphicsVideoItem_setSize, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, size, QSizeF, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_METHOD(QUrl, __construct);
 ZEND_METHOD(QUrl, fromLocalFile);
 ZEND_METHOD(QUrl, toString);
@@ -118,6 +126,8 @@ ZEND_METHOD(QMediaPlayer, errorString);
 ZEND_METHOD(QMediaPlayer, hasVideo);
 ZEND_METHOD(QMediaPlayer, isAvailable);
 ZEND_METHOD(QVideoWidget, __construct);
+ZEND_METHOD(QGraphicsVideoItem, __construct);
+ZEND_METHOD(QGraphicsVideoItem, setSize);
 
 static const zend_function_entry class_QUrl_methods[] = {
 	ZEND_ME(QUrl, __construct, arginfo_class_QUrl___construct, ZEND_ACC_PUBLIC)
@@ -160,6 +170,12 @@ static const zend_function_entry class_QMediaPlayer_methods[] = {
 
 static const zend_function_entry class_QVideoWidget_methods[] = {
 	ZEND_ME(QVideoWidget, __construct, arginfo_class_QVideoWidget___construct, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_QGraphicsVideoItem_methods[] = {
+	ZEND_ME(QGraphicsVideoItem, __construct, arginfo_class_QGraphicsVideoItem___construct, ZEND_ACC_PUBLIC)
+	ZEND_ME(QGraphicsVideoItem, setSize, arginfo_class_QGraphicsVideoItem_setSize, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -435,6 +451,16 @@ static zend_class_entry *register_class_QVideoWidget(zend_class_entry *class_ent
 
 	INIT_CLASS_ENTRY(ce, "QVideoWidget", class_QVideoWidget_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_QWidget, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_QGraphicsVideoItem(zend_class_entry *class_entry_QGraphicsObject)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "QGraphicsVideoItem", class_QGraphicsVideoItem_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_QGraphicsObject, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }

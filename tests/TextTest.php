@@ -212,6 +212,45 @@ it('copies the application palette and reads a role colour from it', function ()
         ->and(fn () => new QPalette())->toThrow(Error::class);
 });
 
+it('sets a role\'s colour in one group of a palette copy, or in every group with ALL', function (): void {
+    $palette = QGuiApplication::palette();
+    $before = QGuiApplication::palette()->color(QPalette\ColorRole::WINDOW);
+    $palette->setColor(QPalette\ColorGroup::ALL, QPalette\ColorRole::WINDOW, new QColor(30, 40, 50));
+    $palette->setColor(QPalette\ColorGroup::DISABLED, QPalette\ColorRole::TEXT, new QColor(130, 130, 130, 128));
+    $window = $palette->color(QPalette\ColorRole::WINDOW);
+    $text = $palette->color(QPalette\ColorRole::TEXT);
+    $after = QGuiApplication::palette()->color(QPalette\ColorRole::WINDOW);
+
+    $current = $palette->currentColorGroup();
+    $palette->setCurrentColorGroup(QPalette\ColorGroup::DISABLED);
+    $disabled = $palette->color(QPalette\ColorRole::TEXT);
+
+    expect([$window->red(), $window->green(), $window->blue()])->toBe([30, 40, 50])
+        // color() reads the current group, active: the disabled one keeps its own text colour.
+        ->and($current)->toBe(QPalette\ColorGroup::ACTIVE)
+        ->and([$text->red(), $text->green(), $text->blue(), $text->alpha()])->not->toBe([130, 130, 130, 128])
+        ->and([$disabled->red(), $disabled->green(), $disabled->blue(), $disabled->alpha()])->toBe([130, 130, 130, 128])
+        ->and($palette->currentColorGroup())->toBe(QPalette\ColorGroup::DISABLED)
+        // A copy: the application's palette is not changed.
+        ->and([$after->red(), $after->green(), $after->blue()])->toBe([$before->red(), $before->green(), $before->blue()])
+        ->and(QPalette\ColorGroup::ALL->value)->toBe(5)
+        ->and(QPalette\ColorGroup::DISABLED->value)->toBe(1);
+});
+
+it('makes the palette QApplication::setPalette() sets the application\'s', function (): void {
+    $child = qtChild(<<<'CODE'
+        $palette = QGuiApplication::palette();
+        $palette->setColor(QPalette\ColorGroup::ALL, QPalette\ColorRole::WINDOW, new QColor(30, 40, 50));
+        QApplication::setPalette($palette);
+        $window = QGuiApplication::palette()->color(QPalette\ColorRole::WINDOW);
+
+        return [$window->red(), $window->green(), $window->blue()];
+        CODE);
+
+    expect($child['threw'])->toBeNull()
+        ->and($child['result'])->toBe([30, 40, 50]);
+});
+
 it('reads the accent role of the application palette', function (): void {
     $accent = QGuiApplication::palette()->color(QPalette\ColorRole::ACCENT);
 

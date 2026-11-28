@@ -46,6 +46,7 @@ void phpqt_register_QText()
 	phpqt_ce_QBrush = register_class_QBrush();
 	phpqt_value_setup(phpqt_ce_QBrush);
 	phpqt_ce_QPalette_ColorRole = register_class_QPalette_ColorRole();
+	phpqt_ce_QPalette_ColorGroup = register_class_QPalette_ColorGroup();
 	phpqt_ce_QPalette = register_class_QPalette();
 	phpqt_value_setup(phpqt_ce_QPalette);
 	phpqt_ce_QTextFormat = register_class_QTextFormat();
@@ -230,6 +231,44 @@ ZEND_METHOD(QPalette, color)
 	PHPQT_VALUE_THIS(QPalette, palette);
 
 	phpqt_return_color(return_value, palette->color(static_cast<QPalette::ColorRole>(phpqt_enum_value(role, QPalette::NoRole))));
+}
+
+ZEND_METHOD(QPalette, setColor)
+{
+	zend_object *group;
+	zend_object *role;
+	zend_object *color_obj;
+
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_OBJ_OF_CLASS(group, phpqt_ce_QPalette_ColorGroup)
+		Z_PARAM_OBJ_OF_CLASS(role, phpqt_ce_QPalette_ColorRole)
+		Z_PARAM_OBJ_OF_CLASS(color_obj, phpqt_ce_QColor)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_VALUE_THIS(QPalette, palette);
+
+	QColor *color = static_cast<QColor *>(phpqt_value_arg(color_obj, 3));
+	palette->setColor(static_cast<QPalette::ColorGroup>(phpqt_enum_value(group, QPalette::Active)),
+		static_cast<QPalette::ColorRole>(phpqt_enum_value(role, QPalette::NoRole)), *color);
+}
+
+ZEND_METHOD(QPalette, currentColorGroup)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_VALUE_THIS(QPalette, palette);
+
+	phpqt_return_enum(return_value, phpqt_ce_QPalette_ColorGroup, static_cast<zend_long>(palette->currentColorGroup()));
+}
+
+ZEND_METHOD(QPalette, setCurrentColorGroup)
+{
+	zend_object *group;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(group, phpqt_ce_QPalette_ColorGroup)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_VALUE_THIS(QPalette, palette);
+
+	palette->setCurrentColorGroup(static_cast<QPalette::ColorGroup>(phpqt_enum_value(group, QPalette::Active)));
 }
 
 /* ---- QTextFormat (property ids) ---------------------------------------- */

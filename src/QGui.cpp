@@ -386,6 +386,12 @@ void phpqt_return_pixmap(zval *rv, const QPixmap &pixmap)
 	phpqt_value_hold(Z_OBJ_P(rv), new QPixmap(pixmap), true, phpqt_destroy_pixmap);
 }
 
+void phpqt_return_icon(zval *rv, const QIcon &icon)
+{
+	object_init_ex(rv, phpqt_ce_QIcon);
+	phpqt_value_hold(Z_OBJ_P(rv), new QIcon(icon), true, phpqt_destroy_icon);
+}
+
 void phpqt_return_cursor(zval *rv, const QCursor &cursor)
 {
 	object_init_ex(rv, phpqt_ce_QCursor);

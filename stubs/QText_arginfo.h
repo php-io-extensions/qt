@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 89b870e7b69bc5f66a0bb65da4767e57375c0bee */
+ * Stub hash: fef41f884c859347c84a7d89ae34795ee20b8dec */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QColor___construct, 0, 0, 3)
 	ZEND_ARG_TYPE_INFO(0, r, IS_LONG, 0)
@@ -36,6 +36,19 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QPalette_color, 0, 1, QColor, 0)
 	ZEND_ARG_OBJ_INFO(0, cr, QPalette\\ColorRole, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QPalette_setColor, 0, 3, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, cg, QPalette\\ColorGroup, 0)
+	ZEND_ARG_OBJ_INFO(0, cr, QPalette\\ColorRole, 0)
+	ZEND_ARG_OBJ_INFO(0, color, QColor, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QPalette_currentColorGroup, 0, 0, QPalette\\ColorGroup, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QPalette_setCurrentColorGroup, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, cg, QPalette\\ColorGroup, 0)
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_QTextFormat___construct arginfo_class_QPalette___construct
@@ -171,6 +184,9 @@ ZEND_METHOD(QBrush, color);
 ZEND_METHOD(QBrush, style);
 ZEND_METHOD(QPalette, __construct);
 ZEND_METHOD(QPalette, color);
+ZEND_METHOD(QPalette, setColor);
+ZEND_METHOD(QPalette, currentColorGroup);
+ZEND_METHOD(QPalette, setCurrentColorGroup);
 ZEND_METHOD(QTextFormat, __construct);
 ZEND_METHOD(QTextCharFormat, __construct);
 ZEND_METHOD(QTextCharFormat, setForeground);
@@ -233,6 +249,9 @@ static const zend_function_entry class_QBrush_methods[] = {
 static const zend_function_entry class_QPalette_methods[] = {
 	ZEND_ME(QPalette, __construct, arginfo_class_QPalette___construct, ZEND_ACC_PRIVATE)
 	ZEND_ME(QPalette, color, arginfo_class_QPalette_color, ZEND_ACC_PUBLIC)
+	ZEND_ME(QPalette, setColor, arginfo_class_QPalette_setColor, ZEND_ACC_PUBLIC)
+	ZEND_ME(QPalette, currentColorGroup, arginfo_class_QPalette_currentColorGroup, ZEND_ACC_PUBLIC)
+	ZEND_ME(QPalette, setCurrentColorGroup, arginfo_class_QPalette_setCurrentColorGroup, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -526,6 +545,37 @@ static zend_class_entry *register_class_QPalette_ColorRole(void)
 	zval enum_case_ACCENT_value;
 	ZVAL_LONG(&enum_case_ACCENT_value, 21);
 	zend_enum_add_case_cstr(class_entry, "ACCENT", &enum_case_ACCENT_value);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_QPalette_ColorGroup(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("QPalette\\ColorGroup", IS_LONG, NULL);
+
+	zval enum_case_ACTIVE_value;
+	ZVAL_LONG(&enum_case_ACTIVE_value, 0);
+	zend_enum_add_case_cstr(class_entry, "ACTIVE", &enum_case_ACTIVE_value);
+
+	zval enum_case_DISABLED_value;
+	ZVAL_LONG(&enum_case_DISABLED_value, 1);
+	zend_enum_add_case_cstr(class_entry, "DISABLED", &enum_case_DISABLED_value);
+
+	zval enum_case_INACTIVE_value;
+	ZVAL_LONG(&enum_case_INACTIVE_value, 2);
+	zend_enum_add_case_cstr(class_entry, "INACTIVE", &enum_case_INACTIVE_value);
+
+	zval enum_case_N_COLOR_GROUPS_value;
+	ZVAL_LONG(&enum_case_N_COLOR_GROUPS_value, 3);
+	zend_enum_add_case_cstr(class_entry, "N_COLOR_GROUPS", &enum_case_N_COLOR_GROUPS_value);
+
+	zval enum_case_CURRENT_value;
+	ZVAL_LONG(&enum_case_CURRENT_value, 4);
+	zend_enum_add_case_cstr(class_entry, "CURRENT", &enum_case_CURRENT_value);
+
+	zval enum_case_ALL_value;
+	ZVAL_LONG(&enum_case_ALL_value, 5);
+	zend_enum_add_case_cstr(class_entry, "ALL", &enum_case_ALL_value);
 
 	return class_entry;
 }

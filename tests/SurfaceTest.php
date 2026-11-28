@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 /*
  * Every stub declaration is what the loaded extension exposes: the stubs are
- * the source of truth, so a binding missing from the build fails here.
+ * the source of truth, so a binding missing from the build fails here. A
+ * declaration under `#if QT_VERSION >= QT_VERSION_CHECK(…)` is compiled only
+ * for that Qt, so it counts only when the running Qt is at least that version.
  */
 
 function stubDeclarations(): array
@@ -14,7 +16,24 @@ function stubDeclarations(): array
     foreach (glob(__DIR__ . '/../stubs/*.stub.php') as $stub) {
         $namespace = '';
         $class = null;
+        /** @var list<bool> $guards one per open #if: true while the running Qt is older than its version */
+        $guards = [];
         foreach (file($stub) as $line) {
+            if (preg_match('/^#if\s+QT_VERSION\s*>=\s*QT_VERSION_CHECK\((\d+),\s*(\d+),\s*(\d+)\)/', $line, $m)) {
+                $guards[] = version_compare(qVersion(), "{$m[1]}.{$m[2]}.{$m[3]}", '<');
+                continue;
+            }
+            if (preg_match('/^#if/', $line)) {
+                $guards[] = false;
+                continue;
+            }
+            if (preg_match('/^#endif/', $line)) {
+                array_pop($guards);
+                continue;
+            }
+            if (in_array(true, $guards, true)) {
+                continue;
+            }
             if (preg_match('/^namespace\s+(\w+)/', $line, $m)) {
                 $namespace = $m[1] . '\\';
             } elseif (preg_match('/^namespace\s*\{/', $line)) {
@@ -115,6 +134,11 @@ it('keeps the native class hierarchy', function (): void {
         ->and(get_parent_class(QAudioOutput::class))->toBe(QObject::class)
         ->and(get_parent_class(QMediaPlayer::class))->toBe(QObject::class)
         ->and(get_parent_class(QVideoWidget::class))->toBe(QWidget::class)
+        ->and(get_parent_class(QGraphicsObject::class))->toBe(QObject::class)
+        ->and(get_parent_class(QGraphicsScene::class))->toBe(QObject::class)
+        ->and(get_parent_class(QGraphicsView::class))->toBe(QFrame::class)
+        ->and(get_parent_class(QGraphicsVideoItem::class))->toBe(QGraphicsObject::class)
+        ->and(get_parent_class(QSizeF::class))->toBeFalse()
         ->and(get_parent_class(QMetaObject::class))->toBeFalse();
 });
 

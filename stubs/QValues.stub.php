@@ -94,6 +94,22 @@ namespace {
      *
      * @not-serializable
      */
+    final class QSizeF
+    {
+        public function __construct(float $w, float $h) {}
+
+        public function width(): float {}
+
+        public function height(): float {}
+
+        public function isValid(): bool {}
+    }
+
+    /**
+     * A value in Qt; here a heap copy owned by the PHP object.
+     *
+     * @not-serializable
+     */
     final class QRectF
     {
         public function __construct(float $left, float $top, float $width, float $height) {}

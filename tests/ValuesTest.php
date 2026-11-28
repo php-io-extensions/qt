@@ -26,6 +26,12 @@ it('holds a QSize, Qt deciding validity', function (): void {
         ->and((new QSize(0, 4))->isEmpty())->toBeTrue();
 });
 
+it('holds a QSizeF, Qt deciding validity', function (): void {
+    expect([(new QSizeF(3.5, 4.25))->width(), (new QSizeF(3.5, 4.25))->height()])->toBe([3.5, 4.25])
+        ->and((new QSizeF(-1.0, 4.0))->isValid())->toBeFalse()
+        ->and((new QSizeF(0.0, 0.0))->isValid())->toBeTrue();
+});
+
 it('holds a QRect', function (): void {
     $rect = new QRect(1, 2, 30, 40);
 

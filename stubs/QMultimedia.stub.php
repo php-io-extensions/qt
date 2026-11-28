@@ -179,4 +179,18 @@ namespace {
     {
         public function __construct(?QWidget $parent = null) {}
     }
+
+    /**
+     * A video output drawn in a QGraphicsScene: a QMediaPlayer's setVideoOutput() takes it. In a
+     * QGraphicsView it needs no native window, where QVideoWidget embeds one.
+     *
+     * @not-serializable
+     */
+    class QGraphicsVideoItem extends QGraphicsObject
+    {
+        public function __construct(?QGraphicsObject $parent = null) {}
+
+        /** The size the video is fitted in, by aspectRatioMode() (Qt::KeepAspectRatio at first). */
+        public function setSize(QSizeF $size): void {}
+    }
 }

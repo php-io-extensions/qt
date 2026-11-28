@@ -99,4 +99,10 @@ class QApplication extends QGuiApplication
 
     /** The top modal widget that is shown, or null. */
     public static function activeModalWidget(): ?QWidget {}
+
+    /** The style QStyleFactory makes from the name, now the application's (it owns it), or null for a name it does not know. */
+    public static function setStyle(string $style): ?QStyle {}
+
+    /** The palette of every widget, or of the widgets of the class named. */
+    public static function setPalette(QPalette $palette, ?string $className = null): void {}
 }

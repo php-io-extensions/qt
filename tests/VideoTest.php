@@ -36,6 +36,35 @@ it('plays a clip to its end and reports a missing file', function (): void {
     $video->close();
 });
 
+it('plays a clip into a QGraphicsVideoItem in a QGraphicsView', function (): void {
+    $player = new QMediaPlayer();
+    $audio = new QAudioOutput();
+    $audio->setMuted(true);
+    $scene = new QGraphicsScene();
+    $scene->setSceneRect(new QRectF(0.0, 0.0, 320.0, 240.0));
+    $item = new QGraphicsVideoItem();
+    $item->setSize(new QSizeF(320.0, 240.0));
+    $scene->addItem($item);
+    $view = new QGraphicsView();
+    $view->setScene($scene);
+    $view->setBackgroundBrush(new QBrush(new QColor(0, 0, 0)));
+    $view->setHorizontalScrollBarPolicy(Qt\ScrollBarPolicy::ALWAYS_OFF);
+    $view->setVerticalScrollBarPolicy(Qt\ScrollBarPolicy::ALWAYS_OFF);
+    $player->setAudioOutput($audio);
+    $player->setVideoOutput($item);
+    $view->show();
+    $statuses = [];
+    QObject::connect($player, 'mediaStatusChanged(QMediaPlayer::MediaStatus)', function (int $s) use (&$statuses): void { $statuses[] = $s; });
+    $player->setSource(QUrl::fromLocalFile(__DIR__.'/fixtures/clip.mp4'));
+    $player->play();
+    processUntil(fn () => in_array(QMediaPlayer\MediaStatus::END_OF_MEDIA->value, $statuses, true), 8000);
+
+    expect($statuses)->toContain(QMediaPlayer\MediaStatus::END_OF_MEDIA->value)
+        ->and($player->hasVideo())->toBeTrue()
+        ->and($view->testAttribute(Qt\WidgetAttribute::NATIVE_WINDOW))->toBeFalse();
+    $view->close();
+});
+
 it('pauses, seeks and loops', function (): void {
     $player = new QMediaPlayer();
     $audio = new QAudioOutput();

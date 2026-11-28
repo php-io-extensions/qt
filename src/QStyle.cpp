@@ -2,6 +2,7 @@
 #include "../stubs/QStyle_arginfo.h"
 
 #include <QtCore/QRect>
+#include <QtGui/QIcon>
 #include <QtWidgets/QStyle>
 #include <QtWidgets/QStyleOption>
 #include <QtWidgets/QWidget>
@@ -20,6 +21,7 @@ static void phpqt_destroy_style_option_button(void *ptr)
 void phpqt_register_QStyle()
 {
 	phpqt_ce_QStyle_SubElement = register_class_QStyle_SubElement();
+	phpqt_ce_QStyle_StandardPixmap = register_class_QStyle_StandardPixmap();
 	phpqt_ce_QStyle = register_class_QStyle(phpqt_ce_QObject);
 	phpqt_object_setup(phpqt_ce_QStyle);
 	phpqt_map_class("QStyle", phpqt_ce_QStyle);
@@ -61,6 +63,35 @@ ZEND_METHOD(QStyle, subElementRect)
 	}
 
 	phpqt_return_qrect(return_value, style->subElementRect(static_cast<QStyle::SubElement>(phpqt_enum_value(element, 0)), opt, qwidget));
+}
+
+ZEND_METHOD(QStyle, standardIcon)
+{
+	zend_object *pixmap;
+	zend_object *option = nullptr;
+	zend_object *widget = nullptr;
+
+	ZEND_PARSE_PARAMETERS_START(1, 3)
+		Z_PARAM_OBJ_OF_CLASS(pixmap, phpqt_ce_QStyle_StandardPixmap)
+		Z_PARAM_OPTIONAL
+		Z_PARAM_OBJ_OF_CLASS_OR_NULL(option, phpqt_ce_QStyleOption)
+		Z_PARAM_OBJ_OF_CLASS_OR_NULL(widget, phpqt_ce_QWidget)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_THIS(QStyle, style);
+	QStyleOption *opt = nullptr;
+	if (option != nullptr) {
+		opt = static_cast<QStyleOption *>(phpqt_value_arg(option, 2));
+		if (opt == nullptr) {
+			RETURN_THROWS();
+		}
+	}
+	bool failed = false;
+	QWidget *qwidget = static_cast<QWidget *>(phpqt_arg(widget, 3, &failed));
+	if (failed) {
+		RETURN_THROWS();
+	}
+
+	phpqt_return_icon(return_value, style->standardIcon(static_cast<QStyle::StandardPixmap>(phpqt_enum_value(pixmap, 0)), opt, qwidget));
 }
 
 /* ---- QStyleOption ------------------------------------------------------ */

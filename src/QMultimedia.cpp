@@ -3,6 +3,7 @@
 #include <QtCore/QUrl>
 #include <QtMultimedia/QAudioOutput>
 #include <QtMultimedia/QMediaPlayer>
+#include <QtMultimediaWidgets/QGraphicsVideoItem>
 #include <QtMultimediaWidgets/QVideoWidget>
 
 /* After the Qt headers: the generated class registration spells QMediaPlayer::Infinite. */
@@ -43,6 +44,10 @@ void phpqt_register_QMultimedia()
 	phpqt_ce_QVideoWidget = register_class_QVideoWidget(phpqt_ce_QWidget);
 	phpqt_object_setup(phpqt_ce_QVideoWidget);
 	phpqt_map_class("QVideoWidget", phpqt_ce_QVideoWidget);
+
+	phpqt_ce_QGraphicsVideoItem = register_class_QGraphicsVideoItem(phpqt_ce_QGraphicsObject);
+	phpqt_object_setup(phpqt_ce_QGraphicsVideoItem);
+	phpqt_map_class("QGraphicsVideoItem", phpqt_ce_QGraphicsVideoItem);
 }
 
 /* ---- QUrl -------------------------------------------------------------- */
@@ -348,4 +353,45 @@ ZEND_METHOD(QMediaPlayer, isAvailable)
 ZEND_METHOD(QVideoWidget, __construct)
 {
 	phpqt_construct_widget<QVideoWidget>(INTERNAL_FUNCTION_PARAM_PASSTHRU);
+}
+
+/* ---- QGraphicsVideoItem ------------------------------------------------ */
+
+ZEND_METHOD(QGraphicsVideoItem, __construct)
+{
+	zend_object *parent = nullptr;
+	bool failed;
+
+	ZEND_PARSE_PARAMETERS_START(0, 1)
+		Z_PARAM_OPTIONAL
+		Z_PARAM_OBJ_OF_CLASS_OR_NULL(parent, phpqt_ce_QGraphicsObject)
+	ZEND_PARSE_PARAMETERS_END();
+
+	QGraphicsObject *qparent = qobject_cast<QGraphicsObject *>(phpqt_arg(parent, 1, &failed));
+	if (failed) {
+		RETURN_THROWS();
+	}
+
+	phpqt_adopt(Z_OBJ_P(ZEND_THIS), new QGraphicsVideoItem(qparent));
+	/* A parent item deletes its children: PHP does not. */
+	if (qparent != nullptr) {
+		phpqt_object_from(Z_OBJ_P(ZEND_THIS))->owned = false;
+	}
+}
+
+ZEND_METHOD(QGraphicsVideoItem, setSize)
+{
+	zend_object *size_obj;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(size_obj, phpqt_ce_QSizeF)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_THIS(QGraphicsVideoItem, item);
+
+	QSizeF *size = static_cast<QSizeF *>(phpqt_value_arg(size_obj, 1));
+	if (size == nullptr) {
+		RETURN_THROWS();
+	}
+
+	item->setSize(*size);
 }

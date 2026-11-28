@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: d62966961f6c3d0b53f5bc975716d75be273bfff */
+ * Stub hash: 838eea1f847ebf458ec1b7c328f1646a36b8a31e */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QPoint___construct, 0, 0, 2)
 	ZEND_ARG_TYPE_INFO(0, xpos, IS_LONG, 0)
@@ -71,6 +71,17 @@ ZEND_END_ARG_INFO()
 #define arginfo_class_QRect_height arginfo_class_QPoint_x
 
 #define arginfo_class_QRect_isValid arginfo_class_QPoint_isNull
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QSizeF___construct, 0, 0, 2)
+	ZEND_ARG_TYPE_INFO(0, w, IS_DOUBLE, 0)
+	ZEND_ARG_TYPE_INFO(0, h, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_QSizeF_width arginfo_class_QPointF_x
+
+#define arginfo_class_QSizeF_height arginfo_class_QPointF_x
+
+#define arginfo_class_QSizeF_isValid arginfo_class_QPoint_isNull
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QRectF___construct, 0, 0, 4)
 	ZEND_ARG_TYPE_INFO(0, left, IS_DOUBLE, 0)
@@ -173,6 +184,10 @@ ZEND_METHOD(QRect, y);
 ZEND_METHOD(QRect, width);
 ZEND_METHOD(QRect, height);
 ZEND_METHOD(QRect, isValid);
+ZEND_METHOD(QSizeF, __construct);
+ZEND_METHOD(QSizeF, width);
+ZEND_METHOD(QSizeF, height);
+ZEND_METHOD(QSizeF, isValid);
 ZEND_METHOD(QRectF, __construct);
 ZEND_METHOD(QRectF, x);
 ZEND_METHOD(QRectF, y);
@@ -235,6 +250,14 @@ static const zend_function_entry class_QRect_methods[] = {
 	ZEND_ME(QRect, width, arginfo_class_QRect_width, ZEND_ACC_PUBLIC)
 	ZEND_ME(QRect, height, arginfo_class_QRect_height, ZEND_ACC_PUBLIC)
 	ZEND_ME(QRect, isValid, arginfo_class_QRect_isValid, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_QSizeF_methods[] = {
+	ZEND_ME(QSizeF, __construct, arginfo_class_QSizeF___construct, ZEND_ACC_PUBLIC)
+	ZEND_ME(QSizeF, width, arginfo_class_QSizeF_width, ZEND_ACC_PUBLIC)
+	ZEND_ME(QSizeF, height, arginfo_class_QSizeF_height, ZEND_ACC_PUBLIC)
+	ZEND_ME(QSizeF, isValid, arginfo_class_QSizeF_isValid, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -333,6 +356,16 @@ static zend_class_entry *register_class_QRect(void)
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "QRect", class_QRect_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_QSizeF(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "QSizeF", class_QSizeF_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;

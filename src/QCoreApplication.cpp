@@ -7,6 +7,7 @@
 #include <QtGui/QClipboard>
 #include <QtGui/QPalette>
 #include <QtWidgets/QApplication>
+#include <QtWidgets/QStyle>
 #include <QtGui/QStyleHints>
 #include <QtCore/QEvent>
 
@@ -189,6 +190,32 @@ ZEND_METHOD(QApplication, activeModalWidget)
 	ZEND_PARSE_PARAMETERS_NONE();
 
 	phpqt_box(return_value, QApplication::activeModalWidget());
+}
+
+ZEND_METHOD(QApplication, setStyle)
+{
+	zend_string *style;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_STR(style)
+	ZEND_PARSE_PARAMETERS_END();
+
+	phpqt_box(return_value, QApplication::setStyle(phpqt_qstring(style)));
+}
+
+ZEND_METHOD(QApplication, setPalette)
+{
+	zend_object *palette_obj;
+	zend_string *class_name = nullptr;
+
+	ZEND_PARSE_PARAMETERS_START(1, 2)
+		Z_PARAM_OBJ_OF_CLASS(palette_obj, phpqt_ce_QPalette)
+		Z_PARAM_OPTIONAL
+		Z_PARAM_STR_OR_NULL(class_name)
+	ZEND_PARSE_PARAMETERS_END();
+
+	QPalette *palette = static_cast<QPalette *>(phpqt_value_arg(palette_obj, 1));
+	QApplication::setPalette(*palette, class_name != nullptr ? ZSTR_VAL(class_name) : nullptr);
 }
 
 ZEND_METHOD(QCoreApplication, processEvents)

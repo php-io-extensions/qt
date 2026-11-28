@@ -1,5 +1,17 @@
 # Log
 
+## 2026-11-28
+
+* New: [video](api/video.md) — `QGraphicsVideoItem` (ctor with a parent item, `setSize(QSizeF)`), a video output drawn in a `QGraphicsView` with no native window. [surface](api/surface.md) — `QGraphicsObject` (abstract; the `QGraphicsItem` typemap), `QGraphicsScene` (`addItem`, which hands the item to the scene, `setSceneRect`), `QGraphicsView` (`setScene`, `setBackgroundBrush`, scroll-bar policies), the value `QSizeF`. New sites: `qapp-graphics-scene` (no QApplication: Qt 6.4.2 and 6.11.2 segfault) and `qapp-graphics-view` (`phpqt_construct_widget`'s `qapp-widget` check; abort). The `qguiapp-web-engine-console-page` probe expects SIGSEGV on Qt 6.4: there it dies in libQt6WebEngineCore before the qFatal 6.11.2 reaches. `tests/VideoTest.php` plays the clip into the item, `tests/ValuesTest.php`, `tests/SurfaceTest.php`. VideoTest, ValuesTest, SurfaceTest, ConstantsTest: Mac (Qt 6.11.2) 31 passed, NTS and ZTS; Ubuntu 24.04 (Qt 6.4.2, offscreen) 31 passed. `tests/Probes/ApplicationFirstTest.php` on probe builds: 23 passed on both.
+
+* New: `QStyle::standardIcon(QStyle\StandardPixmap, ?QStyleOption = null, ?QWidget = null)` and the generated `QStyle\StandardPixmap` (`src/checks/QStyle_StandardPixmap.inc`, from Qt 6.11.2's qstyle.h; the same 80 names on 6.4.2, and the checks build there). The style draws these itself, so they are there with no icon theme: on Ubuntu 24.04 a process with no `XDG_CURRENT_DESKTOP` has no theme and `QIcon::fromTheme()` gives null icons. `tests/StyleTest.php`. StyleTest, SurfaceTest, ConstantsTest: Mac (Qt 6.11.2) 23 passed, NTS and ZTS; Ubuntu 24.04 (Qt 6.4.2, offscreen) 23 passed.
+
+* Fixed: `install-debian-trixie.sh` checks for Qt6WebEngineCore and Qt6WebEngineWidgets (`qt6-webengine-dev`), which `config.m4` has required since `QWebEngineView`; without the package the build stopped at configure. Ubuntu 24.04 x86_64 (Qt 6.4.2, PHP 8.4.27): installed after `apt install qt6-webengine-dev`.
+
+* New: [surface](api/surface.md) — `QApplication::setStyle(string)` and `setPalette(QPalette, ?string $className = null)`, `QPalette::setColor(QPalette\ColorGroup, QPalette\ColorRole, QColor)`, and the generated `QPalette\ColorGroup` (`src/checks/QPalette_ColorGroup.inc`, from Qt 6.11.2's qpalette.h; the enum is the same on 6.4.2). All four are Qt 6.4 members, unguarded: on a Qt before 6.8, which has no `QStyleHints::setColorScheme()`, a scheme is the Fusion style and an application palette. `tests/TextTest.php` (setColor on a copy; setPalette in a child), `tests/StyleTest.php` (setStyle in a child). `tests/SurfaceTest.php` now counts a declaration under `#if QT_VERSION >= QT_VERSION_CHECK(…)` only on a Qt that has it: on Qt 6.4.2 it had failed on `QIcon\ThemeIcon` (6.7). TextTest, StyleTest, SurfaceTest, ConstantsTest: Mac (Qt 6.11.2) 33 passed, NTS and ZTS; Ubuntu 24.04 (Qt 6.4.2, offscreen) 32 passed, 1 skipped (`ACCENT`, Qt 6.6).
+
+* New: [surface](api/surface.md) — `QPalette::currentColorGroup()` and `setCurrentColorGroup()`, so a group other than the active one can be read with `color()`. `tests/TextTest.php` reads the disabled group's colour back. Same four files: Mac 33 passed, NTS and ZTS; Ubuntu 24.04 32 passed, 1 skipped.
+
 ## 2026-11-27
 
 * New: [video](api/video.md) — `QMediaPlayer::loops()`, the read of `setLoops()` (1 by default). `tests/VideoTest.php`; 293 passed on php@8.4 NTS, 292 on ZTS (the Tab-focus case skipped: another app kept the window from becoming active).

@@ -13,6 +13,29 @@ it('gives a widget the application\'s style, the same object each time', functio
         ->and($b->style())->toBe($a->style());
 });
 
+it('makes the application\'s style from a name, and returns null for a name QStyleFactory does not know', function (): void {
+    $child = qtChild(<<<'CODE'
+        $fusion = QApplication::setStyle('Fusion');
+        $unknown = QApplication::setStyle('No Such Style');
+
+        return [$fusion instanceof QStyle, $fusion === (new QWidget())->style(), $unknown];
+        CODE);
+
+    expect($child['threw'])->toBeNull()
+        ->and($child['result'])->toBe([true, true, null]);
+});
+
+it('gives the style\'s own icon for a standard pixmap, with no icon theme needed', function (): void {
+    $style = (new QWidget())->style();
+
+    foreach ([QStyle\StandardPixmap::MEDIA_PLAY, QStyle\StandardPixmap::MEDIA_PAUSE, QStyle\StandardPixmap::MEDIA_VOLUME, QStyle\StandardPixmap::MEDIA_VOLUME_MUTED] as $pixmap) {
+        expect($style->standardIcon($pixmap))->toBeInstanceOf(QIcon::class)
+            ->and($style->standardIcon($pixmap)->isNull())->toBeFalse();
+    }
+    expect($style->standardIcon(QStyle\StandardPixmap::MEDIA_PLAY, new QStyleOption(), new QWidget())->isNull())->toBeFalse()
+        ->and(QStyle\StandardPixmap::MEDIA_PLAY->value)->toBe(61);
+});
+
 it('measures a push button\'s contents rect inside the button, from an option filled from it', function (): void {
     $button = new QPushButton('Previous');
     $button->resize(120, 60);
