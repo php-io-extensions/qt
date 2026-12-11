@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 8ee1bf926569562bff1fdcaa79abb82480763314 */
+ * Stub hash: f54b7c1d00c8e0b8df3a57d83e247cdff35d827f */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QWindow___construct, 0, 0, 0)
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, parent, QWindow, 1, "null")
@@ -50,6 +50,10 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QWindow_devicePixelRatio, 0, 0, IS_DOUBLE, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QWindow_nativeInterface, 0, 1, IS_OBJECT, 1)
+	ZEND_ARG_TYPE_INFO(0, interface, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
 ZEND_METHOD(QWindow, __construct);
 ZEND_METHOD(QWindow, setSurfaceType);
 ZEND_METHOD(QWindow, surfaceType);
@@ -68,6 +72,7 @@ ZEND_METHOD(QWindow, vulkanInstance);
 ZEND_METHOD(QWindow, width);
 ZEND_METHOD(QWindow, height);
 ZEND_METHOD(QWindow, devicePixelRatio);
+ZEND_METHOD(QWindow, nativeInterface);
 
 static const zend_function_entry class_QWindow_methods[] = {
 	ZEND_ME(QWindow, __construct, arginfo_class_QWindow___construct, ZEND_ACC_PUBLIC)
@@ -88,6 +93,7 @@ static const zend_function_entry class_QWindow_methods[] = {
 	ZEND_ME(QWindow, width, arginfo_class_QWindow_width, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWindow, height, arginfo_class_QWindow_height, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWindow, devicePixelRatio, arginfo_class_QWindow_devicePixelRatio, ZEND_ACC_PUBLIC)
+	ZEND_ME(QWindow, nativeInterface, arginfo_class_QWindow_nativeInterface, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 

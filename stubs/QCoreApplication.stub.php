@@ -78,6 +78,14 @@ class QGuiApplication extends QCoreApplication
     public static function styleHints(): QStyleHints {}
 
     public static function setQuitOnLastWindowClosed(bool $quit): void {}
+
+    /**
+     * nativeInterface<T>(): T is named by its PHP class, as Qt resolves it by its name. Null where the
+     * running platform has no such interface, and for a class this build does not bind.
+     *
+     * @param string $interface a QNativeInterface class name: QNativeInterface\QX11Application::class, QNativeInterface\QWaylandApplication::class
+     */
+    public function nativeInterface(string $interface): ?object {}
 }
 
 /**

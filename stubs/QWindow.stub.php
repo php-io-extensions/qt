@@ -58,5 +58,14 @@ namespace {
         public function height(): int {}
 
         public function devicePixelRatio(): float {}
+
+        /**
+         * nativeInterface<T>(): T is named by its PHP class, as Qt resolves it by its name. Null where the
+         * window's platform has no such interface, while it has no platform window, and for a class this
+         * build does not bind.
+         *
+         * @param string $interface a QNativeInterface class name: QNativeInterface\Private\QWaylandWindow::class
+         */
+        public function nativeInterface(string $interface): ?object {}
     }
 }

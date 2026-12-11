@@ -336,6 +336,7 @@ PHP_MINIT_FUNCTION(qt)
 	phpqt_register_QSocketNotifier();
 	phpqt_register_QAbstractEventDispatcher();
 	phpqt_register_QWindow();
+	phpqt_register_QNativeInterface();
 	phpqt_register_QVulkan();
 	phpqt_register_QWidget();
 	phpqt_register_QOpenGLWidget();

@@ -5,7 +5,7 @@ description: Debian installer on the Pi, Homebrew installer on the Mac, Pest, sm
 resource: install-debian-trixie.sh
 tags: [build, linux, macos, pest]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-10-18T22:00:00Z }
+generated: { by: claude-fable/5.2, at: 2026-12-10T22:30:00Z }
 sources:
   - id: debian
     resource: install-debian-trixie.sh
@@ -25,7 +25,7 @@ sources:
 
 `config.m4`: `PHP_REQUIRE_CXX`, `PKG_CHECK_MODULES(Qt6Widgets Qt6Gui Qt6Core Qt6Multimedia Qt6MultimediaWidgets Qt6OpenGL Qt6OpenGLWidgets Qt6WebEngineCore Qt6WebEngineWidgets >= 6.4)`. `PHP_EVAL_INCLINE/LIBLINE` keep only `-I/-l/-L`, so Qt's full `QT_CFLAGS` (with `-D`, `-F`) go in as extension cflags and, built shared, `QT_LIBS` (with `-framework`) as `QT_SHARED_LIBADD`; compiled into PHP, `-l`/`-L` go through `PHP_EVAL_LIBLINE`, frameworks through `PHP_ADD_FRAMEWORK` and their `-F` into `EXTRA_LDFLAGS_PROGRAM` (PHP's program link lines never use `PHP_FRAMEWORKPATH`). Socket arguments need ext/sockets: inside php-src its header is always present, so `runtime.cpp` keys on `HAVE_SOCKETS`. Compiled `-std=c++17 -DQT_NO_KEYWORDS`.[^config]
 
-Linux (`install-debian-trixie.sh`): needs `qt6-base-dev`, `qt6-multimedia-dev`, `libqt6multimediawidgets6`, `qt6-webengine-dev`, `g++`, php-dev; the preflight refuses to build when pkg-config lacks the Multimedia, OpenGL widget or WebEngine modules (`qt6-base-dev` carries Qt6OpenGL and Qt6OpenGLWidgets) or `$(qtpaths6 --query QT_INSTALL_PLUGINS)/multimedia` holds no backend plugin (`libqt6multimedia6`; `qtpaths6` is in `qt6-base-dev-tools`). Builds in place, installs `qt.so`, writes `30-qt.ini`, removes build artifacts. ≈ 12 s on a Pi 5.[^debian]
+Linux (`install-debian-trixie.sh`): needs `qt6-base-dev`, `qt6-multimedia-dev`, `libqt6multimediawidgets6`, `qt6-webengine-dev`, `g++`, php-dev, and on Qt 6.5 or newer `qt6-base-private-dev` (QtGui's private headers declare the Wayland window interface; `config.m4` adds their include path, `<includedir>/QtGui/<version>` and `<includedir>/QtCore/<version>`, and stops without them); the preflight refuses to build when pkg-config lacks the Multimedia, OpenGL widget or WebEngine modules (`qt6-base-dev` carries Qt6OpenGL and Qt6OpenGLWidgets) or `$(qtpaths6 --query QT_INSTALL_PLUGINS)/multimedia` holds no backend plugin (`libqt6multimedia6`; `qtpaths6` is in `qt6-base-dev-tools`). Builds in place, installs `qt.so`, writes `30-qt.ini`, removes build artifacts. ≈ 12 s on a Pi 5.[^debian]
 
 macOS (`install-macos.sh`): needs `brew install qt` (carries Multimedia); the same preflight check. Builds in a temp copy for `php84` and `zhp`. When the default C++ include path has no libc++ (a Command Line Tools upgrade can leave a stale `/Library/Developer/CommandLineTools/usr/include/c++/v1` ahead of the SDK's), it builds with `-nostdinc++ -isystem <SDK>/usr/include/c++/v1` and says so.[^mac]
 

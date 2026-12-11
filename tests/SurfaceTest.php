@@ -7,6 +7,8 @@ declare(strict_types=1);
  * the source of truth, so a binding missing from the build fails here. A
  * declaration under `#if QT_VERSION >= QT_VERSION_CHECK(…)` is compiled only
  * for that Qt, so it counts only when the running Qt is at least that version.
+ * One under `#if QT_CONFIG(xcb)` or `#if QT_CONFIG(wayland)` is compiled only
+ * where Qt has that platform, which is Linux.
  */
 
 function stubDeclarations(): array
@@ -16,11 +18,15 @@ function stubDeclarations(): array
     foreach (glob(__DIR__ . '/../stubs/*.stub.php') as $stub) {
         $namespace = '';
         $class = null;
-        /** @var list<bool> $guards one per open #if: true while the running Qt is older than its version */
+        /** @var list<bool> $guards one per open #if: true while this build leaves its declarations out */
         $guards = [];
         foreach (file($stub) as $line) {
             if (preg_match('/^#if\s+QT_VERSION\s*>=\s*QT_VERSION_CHECK\((\d+),\s*(\d+),\s*(\d+)\)/', $line, $m)) {
                 $guards[] = version_compare(qVersion(), "{$m[1]}.{$m[2]}.{$m[3]}", '<');
+                continue;
+            }
+            if (preg_match('/^#if\s+QT_CONFIG\((xcb|wayland)\)/', $line)) {
+                $guards[] = PHP_OS_FAMILY !== 'Linux';
                 continue;
             }
             if (preg_match('/^#if/', $line)) {
@@ -34,7 +40,7 @@ function stubDeclarations(): array
             if (in_array(true, $guards, true)) {
                 continue;
             }
-            if (preg_match('/^namespace\s+(\w+)/', $line, $m)) {
+            if (preg_match('/^namespace\s+([\w\\\\]+)/', $line, $m)) {
                 $namespace = $m[1] . '\\';
             } elseif (preg_match('/^namespace\s*\{/', $line)) {
                 $namespace = '';

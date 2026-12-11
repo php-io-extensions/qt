@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 5e1339f9c2fa0f551af8e4cc0edc1737f9b829f0 */
+ * Stub hash: e259f5d9642ea99c8057078c65c5163dc5b4a7da */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QCoreApplication___construct, 0, 0, 2)
 	ZEND_ARG_TYPE_INFO(1, argc, IS_LONG, 0)
@@ -87,6 +87,10 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QGuiApplication_setQuitOnL
 	ZEND_ARG_TYPE_INFO(0, quit, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QGuiApplication_nativeInterface, 0, 1, IS_OBJECT, 1)
+	ZEND_ARG_TYPE_INFO(0, interface, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
 #define arginfo_class_QApplication___construct arginfo_class_QCoreApplication___construct
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QApplication_widgetAt, 0, 2, QWidget, 1)
@@ -134,6 +138,7 @@ ZEND_METHOD(QGuiApplication, setApplicationDisplayName);
 ZEND_METHOD(QGuiApplication, quitOnLastWindowClosed);
 ZEND_METHOD(QGuiApplication, styleHints);
 ZEND_METHOD(QGuiApplication, setQuitOnLastWindowClosed);
+ZEND_METHOD(QGuiApplication, nativeInterface);
 ZEND_METHOD(QApplication, __construct);
 ZEND_METHOD(QApplication, widgetAt);
 ZEND_METHOD(QApplication, focusWidget);
@@ -172,6 +177,7 @@ static const zend_function_entry class_QGuiApplication_methods[] = {
 	ZEND_ME(QGuiApplication, quitOnLastWindowClosed, arginfo_class_QGuiApplication_quitOnLastWindowClosed, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(QGuiApplication, styleHints, arginfo_class_QGuiApplication_styleHints, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(QGuiApplication, setQuitOnLastWindowClosed, arginfo_class_QGuiApplication_setQuitOnLastWindowClosed, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(QGuiApplication, nativeInterface, arginfo_class_QGuiApplication_nativeInterface, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 

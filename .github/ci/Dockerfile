@@ -7,11 +7,12 @@ ARG PHP_TAG=8.4-cli-trixie
 FROM php:${PHP_TAG}
 
 # The Qt modules config.m4 checks for: Widgets, Gui, Core, Multimedia, MultimediaWidgets,
-# OpenGL, OpenGLWidgets, WebEngineCore, WebEngineWidgets.
+# OpenGL, OpenGLWidgets, WebEngineCore, WebEngineWidgets; and QtGui's private headers, which
+# declare the Wayland window interface.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       $PHPIZE_DEPS git \
-      qt6-base-dev qt6-base-dev-tools \
+      qt6-base-dev qt6-base-dev-tools qt6-base-private-dev \
       qt6-multimedia-dev libqt6multimediawidgets6 \
       qt6-webengine-dev \
  && rm -rf /var/lib/apt/lists/*

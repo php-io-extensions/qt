@@ -430,3 +430,15 @@ ZEND_METHOD(QGuiApplication, setQuitOnLastWindowClosed)
 
 	QGuiApplication::setQuitOnLastWindowClosed(quit);
 }
+
+ZEND_METHOD(QGuiApplication, nativeInterface)
+{
+	zend_string *interface;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_STR(interface)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_THIS(QGuiApplication, application);
+
+	phpqt_application_native_interface(return_value, application, interface);
+}

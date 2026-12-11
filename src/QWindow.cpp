@@ -176,3 +176,15 @@ ZEND_METHOD(QWindow, vulkanInstance)
 	RETURN_OBJ(wrapper);
 }
 #endif
+
+ZEND_METHOD(QWindow, nativeInterface)
+{
+	zend_string *interface;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_STR(interface)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_THIS(QWindow, window);
+
+	phpqt_window_native_interface(return_value, window, interface);
+}

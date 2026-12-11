@@ -41,8 +41,24 @@ if test "$PHP_QT" != "no"; then
     done
   fi
 
+  dnl The Wayland window interface (Qt 6.5) is declared in a private QtGui header, which Qt keeps one
+  dnl level down by its own version, beside QtCore's private headers that it includes. Linux only: no
+  dnl other platform has Qt's wayland feature.
+  case $host_os in
+    linux*)
+      if $PKG_CONFIG --atleast-version=6.5 Qt6Gui; then
+        qt_version=`$PKG_CONFIG --modversion Qt6Gui`
+        qt_includedir=`$PKG_CONFIG --variable=includedir Qt6Gui`
+        if test ! -f "$qt_includedir/QtGui/$qt_version/QtGui/qpa/qplatformwindow_p.h"; then
+          AC_MSG_ERROR([Qt's private QtGui headers not found under $qt_includedir/QtGui/$qt_version: install qt6-base-private-dev])
+        fi
+        QT_CFLAGS="$QT_CFLAGS -I$qt_includedir/QtGui/$qt_version -I$qt_includedir/QtGui/$qt_version/QtGui -I$qt_includedir/QtCore/$qt_version -I$qt_includedir/QtCore/$qt_version/QtCore"
+      fi
+      ;;
+  esac
+
   PHP_NEW_EXTENSION([qt],
-    [src/qt.cpp src/runtime.cpp src/QObject.cpp src/QCoreApplication.cpp src/QTimer.cpp src/QAnimation.cpp src/QGraphicsEffect.cpp src/QSocketNotifier.cpp src/QAbstractEventDispatcher.cpp src/QWidget.cpp src/QMenu.cpp src/QtGlue.cpp src/QLayout.cpp src/QControls.cpp src/QGui.cpp src/QText.cpp src/QMultimedia.cpp src/QGraphicsView.cpp src/QWindow.cpp src/QVulkan.cpp src/QOpenGLWidget.cpp src/QInputEvents.cpp src/QValues.cpp src/QStyle.cpp src/QItemView.cpp src/QWebEngine.cpp],
+    [src/qt.cpp src/runtime.cpp src/QObject.cpp src/QCoreApplication.cpp src/QTimer.cpp src/QAnimation.cpp src/QGraphicsEffect.cpp src/QSocketNotifier.cpp src/QAbstractEventDispatcher.cpp src/QWidget.cpp src/QMenu.cpp src/QtGlue.cpp src/QLayout.cpp src/QControls.cpp src/QGui.cpp src/QText.cpp src/QMultimedia.cpp src/QGraphicsView.cpp src/QWindow.cpp src/QNativeInterface.cpp src/QVulkan.cpp src/QOpenGLWidget.cpp src/QInputEvents.cpp src/QValues.cpp src/QStyle.cpp src/QItemView.cpp src/QWebEngine.cpp],
     [$ext_shared],, [$QT_CFLAGS -std=c++17 -fPIC -DQT_NO_KEYWORDS -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1], [cxx])
   PHP_ADD_BUILD_DIR([$ext_builddir/src])
 fi

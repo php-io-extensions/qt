@@ -269,6 +269,7 @@ void phpqt_register_QGraphicsEffect();
 void phpqt_register_QSocketNotifier();
 void phpqt_register_QAbstractEventDispatcher();
 void phpqt_register_QWindow();
+void phpqt_register_QNativeInterface();
 void phpqt_register_QVulkan();
 void phpqt_register_QOpenGLWidget();
 void phpqt_register_QWidget();
@@ -313,6 +314,12 @@ void phpqt_value_hold(zend_object *wrapper, void *ptr, bool owned, void (*destro
 void phpqt_value_borrow(zend_object *wrapper, void *ptr, QObject *owner, bool (*alive)(void *ptr, QObject *owner));
 void *phpqt_value_this(zend_object *wrapper);
 void *phpqt_value_arg(zend_object *wrapper, uint32_t arg_num);
+
+/* nativeInterface<T>() with T named by its PHP class: null where Qt has none or the build binds none. */
+class QGuiApplication;
+class QWindow;
+void phpqt_application_native_interface(zval *rv, QGuiApplication *application, zend_string *interface);
+void phpqt_window_native_interface(zval *rv, QWindow *window, zend_string *interface);
 void phpqt_return_font(zval *rv, const QFont &font);
 void phpqt_return_pixmap(zval *rv, const QPixmap &pixmap);
 void phpqt_return_icon(zval *rv, const QIcon &icon);
