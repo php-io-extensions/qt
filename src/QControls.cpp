@@ -1635,6 +1635,14 @@ ZEND_METHOD(QScrollArea, widget)
 	phpqt_box(return_value, area->widget());
 }
 
+ZEND_METHOD(QScrollArea, takeWidget)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QScrollArea, area);
+
+	phpqt_box(return_value, area->takeWidget());
+}
+
 #define PHPQT_SCROLLBAR_POLICY(name, call) \
 ZEND_METHOD(QScrollArea, name) \
 { \
@@ -1771,6 +1779,31 @@ ZEND_METHOD(QAbstractItemView, setIconSize)
 	}
 
 	view->setIconSize(*size);
+}
+
+ZEND_METHOD(QAbstractItemView, currentIndex)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QAbstractItemView, view);
+
+	phpqt_return_model_index(return_value, view->currentIndex());
+}
+
+ZEND_METHOD(QAbstractItemView, setCurrentIndex)
+{
+	zend_object *index_obj;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(index_obj, phpqt_ce_QModelIndex)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_THIS(QAbstractItemView, view);
+
+	QModelIndex *index = static_cast<QModelIndex *>(phpqt_value_arg(index_obj, 1));
+	if (index == nullptr) {
+		RETURN_THROWS();
+	}
+
+	view->setCurrentIndex(*index);
 }
 
 ZEND_METHOD(QAbstractItemView, indexAt)

@@ -15,6 +15,7 @@
 #include <QtGui/QFontMetricsF>
 #include <QtGui/QGuiApplication>
 #include <QtGui/QImage>
+#include <QtGui/QImageReader>
 #include <QtGui/QPixmap>
 #include <QtGui/QDesktopServices>
 #include <QtGui/QClipboard>
@@ -98,6 +99,7 @@ static void phpqt_destroy_pixmap(void *ptr) { delete static_cast<QPixmap *>(ptr)
 static void phpqt_destroy_icon(void *ptr) { delete static_cast<QIcon *>(ptr); }
 static void phpqt_destroy_cursor(void *ptr) { delete static_cast<QCursor *>(ptr); }
 static void phpqt_destroy_image(void *ptr) { delete static_cast<QImage *>(ptr); }
+static void phpqt_destroy_image_reader(void *ptr) { delete static_cast<QImageReader *>(ptr); }
 static void phpqt_destroy_table_item(void *ptr) { delete static_cast<QTableWidgetItem *>(ptr); }
 
 /* The item outlives this wrapper when a table owns it: stop it from writing back. */
@@ -206,6 +208,9 @@ void phpqt_register_QGui()
 	phpqt_ce_QImage_Format = register_class_QImage_Format();
 	phpqt_ce_QImage = register_class_QImage(phpqt_ce_QPaintDevice);
 	phpqt_value_setup(phpqt_ce_QImage);
+
+	phpqt_ce_QImageReader = register_class_QImageReader();
+	phpqt_value_setup(phpqt_ce_QImageReader);
 
 	phpqt_ce_QTableWidgetItem = register_class_QTableWidgetItem();
 	phpqt_value_setup(phpqt_ce_QTableWidgetItem);
@@ -1002,6 +1007,96 @@ ZEND_METHOD(QImage, pixelColor)
 	}
 
 	phpqt_return_color(return_value, image->pixelColor(static_cast<int>(x), static_cast<int>(y)));
+}
+
+ZEND_METHOD(QImage, convertToFormat)
+{
+	zend_object *format_obj;
+	zend_object *flags_case = nullptr;
+	zend_long flags_long = Qt::AutoColor;
+
+	ZEND_PARSE_PARAMETERS_START(1, 2)
+		Z_PARAM_OBJ_OF_CLASS(format_obj, phpqt_ce_QImage_Format)
+		Z_PARAM_OPTIONAL
+		Z_PARAM_OBJ_OF_CLASS_OR_LONG(flags_case, phpqt_ce_Qt_ImageConversionFlag, flags_long)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_VALUE_THIS(QImage, image);
+
+	QImage converted = image->convertToFormat(
+		static_cast<QImage::Format>(phpqt_enum_value(format_obj, QImage::Format_Invalid)),
+		Qt::ImageConversionFlags(static_cast<int>(phpqt_enum_value(flags_case, flags_long))));
+
+	object_init_ex(return_value, phpqt_ce_QImage);
+	phpqt_value_hold(Z_OBJ_P(return_value), new QImage(converted), true, phpqt_destroy_image);
+}
+
+ZEND_METHOD(QImage, constBits)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_VALUE_THIS(QImage, image);
+
+	RETURN_LONG(static_cast<zend_long>(reinterpret_cast<uintptr_t>(image->constBits())));
+}
+
+ZEND_METHOD(QImage, bytesPerLine)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_VALUE_THIS(QImage, image);
+
+	RETURN_LONG(static_cast<zend_long>(image->bytesPerLine()));
+}
+
+/* ---- QImageReader ------------------------------------------------------ */
+
+ZEND_METHOD(QImageReader, __construct)
+{
+	zend_string *file_name;
+	zend_string *format = nullptr;
+
+	ZEND_PARSE_PARAMETERS_START(1, 2)
+		Z_PARAM_STR(file_name)
+		Z_PARAM_OPTIONAL
+		Z_PARAM_STR_OR_NULL(format)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!phpqt_value_fresh(Z_OBJ_P(ZEND_THIS))) {
+		RETURN_THROWS();
+	}
+
+	auto *reader = new QImageReader(phpqt_qstring(file_name),
+		format != nullptr ? QByteArray(ZSTR_VAL(format), static_cast<qsizetype>(ZSTR_LEN(format))) : QByteArray());
+	phpqt_value_hold(Z_OBJ_P(ZEND_THIS), reader, true, phpqt_destroy_image_reader);
+}
+
+ZEND_METHOD(QImageReader, setAutoTransform)
+{
+	bool enabled;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_BOOL(enabled)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_VALUE_THIS(QImageReader, reader);
+
+	reader->setAutoTransform(enabled);
+}
+
+ZEND_METHOD(QImageReader, read)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_VALUE_THIS(QImageReader, reader);
+
+	QImage image = reader->read();
+
+	object_init_ex(return_value, phpqt_ce_QImage);
+	phpqt_value_hold(Z_OBJ_P(return_value), new QImage(image), true, phpqt_destroy_image);
+}
+
+ZEND_METHOD(QImageReader, errorString)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_VALUE_THIS(QImageReader, reader);
+
+	phpqt_return_qstring(return_value, reader->errorString());
 }
 
 /* ---- QPixmap, continued ------------------------------------------------ */

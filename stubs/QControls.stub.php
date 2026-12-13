@@ -654,6 +654,9 @@ namespace {
 
         public function widget(): ?QWidget {}
 
+        /** Removes the area's widget and gives it back with no parent: whoever created it deletes it again. */
+        public function takeWidget(): ?QWidget {}
+
         public function setWidgetResizable(bool $resizable): void {}
 
         public function setHorizontalScrollBarPolicy(Qt\ScrollBarPolicy $policy): void {}
@@ -704,6 +707,12 @@ namespace {
         public function setIconSize(QSize $size): void {}
 
         public function indexAt(QPoint $point): QModelIndex {}
+
+        /** The current item's index; invalid when the view has none. */
+        public function currentIndex(): QModelIndex {}
+
+        /** Makes the index current and, unless the selection mode is NoSelection, selects it. */
+        public function setCurrentIndex(QModelIndex $index): void {}
 
         /** QAbstractScrollArea::verticalScrollBar(). */
         public function verticalScrollBar(): QScrollBar {}

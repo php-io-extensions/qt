@@ -88,6 +88,24 @@ it('reaches a list view\'s scroll bars', function (): void {
         ->and($view->horizontalScrollBar()->orientation())->toBe(Qt\Orientation::HORIZONTAL);
 });
 
+it('makes an index current and reads it back', function (): void {
+    $model = new QStringListModel();
+    $model->setStringList(['Orion', 'Carina', 'Eagle']);
+    $view = new QListView();
+    $view->setModel($model);
+
+    expect($view->currentIndex()->isValid())->toBeFalse();
+
+    $view->setCurrentIndex($model->index(1, 0));
+    expect($view->currentIndex()->isValid())->toBeTrue()
+        ->and($view->currentIndex()->row())->toBe(1)
+        ->and($view->currentIndex()->data())->toBe('Carina');
+
+    // An index of no model is invalid: Qt then leaves the view with no current item.
+    $view->setCurrentIndex(new QModelIndex());
+    expect($view->currentIndex()->isValid())->toBeFalse();
+});
+
 it('builds a QToolBar and puts it on a QMainWindow', function (): void {
     $window = new QMainWindow();
     $bar = new QToolBar();

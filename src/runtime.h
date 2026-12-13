@@ -212,6 +212,7 @@ extern zend_class_entry *phpqt_ce_QFontDatabase_SystemFont;
 extern zend_class_entry *phpqt_ce_QPixmap;
 extern zend_class_entry *phpqt_ce_QImage;
 extern zend_class_entry *phpqt_ce_QImage_Format;
+extern zend_class_entry *phpqt_ce_QImageReader;
 extern zend_class_entry *phpqt_ce_QTableWidgetItem;
 extern zend_class_entry *phpqt_ce_QTreeWidgetItem;
 extern zend_class_entry *phpqt_ce_QTreeWidgetItem_ChildIndicatorPolicy;

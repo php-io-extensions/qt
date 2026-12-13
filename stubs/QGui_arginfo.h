@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: a2e2cb4643f138997454c7e792464e85fd8ba80c */
+ * Stub hash: 70c8d87643d0d7772d6c623d60513d377edf35af */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QInputMethodEvent_Attribute___construct, 0, 0, 4)
 	ZEND_ARG_OBJ_INFO(0, type, QInputMethodEvent\\AttributeType, 0)
@@ -206,6 +206,28 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QImage_pixelColor, 0, 2, QC
 	ZEND_ARG_TYPE_INFO(0, y, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QImage_convertToFormat, 0, 1, QImage, 0)
+	ZEND_ARG_OBJ_INFO(0, format, QImage\\Format, 0)
+	ZEND_ARG_OBJ_TYPE_MASK(0, flags, Qt\\ImageConversionFlag, MAY_BE_LONG, "Qt\\ImageConversionFlag::AUTO_COLOR")
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_QImage_constBits arginfo_class_QPixmap_width
+
+#define arginfo_class_QImage_bytesPerLine arginfo_class_QPixmap_width
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QImageReader___construct, 0, 0, 1)
+	ZEND_ARG_TYPE_INFO(0, fileName, IS_STRING, 0)
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, format, IS_STRING, 1, "null")
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QImageReader_setAutoTransform, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, enabled, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_QImageReader_read arginfo_class_QPixmap_toImage
+
+#define arginfo_class_QImageReader_errorString arginfo_class_QFont_family
+
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QTableWidgetItem___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, text, IS_STRING, 0, "\"\"")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, type, IS_LONG, 0, "QTableWidgetItem::TYPE")
@@ -339,6 +361,13 @@ ZEND_METHOD(QImage, format);
 ZEND_METHOD(QImage, copy);
 ZEND_METHOD(QImage, pixel);
 ZEND_METHOD(QImage, pixelColor);
+ZEND_METHOD(QImage, convertToFormat);
+ZEND_METHOD(QImage, constBits);
+ZEND_METHOD(QImage, bytesPerLine);
+ZEND_METHOD(QImageReader, __construct);
+ZEND_METHOD(QImageReader, setAutoTransform);
+ZEND_METHOD(QImageReader, read);
+ZEND_METHOD(QImageReader, errorString);
 ZEND_METHOD(QTableWidgetItem, __construct);
 ZEND_METHOD(QTableWidgetItem, text);
 ZEND_METHOD(QTableWidgetItem, setText);
@@ -464,6 +493,17 @@ static const zend_function_entry class_QImage_methods[] = {
 	ZEND_ME(QImage, copy, arginfo_class_QImage_copy, ZEND_ACC_PUBLIC)
 	ZEND_ME(QImage, pixel, arginfo_class_QImage_pixel, ZEND_ACC_PUBLIC)
 	ZEND_ME(QImage, pixelColor, arginfo_class_QImage_pixelColor, ZEND_ACC_PUBLIC)
+	ZEND_ME(QImage, convertToFormat, arginfo_class_QImage_convertToFormat, ZEND_ACC_PUBLIC)
+	ZEND_ME(QImage, constBits, arginfo_class_QImage_constBits, ZEND_ACC_PUBLIC)
+	ZEND_ME(QImage, bytesPerLine, arginfo_class_QImage_bytesPerLine, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_QImageReader_methods[] = {
+	ZEND_ME(QImageReader, __construct, arginfo_class_QImageReader___construct, ZEND_ACC_PUBLIC)
+	ZEND_ME(QImageReader, setAutoTransform, arginfo_class_QImageReader_setAutoTransform, ZEND_ACC_PUBLIC)
+	ZEND_ME(QImageReader, read, arginfo_class_QImageReader_read, ZEND_ACC_PUBLIC)
+	ZEND_ME(QImageReader, errorString, arginfo_class_QImageReader_errorString, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -1720,6 +1760,16 @@ static zend_class_entry *register_class_QImage(zend_class_entry *class_entry_QPa
 
 	INIT_CLASS_ENTRY(ce, "QImage", class_QImage_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_QPaintDevice, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_QImageReader(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "QImageReader", class_QImageReader_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }

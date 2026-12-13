@@ -339,6 +339,22 @@ it('ranges a progress bar, including the busy range', function (): void {
     expect($bar->maximum())->toBe(0);
 });
 
+it('takes a scroll area\'s widget back with no parent', function (): void {
+    $area = new QScrollArea();
+    $content = new QLabel('Andromeda');
+    $area->setWidget($content);
+
+    expect($area->widget())->toBe($content)
+        ->and($content->parent())->not->toBeNull();
+
+    $taken = $area->takeWidget();
+    expect($taken)->toBe($content)
+        ->and($area->widget())->toBeNull()
+        ->and($content->parent())->toBeNull()
+        ->and($content->text())->toBe('Andromeda')
+        ->and($area->takeWidget())->toBeNull();
+});
+
 it('shapes a frame and scrolls a widget', function (): void {
     $line = new QFrame();
     $line->setFrameShape(QFrame\Shape::H_LINE);

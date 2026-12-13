@@ -216,3 +216,37 @@ it('refuses a second construction of a painter or a path', function (): void {
     expect(fn () => $painter->__construct())->toThrow(QtException::class, 'called twice')
         ->and(fn () => $path->__construct())->toThrow(QtException::class, 'called twice');
 });
+
+it('reads a PNG with a reader and converts it to premultiplied ARGB32 with its own pixels', function (): void {
+    // 32 x 32 RGBA, four flat quarters: opaque red at the top left, half-clear green at the top right.
+    $path = tempnam(sys_get_temp_dir(), 'imagereader').'.png';
+    file_put_contents($path, base64_decode(
+        'iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAANklEQVR4nO3OsREAAAQEQaXrHD18IFnm0p+tqZqk+w4DAAAAAAAAeAbcRmfFBwAAAAAAAPALWNco/D2stuYLAAAAAElFTkSuQmCC',
+    ));
+
+    try {
+        $reader = new QImageReader($path);
+        $reader->setAutoTransform(true);
+        $image = $reader->read();
+        $converted = $image->convertToFormat(QImage\Format::ARGB32_PREMULTIPLIED);
+
+        expect($image->isNull())->toBeFalse()
+            ->and([$image->width(), $image->height()])->toBe([32, 32])
+            ->and($converted->format())->toBe(QImage\Format::ARGB32_PREMULTIPLIED)
+            ->and($converted->bytesPerLine())->toBe(128)
+            ->and($converted->constBits())->not->toBe(0)
+            ->and($converted->constBits())->not->toBe($image->constBits())
+            ->and($converted->pixel(8, 8))->toBe(0xFFFF0000);
+    } finally {
+        unlink($path);
+    }
+});
+
+it('reads a missing file as a null image and says why', function (): void {
+    $reader = new QImageReader(sys_get_temp_dir().'/no-such-image.png');
+    $image = $reader->read();
+
+    expect($image->isNull())->toBeTrue()
+        ->and($image->constBits())->toBe(0)
+        ->and($reader->errorString())->not->toBe('');
+});

@@ -186,6 +186,7 @@ zend_class_entry *phpqt_ce_QFontDatabase_SystemFont;
 zend_class_entry *phpqt_ce_QPixmap;
 zend_class_entry *phpqt_ce_QImage;
 zend_class_entry *phpqt_ce_QImage_Format;
+zend_class_entry *phpqt_ce_QImageReader;
 zend_class_entry *phpqt_ce_QTableWidgetItem;
 zend_class_entry *phpqt_ce_QTreeWidgetItem;
 zend_class_entry *phpqt_ce_QTreeWidgetItem_ChildIndicatorPolicy;

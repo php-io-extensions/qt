@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 42e971b6c5388b95ebe429ed3920e13bd16bb82b */
+ * Stub hash: 5c8362e043f1c958abd12c78f22aad7050b4b16d */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QLabel___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, text, IS_STRING, 0, "\"\"")
@@ -561,6 +561,8 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QScrollArea_widget, 0, 0, QWidget, 1)
 ZEND_END_ARG_INFO()
 
+#define arginfo_class_QScrollArea_takeWidget arginfo_class_QScrollArea_widget
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QScrollArea_setWidgetResizable, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, resizable, _IS_BOOL, 0)
 ZEND_END_ARG_INFO()
@@ -611,6 +613,13 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QAbstractItemView_indexAt, 0, 1, QModelIndex, 0)
 	ZEND_ARG_OBJ_INFO(0, point, QPoint, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QAbstractItemView_currentIndex, 0, 0, QModelIndex, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QAbstractItemView_setCurrentIndex, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, index, QModelIndex, 0)
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_QAbstractItemView_verticalScrollBar arginfo_class_QPlainTextEdit_verticalScrollBar
@@ -976,6 +985,7 @@ ZEND_METHOD(QFrame, setFrameShadow);
 ZEND_METHOD(QScrollArea, __construct);
 ZEND_METHOD(QScrollArea, setWidget);
 ZEND_METHOD(QScrollArea, widget);
+ZEND_METHOD(QScrollArea, takeWidget);
 ZEND_METHOD(QScrollArea, setWidgetResizable);
 ZEND_METHOD(QScrollArea, setHorizontalScrollBarPolicy);
 ZEND_METHOD(QScrollArea, setVerticalScrollBarPolicy);
@@ -993,6 +1003,8 @@ ZEND_METHOD(QAbstractItemView, setItemDelegate);
 ZEND_METHOD(QAbstractItemView, iconSize);
 ZEND_METHOD(QAbstractItemView, setIconSize);
 ZEND_METHOD(QAbstractItemView, indexAt);
+ZEND_METHOD(QAbstractItemView, currentIndex);
+ZEND_METHOD(QAbstractItemView, setCurrentIndex);
 ZEND_METHOD(QAbstractItemView, verticalScrollBar);
 ZEND_METHOD(QAbstractItemView, horizontalScrollBar);
 ZEND_METHOD(QTableWidget, __construct);
@@ -1313,6 +1325,7 @@ static const zend_function_entry class_QScrollArea_methods[] = {
 	ZEND_ME(QScrollArea, __construct, arginfo_class_QScrollArea___construct, ZEND_ACC_PUBLIC)
 	ZEND_ME(QScrollArea, setWidget, arginfo_class_QScrollArea_setWidget, ZEND_ACC_PUBLIC)
 	ZEND_ME(QScrollArea, widget, arginfo_class_QScrollArea_widget, ZEND_ACC_PUBLIC)
+	ZEND_ME(QScrollArea, takeWidget, arginfo_class_QScrollArea_takeWidget, ZEND_ACC_PUBLIC)
 	ZEND_ME(QScrollArea, setWidgetResizable, arginfo_class_QScrollArea_setWidgetResizable, ZEND_ACC_PUBLIC)
 	ZEND_ME(QScrollArea, setHorizontalScrollBarPolicy, arginfo_class_QScrollArea_setHorizontalScrollBarPolicy, ZEND_ACC_PUBLIC)
 	ZEND_ME(QScrollArea, setVerticalScrollBarPolicy, arginfo_class_QScrollArea_setVerticalScrollBarPolicy, ZEND_ACC_PUBLIC)
@@ -1334,6 +1347,8 @@ static const zend_function_entry class_QAbstractItemView_methods[] = {
 	ZEND_ME(QAbstractItemView, iconSize, arginfo_class_QAbstractItemView_iconSize, ZEND_ACC_PUBLIC)
 	ZEND_ME(QAbstractItemView, setIconSize, arginfo_class_QAbstractItemView_setIconSize, ZEND_ACC_PUBLIC)
 	ZEND_ME(QAbstractItemView, indexAt, arginfo_class_QAbstractItemView_indexAt, ZEND_ACC_PUBLIC)
+	ZEND_ME(QAbstractItemView, currentIndex, arginfo_class_QAbstractItemView_currentIndex, ZEND_ACC_PUBLIC)
+	ZEND_ME(QAbstractItemView, setCurrentIndex, arginfo_class_QAbstractItemView_setCurrentIndex, ZEND_ACC_PUBLIC)
 	ZEND_ME(QAbstractItemView, verticalScrollBar, arginfo_class_QAbstractItemView_verticalScrollBar, ZEND_ACC_PUBLIC)
 	ZEND_ME(QAbstractItemView, horizontalScrollBar, arginfo_class_QAbstractItemView_horizontalScrollBar, ZEND_ACC_PUBLIC)
 	ZEND_FE_END

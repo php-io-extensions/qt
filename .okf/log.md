@@ -1,5 +1,14 @@
 # Log
 
+## 2026-12-12
+
+* New: [surface](api/surface.md) — `QImageReader` (ctor, setAutoTransform, read, errorString) and `QImage::convertToFormat()`, `constBits()`, `bytesPerLine()`, so an image file is decoded by Qt and its pixels handed on by address with no pixel read in PHP. `tests/ImageTest.php`. Mac (Qt 6.12, PHP 8.4 ZTS and NTS), gamingpc (Qt 6.4, PHP 8.4 NTS and ZTS), fnk (Qt 6.8, PHP 8.4 ZTS).
+
+## 2026-12-11
+
+* New: [surface](api/surface.md) — `QScrollArea::takeWidget()`: removes the area's widget and returns it with no parent, so a widget can leave a scroll area (`setWidget()` takes no null). `tests/ControlsTest.php`. Mac (Qt 6.12, PHP 8.4 ZTS and NTS).
+* New: [surface](api/surface.md) — `QAbstractItemView::currentIndex()` and `setCurrentIndex(QModelIndex)`, so a list view's current row is set and read from PHP. `tests/ItemViewTest.php`. Mac (Qt 6.12, PHP 8.4 ZTS and NTS).
+
 ## 2026-12-10
 
 * New: [surface](api/surface.md) — Qt's `nativeInterface<T>()` as `QGuiApplication::nativeInterface(string $interface)` and `QWindow::nativeInterface(string $interface)`: `T` is named by its PHP class, since Qt resolves it by `TypeInfo::name()` and revision (`qnativeinterface.h`, `resolveInterface`). Null where Qt answers nullptr and for a class the build does not bind; no refusal. Interfaces: `QNativeInterface\QX11Application::display()` under `QT_CONFIG(xcb)`; `QNativeInterface\QWaylandApplication::display()` and `QNativeInterface\Private\QWaylandWindow::surface()` under Qt 6.5 and `QT_CONFIG(wayland)` (qtbase v6.4.3 declares neither, v6.5.0 both; `QT_FEATURE_wayland` does not exist in 6.4's QtGui, and the merged `#if QT_VERSION >= … && QT_CONFIG(wayland)` compiles there). The application interfaces are borrowed values checked against the application's current answer; `QWaylandWindow` is a `QObject` (the platform window) boxed through the identity map. `src/QNativeInterface.cpp`, `stubs/QNativeInterface.stub.php`.

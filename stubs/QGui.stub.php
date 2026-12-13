@@ -564,6 +564,32 @@ namespace {
 
         /** Outside the image Qt warns and answers an invalid colour. */
         public function pixelColor(int $x, int $y): QColor {}
+
+        /** A new image in $format; this one is left as it is. */
+        public function convertToFormat(QImage\Format $format, Qt\ImageConversionFlag|int $flags = Qt\ImageConversionFlag::AUTO_COLOR): QImage {}
+
+        /** The address of the first pixel, valid while this image lives unchanged; 0 for a null image. */
+        public function constBits(): int {}
+
+        public function bytesPerLine(): int {}
+    }
+
+    /**
+     * Not a QObject: the PHP object owns it.
+     *
+     * @not-serializable
+     */
+    final class QImageReader
+    {
+        /** $format null is Qt's default QByteArray(): the format is found from the file. */
+        public function __construct(string $fileName, ?string $format = null) {}
+
+        public function setAutoTransform(bool $enabled): void {}
+
+        /** A null image when Qt cannot read the file; errorString() says why. */
+        public function read(): QImage {}
+
+        public function errorString(): string {}
     }
 
     /**
