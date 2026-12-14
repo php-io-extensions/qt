@@ -183,6 +183,25 @@ namespace {
     }
 
     /**
+     * A copy of a QRegion: a set of rectangles.
+     *
+     * @not-serializable
+     */
+    final class QRegion
+    {
+        public function __construct() {}
+
+        /** united(const QRect &): a new region, this one and $rect; this one is left as it is. */
+        public function united(QRect $rect): QRegion {}
+
+        public function rectCount(): int {}
+
+        public function boundingRect(): QRect {}
+
+        public function isEmpty(): bool {}
+    }
+
+    /**
      * A QByteArray: QByteArray(data, size) copies $size bytes of $data (a negative size reads to the
      * first NUL, as Qt does).
      *

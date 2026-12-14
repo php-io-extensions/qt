@@ -2,10 +2,13 @@
 #include "../stubs/QtGlue_arginfo.h"
 
 #include <QtCore/QEvent>
+#include <QtCore/QPointer>
+#include <QtGui/QPaintEvent>
 #include <QtGui/QPainter>
 #include <QtWidgets/QStyledItemDelegate>
 
 zend_class_entry *phpqt_ce_QPaintDelegate;
+zend_class_entry *phpqt_ce_QPaintWidget;
 
 /*
  * The trampoline QObject::installEventFilter() needs: Qt hands eventFilter() every event of
@@ -164,6 +167,40 @@ private:
 	PhpDelegateCall *event_call;
 };
 
+/*
+ * The trampoline a PHP painter needs on a plain widget: paintEvent() begins a QPainter on the
+ * widget, lends it to PHP with the rectangle Qt asks for, and ends it after the call. The call is
+ * the widget's child, so it goes with the widget; at request end every slot is detached first.
+ */
+class PhpPaintWidget : public QWidget {
+public:
+	PhpPaintWidget(zval *paint, QWidget *parent) : QWidget(parent), paint_call(new PhpDelegateCall(paint, this)) {}
+
+protected:
+	void paintEvent(QPaintEvent *event) override
+	{
+		if (paint_call.isNull()) {
+			return;
+		}
+
+		QPainter painter(this);
+		zval argv[2];
+		zval retval;
+
+		phpqt_lend(&argv[0], phpqt_ce_QPainter, &painter);
+		phpqt_return_qrect(&argv[1], event->rect());
+
+		paint_call->call(2, argv, &retval);
+
+		zval_ptr_dtor(&retval);
+		phpqt_unlend(&argv[0]);
+		zval_ptr_dtor(&argv[1]);
+	}
+
+private:
+	QPointer<PhpDelegateCall> paint_call;
+};
+
 void phpqt_register_QtGlue()
 {
 	phpqt_ce_QEventFilter = register_class_QEventFilter(phpqt_ce_QObject);
@@ -171,6 +208,39 @@ void phpqt_register_QtGlue()
 
 	phpqt_ce_QPaintDelegate = register_class_QPaintDelegate(phpqt_ce_QStyledItemDelegate);
 	phpqt_object_setup(phpqt_ce_QPaintDelegate);
+
+	phpqt_ce_QPaintWidget = register_class_QPaintWidget(phpqt_ce_QWidget);
+	phpqt_object_setup(phpqt_ce_QPaintWidget);
+}
+
+ZEND_METHOD(QPaintWidget, __construct)
+{
+	zval *paint;
+	zend_object *parent = nullptr;
+	bool failed;
+
+	ZEND_PARSE_PARAMETERS_START(1, 2)
+		Z_PARAM_ZVAL(paint)
+		Z_PARAM_OPTIONAL
+		Z_PARAM_OBJ_OF_CLASS_OR_NULL(parent, phpqt_ce_QWidget)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_REQUIRE_MAIN_THREAD();
+
+	if (!phpqt_require_callable(paint, 1)) {
+		RETURN_THROWS();
+	}
+	/* Qt aborts with qFatal ("Must construct a QApplication before a QWidget"). */
+	if (!PHPQT_PROBE_OFF("qapp-paint-widget") && (qobject_cast<QApplication *>(QCoreApplication::instance()) == nullptr)) {
+		zend_throw_exception(phpqt_ce_QtException, "QPaintWidget needs a QApplication first", 0); /* binding:qapp-paint-widget */
+		RETURN_THROWS();
+	}
+
+	QWidget *qparent = static_cast<QWidget *>(phpqt_arg(parent, 2, &failed));
+	if (failed) {
+		RETURN_THROWS();
+	}
+
+	phpqt_adopt(Z_OBJ_P(ZEND_THIS), new PhpPaintWidget(paint, qparent));
 }
 
 ZEND_METHOD(QPaintDelegate, __construct)

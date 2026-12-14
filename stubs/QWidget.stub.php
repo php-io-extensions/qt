@@ -22,6 +22,12 @@ class QWidget extends QObject
 
     public function setVisible(bool $visible): void {}
 
+    /**
+     * repaint(const QRegion &): paints $region at once, as a paint event, and returns when it is
+     * painted. Qt paints nothing outside the region.
+     */
+    public function repaint(QRegion $region): void {}
+
     /** The widget takes ownership of $effect and deletes the one it held. */
     public function setGraphicsEffect(?QGraphicsEffect $effect): void {}
 

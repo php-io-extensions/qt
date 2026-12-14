@@ -362,6 +362,7 @@ extern zend_class_entry *phpqt_ce_QSize;
 extern zend_class_entry *phpqt_ce_QSizeF;
 extern zend_class_entry *phpqt_ce_QRect;
 extern zend_class_entry *phpqt_ce_QRectF;
+extern zend_class_entry *phpqt_ce_QRegion;
 extern zend_class_entry *phpqt_ce_QPaintDevice;
 extern zend_class_entry *phpqt_ce_QPainterPath;
 extern zend_class_entry *phpqt_ce_Qt_ClipOperation;

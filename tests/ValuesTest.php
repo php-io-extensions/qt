@@ -67,3 +67,13 @@ it('carries Qt\'s values for the formats', function (): void {
     expect(array_map(fn (DateFormat $f): int => $f->value, DateFormat::cases()))->toBe([0, 1, 8, 9])
         ->and(array_map(fn (SequenceFormat $f): int => $f->value, SequenceFormat::cases()))->toBe([0, 1]);
 });
+
+it('holds a QRegion as the rectangles it is united from', function (): void {
+    $region = (new QRegion)->united(new QRect(0, 0, 10, 10))->united(new QRect(20, 20, 5, 5));
+    $bounds = $region->boundingRect();
+
+    expect((new QRegion)->isEmpty())->toBeTrue()
+        ->and($region->isEmpty())->toBeFalse()
+        ->and($region->rectCount())->toBe(2)
+        ->and([$bounds->x(), $bounds->y(), $bounds->width(), $bounds->height()])->toBe([0, 0, 25, 25]);
+});

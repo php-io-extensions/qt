@@ -121,6 +121,13 @@ namespace {
 
         public function drawPixmap(QRect $targetRect, QPixmap $pixmap): void {}
 
+        /**
+         * drawImage(const QRect &target, const QImage &image, const QRect &source, flags): the $source
+         * part of $image into $target, scaled when their sizes differ. Only what the painter's clip
+         * leaves is drawn.
+         */
+        public function drawImage(QRect $targetRect, QImage $image, QRect $sourceRect, Qt\ImageConversionFlag|int $flags = Qt\ImageConversionFlag::AUTO_COLOR): void {}
+
         /** $flags: Qt\AlignmentFlag and Qt\TextFlag values combined with |; $br gets the bounding rect when given. */
         public function drawText(QRect $r, int $flags, string $text, ?QRect &$br = null): void {}
     }

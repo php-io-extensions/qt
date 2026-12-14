@@ -31,3 +31,16 @@ final class QPaintDelegate extends QStyledItemDelegate
      */
     public function __construct(?callable $paint, ?callable $sizeHint = null, ?callable $editorEvent = null, ?QObject $parent = null) {}
 }
+
+/**
+ * A QWidget whose paintEvent() calls PHP with a QPainter begun on the widget and the rectangle
+ * Qt asks to have painted: the trampoline a PHP painter needs on a plain widget, as
+ * QOpenGLPainter is for paintGL(). The painter lives only during the call and is ended after it.
+ *
+ * @not-serializable
+ */
+final class QPaintWidget extends QWidget
+{
+    /** @param callable $paint called as $paint(QPainter $painter, QRect $rect): void from paintEvent() */
+    public function __construct(callable $paint, ?QWidget $parent = null) {}
+}

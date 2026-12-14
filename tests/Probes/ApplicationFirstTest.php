@@ -30,6 +30,7 @@ it('refuses the call before an application, which Qt dies on without the refusal
     'a list view' => ['qapp-widget', 'new QListView(); return "built";', PROBE_SIGABRT],
     'a tool bar' => ['qapp-widget', 'new QToolBar(); return "built";', PROBE_SIGABRT],
     'an OpenGL painter' => ['qapp-gl-painter', 'new QOpenGLPainter(fn () => null); return "built";', PROBE_SIGABRT],
+    'a paint widget' => ['qapp-paint-widget', 'new QPaintWidget(fn () => null); return "built";', PROBE_SIGABRT],
     'a menu bar' => ['qapp-menubar', 'new QMenuBar(); return "built";', PROBE_SIGABRT],
     'a menu' => ['qapp-menu', 'new QMenu("m"); return "built";', PROBE_SIGABRT],
     'a window' => ['qguiapp-window', 'new QWindow(); return "built";', PROBE_SIGABRT],

@@ -465,6 +465,31 @@ ZEND_METHOD(QPainter, drawPixmap)
 	painter->drawPixmap(*rect, *pixmap);
 }
 
+ZEND_METHOD(QPainter, drawImage)
+{
+	zend_object *target_obj, *image_obj, *source_obj;
+	zend_object *flags_case = nullptr;
+	zend_long flags_long = Qt::AutoColor;
+
+	ZEND_PARSE_PARAMETERS_START(3, 4)
+		Z_PARAM_OBJ_OF_CLASS(target_obj, phpqt_ce_QRect)
+		Z_PARAM_OBJ_OF_CLASS(image_obj, phpqt_ce_QImage)
+		Z_PARAM_OBJ_OF_CLASS(source_obj, phpqt_ce_QRect)
+		Z_PARAM_OPTIONAL
+		Z_PARAM_OBJ_OF_CLASS_OR_LONG(flags_case, phpqt_ce_Qt_ImageConversionFlag, flags_long)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_VALUE_THIS(QPainter, painter);
+
+	QRect *target = static_cast<QRect *>(phpqt_value_arg(target_obj, 1));
+	QImage *image = target == nullptr ? nullptr : static_cast<QImage *>(phpqt_value_arg(image_obj, 2));
+	QRect *source = image == nullptr ? nullptr : static_cast<QRect *>(phpqt_value_arg(source_obj, 3));
+	if (source == nullptr) {
+		RETURN_THROWS();
+	}
+
+	painter->drawImage(*target, *image, *source, Qt::ImageConversionFlags(static_cast<int>(phpqt_enum_value(flags_case, flags_long))));
+}
+
 ZEND_METHOD(QPainter, drawText)
 {
 	zend_object *rect_obj;

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 838eea1f847ebf458ec1b7c328f1646a36b8a31e */
+ * Stub hash: c48886046a001c8436738546f853570ee00e6991 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QPoint___construct, 0, 0, 2)
 	ZEND_ARG_TYPE_INFO(0, xpos, IS_LONG, 0)
@@ -152,6 +152,19 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QKeySequence_fromString, 0,
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, format, QKeySequence\\SequenceFormat, 0, "QKeySequence\\SequenceFormat::PORTABLE_TEXT")
 ZEND_END_ARG_INFO()
 
+#define arginfo_class_QRegion___construct arginfo_class_QModelIndex___construct
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QRegion_united, 0, 1, QRegion, 0)
+	ZEND_ARG_OBJ_INFO(0, rect, QRect, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_QRegion_rectCount arginfo_class_QPoint_x
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QRegion_boundingRect, 0, 0, QRect, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_QRegion_isEmpty arginfo_class_QPoint_isNull
+
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QByteArray___construct, 0, 0, 1)
 	ZEND_ARG_TYPE_INFO(0, data, IS_STRING, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, size, IS_LONG, 0, "-1")
@@ -210,6 +223,11 @@ ZEND_METHOD(QKeySequence, __construct);
 ZEND_METHOD(QKeySequence, toString);
 ZEND_METHOD(QKeySequence, isEmpty);
 ZEND_METHOD(QKeySequence, fromString);
+ZEND_METHOD(QRegion, __construct);
+ZEND_METHOD(QRegion, united);
+ZEND_METHOD(QRegion, rectCount);
+ZEND_METHOD(QRegion, boundingRect);
+ZEND_METHOD(QRegion, isEmpty);
 ZEND_METHOD(QByteArray, __construct);
 ZEND_METHOD(QByteArray, size);
 ZEND_METHOD(QByteArray, pointer);
@@ -296,6 +314,15 @@ static const zend_function_entry class_QKeySequence_methods[] = {
 	ZEND_ME(QKeySequence, toString, arginfo_class_QKeySequence_toString, ZEND_ACC_PUBLIC)
 	ZEND_ME(QKeySequence, isEmpty, arginfo_class_QKeySequence_isEmpty, ZEND_ACC_PUBLIC)
 	ZEND_ME(QKeySequence, fromString, arginfo_class_QKeySequence_fromString, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_QRegion_methods[] = {
+	ZEND_ME(QRegion, __construct, arginfo_class_QRegion___construct, ZEND_ACC_PUBLIC)
+	ZEND_ME(QRegion, united, arginfo_class_QRegion_united, ZEND_ACC_PUBLIC)
+	ZEND_ME(QRegion, rectCount, arginfo_class_QRegion_rectCount, ZEND_ACC_PUBLIC)
+	ZEND_ME(QRegion, boundingRect, arginfo_class_QRegion_boundingRect, ZEND_ACC_PUBLIC)
+	ZEND_ME(QRegion, isEmpty, arginfo_class_QRegion_isEmpty, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -406,6 +433,16 @@ static zend_class_entry *register_class_QKeySequence(void)
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "QKeySequence", class_QKeySequence_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_QRegion(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "QRegion", class_QRegion_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;

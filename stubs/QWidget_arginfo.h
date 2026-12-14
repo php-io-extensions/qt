@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: f5e9945bc8a2a7e9b8fac01a9bf894e92b38f45b */
+ * Stub hash: 1a965cb57a581e62c9b574b1118068fa290758e3 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QWidget___construct, 0, 0, 0)
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, parent, QWidget, 1, "null")
@@ -24,6 +24,10 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QWidget_setVisible, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, visible, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QWidget_repaint, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, region, QRegion, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QWidget_setGraphicsEffect, 0, 1, IS_VOID, 0)
@@ -257,6 +261,7 @@ ZEND_METHOD(QWidget, hide);
 ZEND_METHOD(QWidget, close);
 ZEND_METHOD(QWidget, isVisible);
 ZEND_METHOD(QWidget, setVisible);
+ZEND_METHOD(QWidget, repaint);
 ZEND_METHOD(QWidget, setGraphicsEffect);
 ZEND_METHOD(QWidget, graphicsEffect);
 ZEND_METHOD(QWidget, isWindow);
@@ -337,6 +342,7 @@ static const zend_function_entry class_QWidget_methods[] = {
 	ZEND_ME(QWidget, close, arginfo_class_QWidget_close, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, isVisible, arginfo_class_QWidget_isVisible, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, setVisible, arginfo_class_QWidget_setVisible, ZEND_ACC_PUBLIC)
+	ZEND_ME(QWidget, repaint, arginfo_class_QWidget_repaint, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, setGraphicsEffect, arginfo_class_QWidget_setGraphicsEffect, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, graphicsEffect, arginfo_class_QWidget_graphicsEffect, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, isWindow, arginfo_class_QWidget_isWindow, ZEND_ACC_PUBLIC)

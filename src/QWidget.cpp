@@ -156,6 +156,23 @@ ZEND_METHOD(QWidget, setVisible)
 	widget->setVisible(visible);
 }
 
+ZEND_METHOD(QWidget, repaint)
+{
+	zend_object *region_obj;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(region_obj, phpqt_ce_QRegion)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_THIS(QWidget, widget);
+
+	QRegion *region = static_cast<QRegion *>(phpqt_value_arg(region_obj, 1));
+	if (region == nullptr) {
+		RETURN_THROWS();
+	}
+
+	widget->repaint(*region);
+}
+
 ZEND_METHOD(QWidget, setGraphicsEffect)
 {
 	zend_object *effect = nullptr;

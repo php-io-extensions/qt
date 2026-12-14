@@ -10,6 +10,7 @@
 #include <QtCore/QRect>
 #include <QtCore/QSize>
 #include <QtGui/QKeySequence>
+#include <QtGui/QRegion>
 #include <QtCore/QModelIndex>
 
 #include "../stubs/QValues_arginfo.h"
@@ -28,6 +29,7 @@ zend_class_entry *phpqt_ce_QKeySequence;
 zend_class_entry *phpqt_ce_QKeySequence_SequenceFormat;
 zend_class_entry *phpqt_ce_QByteArray;
 zend_class_entry *phpqt_ce_QModelIndex;
+zend_class_entry *phpqt_ce_QRegion;
 
 template <typename T>
 static void phpqt_destroy(void *ptr)
@@ -74,6 +76,8 @@ void phpqt_register_QValues()
 	phpqt_value_setup(phpqt_ce_QByteArray);
 	phpqt_ce_QModelIndex = register_class_QModelIndex();
 	phpqt_value_setup(phpqt_ce_QModelIndex);
+	phpqt_ce_QRegion = register_class_QRegion();
+	phpqt_value_setup(phpqt_ce_QRegion);
 }
 
 /* The new value in this wrapper; a second __construct() is refused by phpqt_value_fresh. */
@@ -399,6 +403,46 @@ ZEND_METHOD(QKeySequence, fromString)
 
 	phpqt_return_qkeysequence(return_value, QKeySequence::fromString(phpqt_qstring(str),
 		static_cast<QKeySequence::SequenceFormat>(phpqt_enum_value(format, QKeySequence::PortableText))));
+}
+
+/* ---- QRegion ----------------------------------------------------------- */
+
+ZEND_METHOD(QRegion, __construct)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!phpqt_value_fresh(Z_OBJ_P(ZEND_THIS))) {
+		RETURN_THROWS();
+	}
+	phpqt_construct_value(Z_OBJ_P(ZEND_THIS), new QRegion());
+}
+
+ZEND_METHOD(QRegion, united)
+{
+	zend_object *rect_obj;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(rect_obj, phpqt_ce_QRect)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_VALUE_THIS(QRegion, region);
+
+	QRect *rect = static_cast<QRect *>(phpqt_value_arg(rect_obj, 1));
+	if (rect == nullptr) {
+		RETURN_THROWS();
+	}
+
+	phpqt_return_value(return_value, phpqt_ce_QRegion, region->united(*rect));
+}
+
+PHPQT_VALUE_INT(QRegion, rectCount)
+PHPQT_VALUE_BOOL(QRegion, isEmpty)
+
+ZEND_METHOD(QRegion, boundingRect)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_VALUE_THIS(QRegion, region);
+
+	phpqt_return_qrect(return_value, region->boundingRect());
 }
 
 /* ---- QByteArray -------------------------------------------------------- */

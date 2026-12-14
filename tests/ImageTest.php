@@ -250,3 +250,21 @@ it('reads a missing file as a null image and says why', function (): void {
         ->and($image->constBits())->toBe(0)
         ->and($reader->errorString())->not->toBe('');
 });
+
+it('draws the source rectangle of an image into the target rectangle only', function (): void {
+    testApplication();
+    // QByteArray(const char *) stops at the first NUL, so no byte of either image is zero.
+    $red = new QByteArray(str_repeat("\x01\x01\xff\xff", 16));
+    $blue = new QByteArray(str_repeat("\xff\x01\x01\xff", 16));
+    $source = new QImage($red->pointer(), 4, 4, 16, QImage\Format::ARGB32_PREMULTIPLIED);
+    $target = new QImage($blue->pointer(), 4, 4, 16, QImage\Format::ARGB32_PREMULTIPLIED);
+
+    $painter = new QPainter($target);
+    $painter->drawImage(new QRect(1, 1, 2, 2), $source, new QRect(0, 0, 2, 2));
+    $painter->end();
+
+    expect($target->pixel(1, 1))->toBe(0xffff0101)
+        ->and($target->pixel(2, 2))->toBe(0xffff0101)
+        ->and($target->pixel(0, 0))->toBe(0xff0101ff)
+        ->and($target->pixel(3, 3))->toBe(0xff0101ff);
+});

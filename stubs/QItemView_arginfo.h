@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: b1335e65882f590e72d80bc861493295a1ef6429 */
+ * Stub hash: 7f2fc6e9fc3c79c9236f4bc3ab9ca71de5bec899 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QAbstractItemDelegate___construct, 0, 0, 0)
 ZEND_END_ARG_INFO()
@@ -75,6 +75,13 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QPainter_drawPixmap, 0, 2, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, targetRect, QRect, 0)
 	ZEND_ARG_OBJ_INFO(0, pixmap, QPixmap, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QPainter_drawImage, 0, 3, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, targetRect, QRect, 0)
+	ZEND_ARG_OBJ_INFO(0, image, QImage, 0)
+	ZEND_ARG_OBJ_INFO(0, sourceRect, QRect, 0)
+	ZEND_ARG_OBJ_TYPE_MASK(0, flags, Qt\\ImageConversionFlag, MAY_BE_LONG, "Qt\\ImageConversionFlag::AUTO_COLOR")
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QPainter_drawText, 0, 3, IS_VOID, 0)
@@ -220,6 +227,7 @@ ZEND_METHOD(QPainter, fillRect);
 ZEND_METHOD(QPainter, drawRect);
 ZEND_METHOD(QPainter, drawRoundedRect);
 ZEND_METHOD(QPainter, drawPixmap);
+ZEND_METHOD(QPainter, drawImage);
 ZEND_METHOD(QPainter, drawText);
 ZEND_METHOD(QPainterPath, __construct);
 ZEND_METHOD(QPainterPath, moveTo);
@@ -289,6 +297,7 @@ static const zend_function_entry class_QPainter_methods[] = {
 	ZEND_ME(QPainter, drawRect, arginfo_class_QPainter_drawRect, ZEND_ACC_PUBLIC)
 	ZEND_ME(QPainter, drawRoundedRect, arginfo_class_QPainter_drawRoundedRect, ZEND_ACC_PUBLIC)
 	ZEND_ME(QPainter, drawPixmap, arginfo_class_QPainter_drawPixmap, ZEND_ACC_PUBLIC)
+	ZEND_ME(QPainter, drawImage, arginfo_class_QPainter_drawImage, ZEND_ACC_PUBLIC)
 	ZEND_ME(QPainter, drawText, arginfo_class_QPainter_drawText, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };

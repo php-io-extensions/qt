@@ -1,6 +1,7 @@
 {
     "symbols": {},
     "glue": {
+        "QPaintWidget": {"methods": ["__construct"], "forwards": "QWidget::paintEvent trampoline"},
         "QtException": {"methods": []},
         "QObject": {"methods": ["pointer"], "forwards": "address hand-off"},
         "QMetaObject\\Connection": {"methods": ["isValid"], "forwards": "QMetaObject::Connection::operator bool"},
@@ -35,6 +36,7 @@
         "translate": []
     },
     "sites": {
+        "qapp-paint-widget": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/ApplicationFirstTest.php"},
         "qapp-web-engine-view": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/ApplicationFirstTest.php"},
         "qapp-font-metrics": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/ApplicationFirstTest.php"},
         "qapp-font-info": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/ApplicationFirstTest.php"},
@@ -67,32 +69,15 @@
         "qapp-graphics-view": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/ApplicationFirstTest.php"}
     },
     "typemap": {
-        "QImageCleanupFunction": [
-            "callable"
-        ],
-        "GLuint": [
-            "int"
-        ],
-        "VkInstance": [
-            "int"
-        ],
-        "VkSurfaceKHR": [
-            "int"
-        ],
-        "VkResult": [
-            "int"
-        ],
-        "QUrl::FormattingOptions": [
-            "int"
-        ],
-        "qintptr": [
-            "mixed"
-        ],
-        "QLayoutItem": [
-            "QLayout"
-        ],
-        "QGraphicsItem": [
-            "QGraphicsObject"
-        ]
+        "QPaintDevice": ["QPaintDevice", "QWidget"],
+        "QImageCleanupFunction": ["callable"],
+        "GLuint": ["int"],
+        "VkInstance": ["int"],
+        "VkSurfaceKHR": ["int"],
+        "VkResult": ["int"],
+        "QUrl::FormattingOptions": ["int"],
+        "qintptr": ["mixed"],
+        "QLayoutItem": ["QLayout"],
+        "QGraphicsItem": ["QGraphicsObject"]
     }
 }
