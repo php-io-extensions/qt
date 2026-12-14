@@ -184,4 +184,7 @@ class QWidget extends QObject
 
     /** The window the widget is in: the widget itself when it is a window. */
     public function window(): QWidget {}
+
+    /** The QWindow a native widget is shown through: a window's, once it has been made; null otherwise. */
+    public function windowHandle(): ?QWindow {}
 }

@@ -34,6 +34,16 @@ namespace {
         /** Takes the widget out of the layout; the widget itself stays. */
         public function removeWidget(QWidget $widget): void {}
 
+        /**
+         * setMenuBar(QWidget *): the layout keeps a row above its items for $widget, as a
+         * QMainWindow does for its menu bar; null gives the row up. Qt makes the widget a child of
+         * the layout's parent widget; until the layout has one, the layout keeps the widget alive,
+         * as it does a widget added to it.
+         */
+        public function setMenuBar(?QWidget $widget): void {}
+
+        public function menuBar(): ?QWidget {}
+
         public function indexOf(QWidget $widget): int {}
 
         /**

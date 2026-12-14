@@ -286,6 +286,22 @@ it('finds the window of a widget', function (): void {
         ->and($window->window())->toBe($window);
 });
 
+it('hands back the QWindow a window is shown through, once Qt has made it', function (): void {
+    $window = new QWidget();
+    $child = new QLabel('x', $window);
+
+    expect($window->windowHandle())->toBeNull();
+
+    $window->show();
+    $handle = $window->windowHandle();
+
+    expect($handle)->toBeInstanceOf(QWindow::class)
+        ->and($window->windowHandle())->toBe($handle)
+        ->and($child->windowHandle())->toBeNull();
+
+    $window->close();
+});
+
 it('sets and reads a focus policy', function (): void {
     $widget = new QWidget();
 

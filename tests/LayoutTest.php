@@ -4,6 +4,35 @@ declare(strict_types=1);
 
 beforeEach(fn () => testApplication());
 
+it('keeps a menu bar for a layout, and gives it up', function (): void {
+    $host = new QWidget();
+    $column = new QVBoxLayout($host);
+    $bar = new QMenuBar($host);
+
+    expect($column->menuBar())->toBeNull();
+
+    $column->setMenuBar($bar);
+    expect($column->menuBar())->toBe($bar)
+        ->and($column->indexOf($bar))->toBe(-1);
+
+    $column->setMenuBar(null);
+    expect($column->menuBar())->toBeNull();
+});
+
+it('keeps a parentless menu bar alive for a layout that has no host, and lets it go when the row is given up', function (): void {
+    $layout = new QVBoxLayout();
+    $bar = new QMenuBar();
+    $destroyed = false;
+    QObject::connect($bar, 'destroyed(QObject*)', function () use (&$destroyed): void { $destroyed = true; });
+    $layout->setMenuBar($bar);
+    unset($bar);
+
+    expect($destroyed)->toBeFalse()->and($layout->menuBar())->toBeInstanceOf(QMenuBar::class);
+
+    $layout->setMenuBar(null);
+    expect($destroyed)->toBeTrue()->and($layout->menuBar())->toBeNull();
+});
+
 it('lays widgets out in a box, a grid, and reads sizes back', function (): void {
     $host = new QWidget();
     $column = new QVBoxLayout($host);

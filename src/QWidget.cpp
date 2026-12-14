@@ -816,6 +816,14 @@ ZEND_METHOD(QWidget, removeAction)
 	widget->removeAction(qaction);
 }
 
+ZEND_METHOD(QWidget, windowHandle)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QWidget, widget);
+
+	phpqt_box(return_value, widget->windowHandle());
+}
+
 ZEND_METHOD(QWidget, window)
 {
 	ZEND_PARSE_PARAMETERS_NONE();

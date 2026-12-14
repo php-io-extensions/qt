@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 92e02fbe1eb8a20456f19d5c3045baded8063578 */
+ * Stub hash: b9dca19f7cbd8dab5ca326998c675e16f7dee9b8 */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QLayout_setSpacing, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, spacing, IS_LONG, 0)
@@ -21,6 +21,13 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QLayout_removeWidget, 0, 1
 	ZEND_ARG_OBJ_INFO(0, widget, QWidget, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QLayout_setMenuBar, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, widget, QWidget, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QLayout_menuBar, 0, 0, QWidget, 1)
+ZEND_END_ARG_INFO()
+
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QLayout_indexOf, 0, 1, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, widget, QWidget, 0)
 ZEND_END_ARG_INFO()
@@ -39,8 +46,7 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QLayoutItem___construct, 0, 0, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QLayoutItem_widget, 0, 0, QWidget, 1)
-ZEND_END_ARG_INFO()
+#define arginfo_class_QLayoutItem_widget arginfo_class_QLayout_menuBar
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QLayoutItem_layout, 0, 0, QLayout, 1)
 ZEND_END_ARG_INFO()
@@ -180,6 +186,8 @@ ZEND_METHOD(QLayout, spacing);
 ZEND_METHOD(QLayout, setContentsMargins);
 ZEND_METHOD(QLayout, count);
 ZEND_METHOD(QLayout, removeWidget);
+ZEND_METHOD(QLayout, setMenuBar);
+ZEND_METHOD(QLayout, menuBar);
 ZEND_METHOD(QLayout, indexOf);
 ZEND_METHOD(QLayout, removeItem);
 ZEND_METHOD(QLayout, itemAt);
@@ -222,6 +230,8 @@ static const zend_function_entry class_QLayout_methods[] = {
 	ZEND_ME(QLayout, setContentsMargins, arginfo_class_QLayout_setContentsMargins, ZEND_ACC_PUBLIC)
 	ZEND_ME(QLayout, count, arginfo_class_QLayout_count, ZEND_ACC_PUBLIC)
 	ZEND_ME(QLayout, removeWidget, arginfo_class_QLayout_removeWidget, ZEND_ACC_PUBLIC)
+	ZEND_ME(QLayout, setMenuBar, arginfo_class_QLayout_setMenuBar, ZEND_ACC_PUBLIC)
+	ZEND_ME(QLayout, menuBar, arginfo_class_QLayout_menuBar, ZEND_ACC_PUBLIC)
 	ZEND_ME(QLayout, indexOf, arginfo_class_QLayout_indexOf, ZEND_ACC_PUBLIC)
 	ZEND_ME(QLayout, removeItem, arginfo_class_QLayout_removeItem, ZEND_ACC_PUBLIC)
 	ZEND_ME(QLayout, itemAt, arginfo_class_QLayout_itemAt, ZEND_ACC_PUBLIC)

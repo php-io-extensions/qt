@@ -8,7 +8,6 @@
 #include "ext/standard/info.h"
 #include "ext/spl/spl_exceptions.h"
 #include "../stubs/qt_arginfo.h"
-#include "../stubs/QEventLoop_arginfo.h"
 #include "../stubs/qnamespace_arginfo.h"
 #include "../stubs/QEvent_arginfo.h"
 
@@ -84,6 +83,7 @@ zend_class_entry *phpqt_ce_QObject;
 zend_class_entry *phpqt_ce_QMetaObject_Connection;
 zend_class_entry *phpqt_ce_QMetaObject;
 zend_class_entry *phpqt_ce_QEventLoop_ProcessEventsFlag;
+zend_class_entry *phpqt_ce_QEventLoop;
 zend_class_entry *phpqt_ce_Qt_TimerType;
 zend_class_entry *phpqt_ce_QCoreApplication;
 zend_class_entry *phpqt_ce_QGuiApplication;
@@ -273,7 +273,6 @@ ZEND_FUNCTION(qVersion)
 
 void phpqt_register_enums()
 {
-	phpqt_ce_QEventLoop_ProcessEventsFlag = register_class_QEventLoop_ProcessEventsFlag();
 	phpqt_ce_Qt_TimerType = register_class_Qt_TimerType();
 	phpqt_ce_Qt_WidgetAttribute = register_class_Qt_WidgetAttribute();
 	phpqt_ce_Qt_ApplicationAttribute = register_class_Qt_ApplicationAttribute();
@@ -332,6 +331,7 @@ PHP_MINIT_FUNCTION(qt)
 	phpqt_register_QMetaObject();
 	phpqt_register_QCoreApplication();
 	phpqt_register_QTimer();
+	phpqt_register_QEventLoop();
 	phpqt_register_QAnimation();
 	phpqt_register_QGraphicsEffect();
 	phpqt_register_QSocketNotifier();

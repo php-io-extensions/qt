@@ -1,5 +1,15 @@
 # Log
 
+## 2026-12-14
+
+* New: [surface](api/surface.md) — `QEventLoop` (ctor, exec, exit, quit, isRunning), in `src/QEventLoop.cpp` with the `QEventLoop\ProcessEventsFlag` enum it now registers. A running loop is what Qt's macOS application delegate checks before it ends the process for a Quit. `tests/EventLoopTest.php`, ported from Qt's qeventloop tests. Mac (Qt 6.11.2, PHP 8.4 ZTS and NTS), gamingpc (Qt 6.4.2, ZTS), fnk (Qt 6.8.2, ZTS).
+
+* New: [surface](api/surface.md) — `QWidget::windowHandle()`, the `QWindow` a window is shown through, null before Qt makes it and for a widget that is no window: an event filter on it sees every key and mouse event of the window before its widgets. `tests/WidgetTest.php`. Mac (Qt 6.11.2, ZTS), fnk (Qt 6.8.2, ZTS), gamingpc (Qt 6.4.2, ZTS).
+
+* New: [surface](api/surface.md) — `QPaintWidget`, the `paintEvent()` trampoline (glue; site `qapp-paint-widget`, probed in `tests/Probes/ApplicationFirstTest.php`: Qt aborts with the check off), the value `QRegion`, `QWidget::repaint(QRegion)` and `QPainter::drawImage(QRect, QImage, QRect, flags)`, so PHP paints a plain widget from pixels at an address, by the rectangles that changed. `tests/PaintWidgetTest.php`, `tests/ValuesTest.php`, `tests/ImageTest.php`. Mac (Qt 6.11.2, PHP 8.4 ZTS), gamingpc (Qt 6.4.2, ZTS), fnk (Qt 6.8.2, ZTS). The `typemap` entry `QPaintDevice: [QPaintDevice, QWidget]` was added for a `QPainter(QWidget)` constructor that was not built, and nothing uses it.
+* New: [surface](api/surface.md) — `QLayout::setMenuBar(?QWidget)` and `menuBar()`. A bar with no parent, set on a layout that has no host, is held as an added widget is, and let go when the row is given up or another bar takes it: without the hold PHP deleted the bar while the layout still named it. `tests/LayoutTest.php`, `tests/SurfaceTest.php`. Same three machines.
+* **Open — `LayoutTest` on Linux, both seen on a build of `2aa8a10` too**: on gamingpc (Qt 6.4.2) `QBoxLayout::insertWidget()` past the end segfaults the child (`insertWidget(5, …)` on an empty box: exit 139; an in-range or negative index does not), so "lets Qt answer an insert past the end" fails there. On fnk (Qt 6.8.2, Wayland) "lays a width-capped, centred wrapping label out…" fails with a gap of 8 where it expects one below 0.
+
 ## 2026-12-12
 
 * New: [surface](api/surface.md) — `QImageReader` (ctor, setAutoTransform, read, errorString) and `QImage::convertToFormat()`, `constBits()`, `bytesPerLine()`, so an image file is decoded by Qt and its pixels handed on by address with no pixel read in PHP. `tests/ImageTest.php`. Mac (Qt 6.12, PHP 8.4 ZTS and NTS), gamingpc (Qt 6.4, PHP 8.4 NTS and ZTS), fnk (Qt 6.8, PHP 8.4 ZTS).

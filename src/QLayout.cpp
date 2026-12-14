@@ -221,6 +221,42 @@ ZEND_METHOD(QLayout, removeWidget)
 	phpqt_release_hold(layout, widget);
 }
 
+ZEND_METHOD(QLayout, setMenuBar)
+{
+	zend_object *widget_obj = nullptr;
+	bool failed;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS_OR_NULL(widget_obj, phpqt_ce_QWidget)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_THIS(QLayout, layout);
+
+	QWidget *widget = static_cast<QWidget *>(phpqt_arg(widget_obj, 1, &failed));
+	if (failed) {
+		RETURN_THROWS();
+	}
+
+	QWidget *before = layout->menuBar();
+
+	layout->setMenuBar(widget);
+
+	/* As addWidget: a bar with no parent is kept alive for the layout, and the bar it replaces is let go. */
+	if (widget != nullptr && widget != before) {
+		phpqt_hold_if_parentless(layout, widget_obj, widget);
+	}
+	if (before != nullptr && before != widget) {
+		phpqt_release_hold(layout, before);
+	}
+}
+
+ZEND_METHOD(QLayout, menuBar)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QLayout, layout);
+
+	phpqt_box(return_value, layout->menuBar());
+}
+
 ZEND_METHOD(QLayout, indexOf)
 {
 	zend_object *widget_obj;

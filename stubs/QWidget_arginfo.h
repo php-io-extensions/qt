@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 1a965cb57a581e62c9b574b1118068fa290758e3 */
+ * Stub hash: 7a9a535309f5b235b2aef5a1b3a7d618ea721257 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QWidget___construct, 0, 0, 0)
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, parent, QWidget, 1, "null")
@@ -254,6 +254,9 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QWidget_window, 0, 0, QWidget, 0)
 ZEND_END_ARG_INFO()
 
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QWidget_windowHandle, 0, 0, QWindow, 1)
+ZEND_END_ARG_INFO()
+
 ZEND_METHOD(QWidget, __construct);
 ZEND_METHOD(QWidget, createWindowContainer);
 ZEND_METHOD(QWidget, show);
@@ -333,6 +336,7 @@ ZEND_METHOD(QWidget, setWindowFlags);
 ZEND_METHOD(QWidget, windowModality);
 ZEND_METHOD(QWidget, setWindowModality);
 ZEND_METHOD(QWidget, window);
+ZEND_METHOD(QWidget, windowHandle);
 
 static const zend_function_entry class_QWidget_methods[] = {
 	ZEND_ME(QWidget, __construct, arginfo_class_QWidget___construct, ZEND_ACC_PUBLIC)
@@ -414,6 +418,7 @@ static const zend_function_entry class_QWidget_methods[] = {
 	ZEND_ME(QWidget, windowModality, arginfo_class_QWidget_windowModality, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, setWindowModality, arginfo_class_QWidget_setWindowModality, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, window, arginfo_class_QWidget_window, ZEND_ACC_PUBLIC)
+	ZEND_ME(QWidget, windowHandle, arginfo_class_QWidget_windowHandle, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
