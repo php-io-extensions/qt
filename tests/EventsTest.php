@@ -131,18 +131,28 @@ it('reads a key event\'s text, repeat flag and native codes', function (): void 
         ->and((new QKeyEvent(Type::KEY_PRESS, Qt\Key::F5->value, 0))->text())->toBe('');
 });
 
-it('refuses event ints wider than the C int they become, rather than truncating them', function (): void {
-    $wide = (1 << 32) | Qt\Key::RETURN->value;
+it('round-trips keyboard modifiers and checks the unsigned 16-bit repeat count', function (): void {
+    $mask = 0x40000000 | 0x04000000; // GroupSwitchModifier | ControlModifier
+    $key = new QKeyEvent(Type::KEY_PRESS, Qt\Key::A->value, $mask, 'a', true, 65535);
+    expect($key->modifiers())->toBe($mask)
+        ->and($key->isAutoRepeat())->toBeTrue()
+        ->and(fn () => new QKeyEvent(Type::KEY_PRESS, 0, 0, '', true, 65536))->toThrow(ValueError::class);
+});
+
+it('checks key and mouse arguments against their 32-bit ranges', function (): void {
     $device = QPointingDevice::primaryPointingDevice();
     $at = new QPointF(1.0, 1.0);
 
-    expect(fn () => new QKeyEvent(Type::KEY_PRESS, $wide, 0))->toThrow(ValueError::class)
-        ->and(fn () => new QKeyEvent(Type::KEY_PRESS, 0, 1 << 32))->toThrow(ValueError::class)
-        ->and(fn () => new QMouseEvent(Type::MOUSE_BUTTON_PRESS, $at, $at, 1 << 32, 1, 0, $device))->toThrow(ValueError::class)
-        ->and(fn () => new QMouseEvent(Type::MOUSE_BUTTON_PRESS, $at, $at, 1, 1 << 32, 0, $device))->toThrow(ValueError::class)
-        ->and(fn () => new QMouseEvent(Type::MOUSE_BUTTON_PRESS, $at, $at, 1, 1, 1 << 32, $device))->toThrow(ValueError::class)
-        ->and(fn () => new QContextMenuEvent(Reason::MOUSE, new QPoint(0, 0), new QPoint(0, 0), 1 << 32))->toThrow(ValueError::class)
-        ->and((new QKeyEvent(Type::KEY_PRESS, Qt\Key::RETURN->value, 0x04000000))->modifiers())->toBe(0x04000000);
+    if (PHP_INT_SIZE > 4) {
+        $wide = (1 << 32) | Qt\Key::RETURN->value;
+        expect(fn () => new QKeyEvent(Type::KEY_PRESS, $wide, 0))->toThrow(ValueError::class)
+            ->and(fn () => new QKeyEvent(Type::KEY_PRESS, 0, 1 << 32))->toThrow(ValueError::class)
+            ->and(fn () => new QMouseEvent(Type::MOUSE_BUTTON_PRESS, $at, $at, 1 << 32, 1, 0, $device))->toThrow(ValueError::class)
+            ->and(fn () => new QMouseEvent(Type::MOUSE_BUTTON_PRESS, $at, $at, 1, 1 << 32, 0, $device))->toThrow(ValueError::class)
+            ->and(fn () => new QMouseEvent(Type::MOUSE_BUTTON_PRESS, $at, $at, 1, 1, 1 << 32, $device))->toThrow(ValueError::class)
+            ->and(fn () => new QContextMenuEvent(Reason::MOUSE, new QPoint(0, 0), new QPoint(0, 0), 1 << 32))->toThrow(ValueError::class);
+    }
+    expect((new QKeyEvent(Type::KEY_PRESS, Qt\Key::RETURN->value, 0x04000000))->modifiers())->toBe(0x04000000);
 });
 
 it('names Qt\'s keys at their C values, digits and case-only pairs included', function (): void {
@@ -172,9 +182,11 @@ it('refuses wheel buttons and modifiers wider than 32 bits', function (): void {
     $wheel = fn (int $buttons, int $modifiers) => new QWheelEvent($at, $at, $none, $none, $buttons, $modifiers, Qt\ScrollPhase::NO_SCROLL_PHASE, false,
         Qt\MouseEventSource::MOUSE_EVENT_NOT_SYNTHESIZED, QPointingDevice::primaryPointingDevice());
 
-    expect(fn () => $wheel(1 << 32, 0))->toThrow(ValueError::class)
-        ->and(fn () => $wheel(0, 1 << 32))->toThrow(ValueError::class)
-        ->and($wheel(0, 0x04000000)->modifiers())->toBe(0x04000000);
+    if (PHP_INT_SIZE > 4) {
+        expect(fn () => $wheel(1 << 32, 0))->toThrow(ValueError::class)
+            ->and(fn () => $wheel(0, 1 << 32))->toThrow(ValueError::class);
+    }
+    expect($wheel(0, 0x04000000)->modifiers())->toBe(0x04000000);
 });
 
 it('hands a filter a wheel event as a QWheelEvent', function (): void {
@@ -208,12 +220,18 @@ it('sets the colour scheme, reads it back, and unsets it', function (): void {
     expect(array_map(fn (Qt\ColorScheme $s): int => $s->value, Qt\ColorScheme::cases()))->toBe([0, 1, 2]);
 
     $hints->setColorScheme(Qt\ColorScheme::DARK);
-    expect($hints->colorScheme())->toBe(Qt\ColorScheme::DARK);
-
+    $dark = $hints->colorScheme();
     $hints->setColorScheme(Qt\ColorScheme::LIGHT);
-    expect($hints->colorScheme())->toBe(Qt\ColorScheme::LIGHT);
-
+    $light = $hints->colorScheme();
     $hints->unsetColorScheme();
+
+    // Under Xvfb the xcb platform can report no scheme and ignore both requests.
+    $unknown = Qt\ColorScheme::UNKNOWN;
+    if ($system === $unknown && QGuiApplication::platformName() === 'xcb' && $dark === $unknown) {
+        expect($light)->toBe($unknown);
+    } else {
+        expect([$dark, $light])->toBe([Qt\ColorScheme::DARK, Qt\ColorScheme::LIGHT]);
+    }
     expect($hints->colorScheme())->toBe($system);
 })->skip(fn () => ! method_exists(QStyleHints::class, 'setColorScheme'), 'Qt older than 6.8');
 

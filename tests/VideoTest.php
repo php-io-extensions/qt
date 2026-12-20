@@ -11,13 +11,15 @@ it('plays a clip to its end and reports a missing file', function (): void {
     $audio->setMuted(true);
     $video = new QVideoWidget();
     $player->setAudioOutput($audio);
-    $player->setVideoOutput($video);
+    $video->resize(320, 240);
     $video->show();
+    processUntil(fn () => $video->windowHandle()?->isExposed() === true);
+    $player->setVideoOutput($video);
     $statuses = [];
     QObject::connect($player, 'mediaStatusChanged(QMediaPlayer::MediaStatus)', function (int $s) use (&$statuses): void { $statuses[] = $s; });
     $player->setSource(QUrl::fromLocalFile(__DIR__.'/fixtures/clip.mp4'));
     $player->play();
-    processUntil(fn () => in_array(QMediaPlayer\MediaStatus::END_OF_MEDIA->value, $statuses, true), 8000);
+    processUntil(function () use (&$statuses): bool { return in_array(QMediaPlayer\MediaStatus::END_OF_MEDIA->value, $statuses, true); }, 8000);
 
     expect($statuses)->toContain(QMediaPlayer\MediaStatus::END_OF_MEDIA->value)
         ->and($player->duration())->toBeGreaterThan(900)
@@ -30,7 +32,9 @@ it('plays a clip to its end and reports a missing file', function (): void {
     QObject::connect($player, 'errorOccurred(QMediaPlayer::Error,QString)', function (int $e, string $m) use (&$errors): void { $errors[] = $e; });
     $player->setSource(QUrl::fromLocalFile('/nope/clip.mp4'));
     $player->play();
-    processUntil(fn () => $errors !== [], 5000);
+    processUntil(function () use (&$errors, $player): bool {
+        return $errors !== [] && $player->mediaStatus() === QMediaPlayer\MediaStatus::INVALID_MEDIA;
+    }, 5000);
     expect($errors)->not->toBe([])->and($player->mediaStatus())->toBe(QMediaPlayer\MediaStatus::INVALID_MEDIA)
         ->and($player->errorString())->not->toBe('');
     $video->close();
@@ -57,12 +61,23 @@ it('plays a clip into a QGraphicsVideoItem in a QGraphicsView', function (): voi
     QObject::connect($player, 'mediaStatusChanged(QMediaPlayer::MediaStatus)', function (int $s) use (&$statuses): void { $statuses[] = $s; });
     $player->setSource(QUrl::fromLocalFile(__DIR__.'/fixtures/clip.mp4'));
     $player->play();
-    processUntil(fn () => in_array(QMediaPlayer\MediaStatus::END_OF_MEDIA->value, $statuses, true), 8000);
+    processUntil(function () use (&$statuses): bool { return in_array(QMediaPlayer\MediaStatus::END_OF_MEDIA->value, $statuses, true); }, 8000);
 
     expect($statuses)->toContain(QMediaPlayer\MediaStatus::END_OF_MEDIA->value)
         ->and($player->hasVideo())->toBeTrue()
         ->and($view->testAttribute(Qt\WidgetAttribute::NATIVE_WINDOW))->toBeFalse();
     $view->close();
+});
+
+it('accepts zero and combined QUrl formatting flags and rejects values outside uint', function (): void {
+    $url = new QUrl('https://example.test/a b#section');
+    expect($url->toString(0))->toBe('https://example.test/a b#section')
+        ->and($url->toString(QUrl::FULLY_ENCODED | QUrl::REMOVE_FRAGMENT))->toBe('https://example.test/a%20b')
+        ->and($url->toString((int) 0x80000000 | QUrl::REMOVE_FRAGMENT))->toBe('https://example.test/a b');
+    if (PHP_INT_SIZE > 4) {
+        expect(fn () => $url->toString(-1))->toThrow(ValueError::class)
+            ->and(fn () => $url->toString(1 << 32))->toThrow(ValueError::class);
+    }
 });
 
 it('pauses, seeks and loops', function (): void {

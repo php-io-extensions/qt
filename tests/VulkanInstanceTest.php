@@ -75,7 +75,7 @@ it('makes a surface for a VulkanSurface window', function (): void {
 
     $surface = QVulkanInstance::surfaceForWindow($window);
 
-    expect($surface)->toBeGreaterThan(0)
+    expect($surface)->not->toBe(0)
         ->and($window->vulkanInstance())->toBe($instance);
     $window->close();
     $instance->destroy();
@@ -119,7 +119,7 @@ it('gives up the platform window, and Qt\'s surface with it, on destroy()', func
 
     $window->destroy();
 
-    expect($before)->toBeGreaterThan(0)
+    expect($before)->not->toBe(0)
         ->and($window->isExposed())->toBeFalse()
         ->and(QVulkanInstance::surfaceForWindow($window))->toBe(0);
     $window->setVulkanInstance(null);

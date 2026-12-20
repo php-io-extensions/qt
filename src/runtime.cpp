@@ -1,12 +1,15 @@
 #include "runtime.h"
+#include <cinttypes>
 #include "php_network.h"
 
-/* Inside php-src the header is there whether or not ext/sockets is built; HAVE_SOCKETS says it is. */
+/* Debian and Ubuntu ship the header but leave HAVE_SOCKETS unset for shared
+ * ext/sockets. We need its struct only and look up the Socket class at runtime. */
 #if __has_include("ext/sockets/php_sockets.h")
-# include "ext/sockets/php_sockets.h"
-# ifdef HAVE_SOCKETS
-#  define PHPQT_HAVE_SOCKETS 1
+# ifndef HAVE_SOCKETS
+#  define HAVE_SOCKETS 1
 # endif
+# include "ext/sockets/php_sockets.h"
+# define PHPQT_HAVE_SOCKETS 1
 #endif
 
 #include <QtCore/QByteArray>
@@ -120,7 +123,7 @@ void phpqt_object_setup(zend_class_entry *ce)
 
 	if (!handlers_ready) {
 		memcpy(&phpqt_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-		phpqt_handlers.offset = XtOffsetOf(phpqt_object, std);
+		phpqt_handlers.offset = offsetof(phpqt_object, std);
 		phpqt_handlers.free_obj = phpqt_free_object;
 		phpqt_handlers.clone_obj = nullptr;
 		phpqt_handlers.compare = zend_objects_not_comparable;
@@ -327,10 +330,10 @@ bool phpqt_require_callable(zval *callable, uint32_t arg_num)
 }
 
 /* A PHP int handed to a narrower C type: values the C type cannot hold are a ValueError. */
-bool phpqt_long_fits(zend_long value, zend_long min, zend_long max, uint32_t arg_num)
+bool phpqt_long_fits(zend_long value, zend_long min, int64_t max, uint32_t arg_num)
 {
 	if (value < min || value > max) {
-		zend_argument_value_error(arg_num, "must be between " ZEND_LONG_FMT " and " ZEND_LONG_FMT, min, max);
+		zend_argument_value_error(arg_num, "must be between " ZEND_LONG_FMT " and %" PRId64, min, max);
 		return false;
 	}
 

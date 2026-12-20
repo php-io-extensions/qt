@@ -8,6 +8,14 @@ if (! extension_loaded('qt')) {
     throw new RuntimeException('The qt extension is not loaded; run pest with -d extension=/path/to/qt.so');
 }
 
+// Qt 6.4's GStreamer video widget cannot link its GL sink under Xvfb.
+// Use software rendering for both that widget and WebEngine's Qt Quick surface.
+if (PHP_OS_FAMILY === 'Linux' && str_starts_with(qVersion(), '6.4.')
+    && str_contains((string) getenv('XAUTHORITY'), '/xvfb-run.')) {
+    putenv('QT_XCB_GL_INTEGRATION=none');
+    putenv('QT_QUICK_BACKEND=software');
+}
+
 /** The one application a process may hold. */
 function testApplication(): QApplication
 {

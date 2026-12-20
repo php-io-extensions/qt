@@ -5,7 +5,7 @@ description: One PHP object per QObject, guarded by QPointer; PHP deletes what i
 resource: src/runtime.cpp
 tags: [qt, zend, lifetime]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-10-19T02:24:03Z }
+generated: { by: Codex, at: 2026-12-20T18:00:00Z }
 sources:
   - id: runtime
     resource: src/runtime.cpp
@@ -20,7 +20,7 @@ sources:
 
 # Overview
 
-`phpqt_object { QPointer<QObject> *guard; QObject *raw; bool owned; int argc; char **argv; char **strings; int string_count; zend_object std; }`. Qt members sit behind pointers so the struct stays standard-layout for `XtOffsetOf`.[^header]
+`phpqt_object { QPointer<QObject> *guard; QObject *raw; bool owned; int argc; char **argv; char **strings; int string_count; zend_object std; }`. Qt members sit behind pointers so the struct stays standard-layout for standard `offsetof`, including on PHP 8.6.[^header]
 
 * Guard: `QPointer` nulls itself when Qt deletes the object; every method goes through `PHPQT_THIS`, which throws `QtException("<Class> has been deleted by Qt")` instead of touching freed memory.
 * Identity: module global `boxes` maps address → wrapper. Boxing returns the existing wrapper only while its guard still points at that address, so an address Qt reuses gets a fresh wrapper.

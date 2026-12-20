@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-20
+
+* 0.12.0 adds [APT release dispatch and Pest 5](runbooks/build.md). CI builds NTS and ZTS for PHP 8.4 through 8.6. Shared ext-sockets builds resolve Socket objects at runtime, and [wrapper offsets](architecture/object-model.md) use standard `offsetof` for PHP 8.6.
+* On 32-bit PHP, event masks use a wide upper bound, [URL options](api/video.md) preserve the sign bit and [Vulkan surfaces](api/surface.md) keep all 64 bits. The suite checks native integer boundaries, signed pixel values and nonzero addresses.
+* [Video](api/video.md) and [WebEngine](api/web-engine.md) tests observe live callback results under Xvfb. [Box layout](api/layout.md) tests use the documented negative append index on Qt 6.4.2.
+
 ## 2026-12-14
 
 * New: [surface](api/surface.md) — `QEventLoop` (ctor, exec, exit, quit, isRunning), in `src/QEventLoop.cpp` with the `QEventLoop\ProcessEventsFlag` enum it now registers. A running loop is what Qt's macOS application delegate checks before it ends the process for a Quit. `tests/EventLoopTest.php`, ported from Qt's qeventloop tests. Mac (Qt 6.11.2, PHP 8.4 ZTS and NTS), gamingpc (Qt 6.4.2, ZTS), fnk (Qt 6.8.2, ZTS).

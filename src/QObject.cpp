@@ -63,7 +63,7 @@ void phpqt_register_QMetaObject()
 	phpqt_ce_QMetaObject_Connection->create_object = phpqt_connection_create;
 
 	memcpy(&phpqt_connection_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-	phpqt_connection_handlers.offset = XtOffsetOf(phpqt_connection, std);
+	phpqt_connection_handlers.offset = offsetof(phpqt_connection, std);
 	phpqt_connection_handlers.free_obj = phpqt_connection_free;
 	phpqt_connection_handlers.clone_obj = nullptr;
 	phpqt_ce_QMetaObject_Connection->default_object_handlers = &phpqt_connection_handlers;

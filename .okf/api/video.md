@@ -5,7 +5,7 @@ description: QMediaPlayer + QAudioOutput + QVideoWidget over the platform media 
 resource: src/QMultimedia.cpp
 tags: [qt, multimedia, video]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-11-28T21:00:00Z }
+generated: { by: Codex, at: 2026-12-20T18:05:00Z }
 sources:
   - id: source
     resource: src/QMultimedia.cpp
@@ -36,6 +36,10 @@ Reads: `position()`, `duration()` (ms; duration is known once `LOADED`), `playba
 `QGraphicsVideoItem` (`QtMultimediaWidgets`) is the other video output: an item in a `QGraphicsScene` that a `QGraphicsView` draws in its viewport, so it needs no native window, where `QVideoWidget` embeds one. Ctor(?parent `QGraphicsObject`; a parent item deletes it, so PHP does not), setSize(`QSizeF`), fitted by Qt's aspect-ratio mode, `Qt::KeepAspectRatio` at first. `$scene->addItem($item); $view->setScene($scene); $player->setVideoOutput($item);`. It needs no application site: made with no QApplication it survives.[^source]
 
 Build: `config.m4` requires `Qt6Multimedia >= 6.4 Qt6MultimediaWidgets >= 6.4` beside Widgets/Gui/Core. Both installers refuse to build without the modules and without a backend plugin in `$(qtpaths6 --query QT_INSTALL_PLUGINS)/multimedia`. Packages: Debian trixie `qt6-multimedia-dev libqt6multimediawidgets6`; the FFmpeg backend, `libffmpegmediaplugin.so`, ships in `libqt6multimedia6`, which the dev package pulls in (trixie has no separate plugins package), and `qtpaths6` in `qt6-base-dev-tools`. Homebrew `qt` carries both modules and the darwin (AVFoundation) plugin.[^config]
+
+Under Xvfb on Qt 6.4, the Pest bootstrap disables XCB OpenGL integration and selects the software Qt Quick backend. This lets GStreamer link its video sink and keeps WebEngine on the same rendering path. The test waits for the video window to be exposed before attaching the player.
+
+`QUrl::toString()` takes an unsigned 32-bit formatting mask. On 32-bit PHP, bit 31 is the sign bit and every PHP integer supplies a valid bit pattern. Wider PHP builds check the range before converting.
 
 Proven on both: macOS Qt 6.11.2 and Pi 5 Qt 6.8.2 play `tests/fixtures/clip.mp4` (H.264 + AAC, 64×64, 1.2 s, made with ffmpeg) to `END_OF_MEDIA` and report `/nope/clip.mp4` as `INVALID_MEDIA` with an error.[^test]
 

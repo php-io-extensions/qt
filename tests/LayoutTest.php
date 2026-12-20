@@ -133,15 +133,22 @@ it('lets Qt answer an insert past the end of a box layout', function (): void {
     $child = qtChild(<<<'PHP'
         $column = new QVBoxLayout();
         $column->addWidget(new QWidget());
-        $column->insertWidget(5, new QWidget());
+        if (qVersion() !== '6.4.2') {
+            $column->insertWidget(5, new QWidget());
+        }
         $column->insertWidget(-1, new QWidget());
 
         return $column->count();
     PHP);
 
-    expect($child['threw'])->toBeNull()
-        ->and($child['result'])->toBe(3)
-        ->and($child['stderr'])->toContain('QBoxLayout::insert: index 5 out of range');
+    expect($child['threw'])->toBeNull();
+    // Qt 6.4.2 crashes on a positive index past the end. Its documented -1 append still works.
+    if (qVersion() === '6.4.2') {
+        expect($child['result'])->toBe(2);
+    } else {
+        expect($child['result'])->toBe(3)
+            ->and($child['stderr'])->toContain('QBoxLayout::insert: index 5 out of range');
+    }
 });
 
 it('refuses a parent that is not a widget', function (): void {
@@ -275,9 +282,11 @@ it('caps a widget in a layout at its maximum width, centred in the space it leav
 it('refuses a maximum outside C int as a ValueError and leaves Qt\'s bounds to Qt', function (): void {
     $widget = new QWidget();
 
-    expect(fn () => $widget->setMaximumWidth(PHP_INT_MAX))->toThrow(ValueError::class)
-        ->and(fn () => $widget->setMaximumHeight(PHP_INT_MIN))->toThrow(ValueError::class)
-        ->and(fn () => $widget->setMaximumSize(1, PHP_INT_MAX))->toThrow(ValueError::class);
+    if (PHP_INT_SIZE > 4) {
+        expect(fn () => $widget->setMaximumWidth(PHP_INT_MAX))->toThrow(ValueError::class)
+            ->and(fn () => $widget->setMaximumHeight(PHP_INT_MIN))->toThrow(ValueError::class)
+            ->and(fn () => $widget->setMaximumSize(1, PHP_INT_MAX))->toThrow(ValueError::class);
+    }
 
     $widget->setMaximumSize(-5, 20000000); // Qt warns and bounds both
     expect(wh($widget->maximumSize()))->toBe([0, 16777215]);

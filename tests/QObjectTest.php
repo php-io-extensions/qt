@@ -13,7 +13,7 @@ it('creates, names and parents objects', function (): void {
         ->and($child->parent())->toBe($parent)
         ->and($child->inherits('QObject'))->toBeTrue()
         ->and($child->inherits('QTimer'))->toBeFalse()
-        ->and($child->pointer())->toBeGreaterThan(0);
+        ->and($child->pointer())->not->toBe(0);
 
     $child->setParent(null);
     expect($child->parent())->toBeNull();

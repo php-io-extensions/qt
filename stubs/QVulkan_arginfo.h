@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 4cc8a6b69d47b65fb0404129721dabb0ac58e366 */
+ * Stub hash: 99ef24a2d3ed06b9a101c7d1128f77457b26d6e7 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QVulkanInstance___construct, 0, 0, 0)
 ZEND_END_ARG_INFO()
@@ -21,9 +21,17 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QVulkanInstance_destroy, 0, 0, IS_VOID, 0)
 ZEND_END_ARG_INFO()
 
+#if SIZEOF_ZEND_LONG == 4
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_MASK_EX(arginfo_class_QVulkanInstance_surfaceForWindow, 0, 1, MAY_BE_LONG|MAY_BE_STRING)
+	ZEND_ARG_OBJ_INFO(0, window, QWindow, 0)
+ZEND_END_ARG_INFO()
+#endif
+
+#if !(SIZEOF_ZEND_LONG == 4)
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QVulkanInstance_surfaceForWindow, 0, 1, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, window, QWindow, 0)
 ZEND_END_ARG_INFO()
+#endif
 
 ZEND_METHOD(QVulkanInstance, __construct);
 ZEND_METHOD(QVulkanInstance, setVkInstance);
@@ -32,7 +40,12 @@ ZEND_METHOD(QVulkanInstance, isValid);
 ZEND_METHOD(QVulkanInstance, errorCode);
 ZEND_METHOD(QVulkanInstance, vkInstance);
 ZEND_METHOD(QVulkanInstance, destroy);
+#if SIZEOF_ZEND_LONG == 4
 ZEND_METHOD(QVulkanInstance, surfaceForWindow);
+#endif
+#if !(SIZEOF_ZEND_LONG == 4)
+ZEND_METHOD(QVulkanInstance, surfaceForWindow);
+#endif
 
 static const zend_function_entry class_QVulkanInstance_methods[] = {
 	ZEND_ME(QVulkanInstance, __construct, arginfo_class_QVulkanInstance___construct, ZEND_ACC_PUBLIC)
@@ -42,7 +55,12 @@ static const zend_function_entry class_QVulkanInstance_methods[] = {
 	ZEND_ME(QVulkanInstance, errorCode, arginfo_class_QVulkanInstance_errorCode, ZEND_ACC_PUBLIC)
 	ZEND_ME(QVulkanInstance, vkInstance, arginfo_class_QVulkanInstance_vkInstance, ZEND_ACC_PUBLIC)
 	ZEND_ME(QVulkanInstance, destroy, arginfo_class_QVulkanInstance_destroy, ZEND_ACC_PUBLIC)
+#if SIZEOF_ZEND_LONG == 4
 	ZEND_ME(QVulkanInstance, surfaceForWindow, arginfo_class_QVulkanInstance_surfaceForWindow, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+#endif
+#if !(SIZEOF_ZEND_LONG == 4)
+	ZEND_ME(QVulkanInstance, surfaceForWindow, arginfo_class_QVulkanInstance_surfaceForWindow, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+#endif
 	ZEND_FE_END
 };
 

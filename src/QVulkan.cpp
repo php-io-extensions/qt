@@ -124,7 +124,16 @@ ZEND_METHOD(QVulkanInstance, surfaceForWindow)
 	if (failed) {
 		RETURN_THROWS();
 	}
-	RETURN_LONG(static_cast<zend_long>(reinterpret_cast<uintptr_t>(QVulkanInstance::surfaceForWindow(window))));
+	const VkSurfaceKHR surface = QVulkanInstance::surfaceForWindow(window);
+#if SIZEOF_ZEND_LONG == 4
+	/* Vulkan non-dispatchable handles are uint64_t even on 32-bit platforms. */
+	if (surface > ZEND_LONG_MAX) {
+		RETURN_STR(zend_u64_to_str(surface));
+	}
+	RETURN_LONG(static_cast<zend_long>(surface));
+#else
+	RETURN_LONG(static_cast<zend_long>(reinterpret_cast<uintptr_t>(surface)));
+#endif
 }
 
 #else

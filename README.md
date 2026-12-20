@@ -51,7 +51,7 @@ QObject::connect($notifier, 'activated(QSocketDescriptor,QSocketNotifier::Type)'
 
 ```bash
 # Debian, Ubuntu, Raspberry Pi OS
-sudo apt install build-essential g++ pkg-config php8.4-dev qt6-base-dev qt6-base-dev-tools \
+sudo apt install build-essential g++ pkg-config php8.4-dev qt6-base-dev qt6-base-dev-tools qt6-base-private-dev libqt6opengl6-dev libvulkan-dev \
     qt6-multimedia-dev libqt6multimedia6 libqt6multimediawidgets6 qt6-webengine-dev qt6-wayland
 
 # macOS: Xcode Command Line Tools, and Homebrew's PHP ships phpize and php-config
@@ -99,7 +99,7 @@ $ php --ri qt
 qt
 
 qt support => enabled
-Version => 0.11.3
+Version => 0.12.0
 Qt => 6.11.2 (built 6.11.2)
 ```
 
@@ -122,7 +122,7 @@ style them, drive the common controls and play video:
 | `QWidget` | constructor, `createWindowContainer` (static; the container owns the window), `show`, `hide`, `close`, `isVisible`, `setVisible`, `isWindow`, `window`, `windowFlags`, `setWindowFlags`, `windowModality`, `setWindowModality`, `isActiveWindow`, `activateWindow`, `setFocus`, `clearFocus`, `hasFocus`, `focusPolicy`, `setFocusPolicy` (`Qt\FocusPolicy`), `setTabOrder` (static), `raise`, `windowTitle`, `setWindowTitle`, `resize`, `width`, `height`, `size`, `sizeHint`, `pos`, `geometry`, `setGeometry`, `move`, `setMinimumSize`, `minimumWidth`, `minimumHeight`, `setFixedSize`, `setSizePolicy`, `setLayout`, `layout`, `isEnabled`, `setEnabled`, `styleSheet`, `setStyleSheet`, `font`, `setFont`, `setParent` (widgets only), `parentWidget`, `setAttribute`, `testAttribute` |
 | `QWindow`, `QSurface\SurfaceType` | constructor (needs a `QGuiApplication`), `setSurfaceType`, `surfaceType`, `winId` (the native handle: an `NSView` address on macOS; creates the platform window when it has none), `create`, `show`, `hide`, `destroy`, `isExposed`, `resize`, `close`, `width`, `height`, `devicePixelRatio`, `nativeInterface`, `setVulkanInstance`, `vulkanInstance`; the seven surface types |
 | `QNativeInterface\QX11Application`, `QNativeInterface\QWaylandApplication`, `QNativeInterface\Private\QWaylandWindow` | Linux only. `QGuiApplication::nativeInterface(string $interface)` and `QWindow::nativeInterface(string $interface)` are Qt's `nativeInterface<T>()` with `T` named by its PHP class; null where the platform has no such interface. `QX11Application::display()` is the Xlib `Display` address. On Qt 6.5 or newer: `QWaylandApplication::display()` is the `wl_display` address and `QWaylandWindow::surface()` the window's `wl_surface` address |
-| `QVulkanInstance` | constructor, `setVkInstance` (adopts a `VkInstance` address, e.g. ext-vulkan's `VkInstance::pointer()`), `create`, `isValid`, `errorCode`, `vkInstance`, `destroy`, static `surfaceForWindow` (a `VkSurfaceKHR` address). Present when Qt was built with Vulkan. On macOS set `QT_VULKAN_LIB` to the loader (`$(pkg-config --variable=libdir vulkan)/libvulkan.1.dylib`): Qt loads it by name and Homebrew's is outside dyld's search path |
+| `QVulkanInstance` | constructor, `setVkInstance` (adopts a `VkInstance` address, e.g. ext-vulkan's `VkInstance::pointer()`), `create`, `isValid`, `errorCode`, `vkInstance`, `destroy`, static `surfaceForWindow` (a `VkSurfaceKHR` handle, returned as a decimal string on 32-bit PHP when it exceeds `PHP_INT_MAX`). Present when Qt was built with Vulkan. On macOS set `QT_VULKAN_LIB` to the loader (`$(pkg-config --variable=libdir vulkan)/libvulkan.1.dylib`): Qt loads it by name and Homebrew's is outside dyld's search path |
 | `QMainWindow` | constructor, `menuBar`, `setMenuBar`, `centralWidget`, `setCentralWidget` |
 | `QMenuBar`, `QMenu` | constructors, `addMenu(title)`, `addAction`, `clear`, `isNativeMenuBar`, `setNativeMenuBar`; `title`, `setTitle`, `addSeparator`, `isEmpty`, `menuAction`, `popup(QPoint, ?QAction)` |
 | `QAction` | constructor, `text`, `setText`, `setIcon` (`QIcon`), `isCheckable`, `setCheckable`, `isChecked`, `setChecked`, `isEnabled`, `setEnabled`, `isSeparator`, `setSeparator`, `menuRole`, `setMenuRole`, `shortcut`, `setShortcut` (`QKeySequence`), `trigger`, `toggle` |
@@ -205,6 +205,9 @@ php84 scripts/support.php --check   # exits 1 when either is stale
 ```
 
 ## Running the test suite
+
+The suite uses Pest 5. On headless Linux, install the test packages listed in
+`extra.venusian.system.apt.test` in `composer.json` and run Pest under `xvfb-run -a`.
 
 ```bash
 composer install

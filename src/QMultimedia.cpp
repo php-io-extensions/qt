@@ -98,9 +98,12 @@ ZEND_METHOD(QUrl, toString)
 		Z_PARAM_LONG(options)
 	ZEND_PARSE_PARAMETERS_END();
 	PHPQT_VALUE_THIS(QUrl, url);
+	/* On 32-bit PHP the sign bit is bit 31 of the unsigned flag mask. */
+#if SIZEOF_ZEND_LONG > 4
 	if (!phpqt_long_fits(options, 0, UINT_MAX, 1)) {
 		RETURN_THROWS();
 	}
+#endif
 
 	phpqt_return_qstring(return_value, url->toString(QUrl::FormattingOptions(QFlag(static_cast<uint>(options)))));
 }

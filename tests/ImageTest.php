@@ -113,7 +113,7 @@ it('fills a pixmap with a colour, white by default, transparent with alpha 0', f
     $pixmap = solidPixmap(4, "\x00\x00\xff");
 
     $pixmap->fill();
-    expect($pixmap->toImage()->pixel(1, 1))->toBe(0xffffffff);
+    expect($pixmap->toImage()->pixel(1, 1))->toBe((int) 0xffffffff);
 
     $pixmap->fill(new QColor(0, 0, 0, 0));
     $image = $pixmap->toImage();
@@ -124,7 +124,7 @@ it('fills a pixmap with a colour, white by default, transparent with alpha 0', f
 it('reads Qt\'s answers for a pixel outside the image', function (): void {
     $image = solidPixmap(2, "\xff\x00\x00")->toImage();
 
-    expect($image->pixel(0, 0))->toBe(0xffff0000)
+    expect($image->pixel(0, 0))->toBe((int) 0xffff0000)
         ->and($image->pixelColor(0, 0)->red())->toBe(255)
         ->and($image->pixel(5, 5))->toBe(12345)
         ->and($image->pixelColor(5, 5)->isValid())->toBeFalse();
@@ -157,7 +157,7 @@ it('paints a pixmap through a path rounded at the bottom corners only into a tra
     $image = $target->toImage();
     expect($image->pixelColor(0, 0)->alpha())->toBe(255)
         ->and($image->pixelColor($size - 1, 0)->alpha())->toBe(255)
-        ->and($image->pixel(0, 0))->toBe(0xffff0000)
+        ->and($image->pixel(0, 0))->toBe((int) 0xffff0000)
         ->and($image->pixelColor(0, $size - 1)->alpha())->toBe(0)
         ->and($image->pixelColor($size - 1, $size - 1)->alpha())->toBe(0)
         ->and($image->pixelColor($size / 2, $size / 2)->alpha())->toBe(255);
@@ -177,7 +177,7 @@ it('clips to a rounded rect and ends the painting when the painter is freed', fu
     $image = $target->toImage();
     expect($image->pixelColor(0, 0)->alpha())->toBe(0)
         ->and($image->pixelColor(19, 19)->alpha())->toBe(0)
-        ->and($image->pixel(10, 10))->toBe(0xff00ff00);
+        ->and($image->pixel(10, 10))->toBe((int) 0xff00ff00);
 });
 
 it('keeps the device a painter paints on after its PHP variable is gone', function (): void {
@@ -195,7 +195,7 @@ it('paints on an image, and makes an inactive painter with no device', function 
     $painter->fillRect(new QRect(0, 0, 2, 2), new QColor(0, 0, 255));
     $painter->end();
 
-    expect($image->pixel(1, 1))->toBe(0xff0000ff)
+    expect($image->pixel(1, 1))->toBe((int) 0xff0000ff)
         ->and((new QPainter())->isActive())->toBeFalse()
         ->and((new QPainter(null))->end())->toBeFalse();
 });
@@ -236,7 +236,7 @@ it('reads a PNG with a reader and converts it to premultiplied ARGB32 with its o
             ->and($converted->bytesPerLine())->toBe(128)
             ->and($converted->constBits())->not->toBe(0)
             ->and($converted->constBits())->not->toBe($image->constBits())
-            ->and($converted->pixel(8, 8))->toBe(0xFFFF0000);
+            ->and($converted->pixel(8, 8))->toBe((int) 0xFFFF0000);
     } finally {
         unlink($path);
     }
@@ -263,8 +263,8 @@ it('draws the source rectangle of an image into the target rectangle only', func
     $painter->drawImage(new QRect(1, 1, 2, 2), $source, new QRect(0, 0, 2, 2));
     $painter->end();
 
-    expect($target->pixel(1, 1))->toBe(0xffff0101)
-        ->and($target->pixel(2, 2))->toBe(0xffff0101)
-        ->and($target->pixel(0, 0))->toBe(0xff0101ff)
-        ->and($target->pixel(3, 3))->toBe(0xff0101ff);
+    expect($target->pixel(1, 1))->toBe((int) 0xffff0101)
+        ->and($target->pixel(2, 2))->toBe((int) 0xffff0101)
+        ->and($target->pixel(0, 0))->toBe((int) 0xff0101ff)
+        ->and($target->pixel(3, 3))->toBe((int) 0xff0101ff);
 });

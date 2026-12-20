@@ -5,7 +5,7 @@ description: Qt owns geometry; PHP installs layouts, adds widgets with stretch a
 resource: src/QLayout.cpp
 tags: [qt, layout, widgets]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-10-18T22:00:00Z }
+generated: { by: Codex, at: 2026-12-20T18:05:00Z }
 sources:
   - id: layout
     resource: src/QLayout.cpp
@@ -24,7 +24,7 @@ Three ways a child lands in a parent, each one Qt call:[^layout]
 
 | Arrangement | Calls |
 |---|---|
-| Column / row | `new QVBoxLayout($host)` / `new QHBoxLayout($host)` installs the layout on `$host`, which owns it; `addWidget($w, $stretch, $alignment)` reparents `$w` into the host; `insertWidget` (negative index appends; past `count()` Qt warns and appends), `addLayout`, `addStretch`, `setStretch`, `setAlignment` as in Qt |
+| Column / row | `new QVBoxLayout($host)` / `new QHBoxLayout($host)` installs the layout on `$host`, which owns it; `addWidget($w, $stretch, $alignment)` reparents `$w` into the host; `insertWidget` (a negative index appends. Past `count()`, Qt 6.4.2 can crash, while Qt 6.8.2 warns and appends), `addLayout`, `addStretch`, `setStretch`, `setAlignment` as in Qt |
 | Grid | `new QGridLayout($host)`, `addWidget($w, $row, $col, $rowSpan, $colSpan, $alignment)`; `rowCount`/`columnCount` grow with what was added |
 | Absolute | no layout on the parent: `new QWidget($host)` then `move($x, $y)` / `setGeometry($x, $y, $w, $h)`; `$host->layout()` stays null |
 

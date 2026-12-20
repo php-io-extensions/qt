@@ -15,13 +15,13 @@ it('gives the Xlib Display of an application on the xcb platform', function (): 
     $x11 = testApplication()->nativeInterface(QNativeInterface\QX11Application::class);
 
     expect($x11)->toBeInstanceOf(QNativeInterface\QX11Application::class)
-        ->and($x11->display())->toBeGreaterThan(0)
+        ->and($x11->display())->not->toBe(0)
         ->and(testApplication()->nativeInterface('\qnativeinterface\qx11application')->display())->toBe($x11->display());
 
     $window = new QWindow();
     $window->create();
 
-    expect($window->winId())->toBeGreaterThan(0);
+    expect($window->winId())->not->toBe(0);
 
     $window->destroy();
 })->skip(fn () => ! (class_exists(QNativeInterface\QX11Application::class) && testApplication()::platformName() === 'xcb'), 'Qt is not on its xcb platform here');
@@ -38,7 +38,7 @@ it('reads an application interface as deleted once the application is gone', fun
         if ($x11 === null) {
             return 'no xcb';
         }
-        $before = $x11->display() > 0;
+        $before = $x11->display() !== 0;
         unset($app);
 
         try {
@@ -59,7 +59,7 @@ it('gives the wl_display of an application and the wl_surface of a window on the
     $window = new QWindow();
 
     expect($wayland)->toBeInstanceOf(QNativeInterface\QWaylandApplication::class)
-        ->and($wayland->display())->toBeGreaterThan(0)
+        ->and($wayland->display())->not->toBe(0)
         ->and($window->nativeInterface(QNativeInterface\Private\QWaylandWindow::class))->toBeNull();
 
     $window->resize(160, 120);
@@ -70,7 +70,7 @@ it('gives the wl_display of an application and the wl_surface of a window on the
     expect($native)->toBeInstanceOf(QNativeInterface\Private\QWaylandWindow::class)
         ->and($native)->toBeInstanceOf(QObject::class)
         ->and($window->nativeInterface(QNativeInterface\Private\QWaylandWindow::class))->toBe($native)
-        ->and($native->surface())->toBeGreaterThan(0)
+        ->and($native->surface())->not->toBe(0)
         ->and($native->surface())->not->toBe($wayland->display());
 
     $window->destroy();

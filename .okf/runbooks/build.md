@@ -5,7 +5,7 @@ description: Debian installer on the Pi, Homebrew installer on the Mac, Pest, sm
 resource: install-debian-trixie.sh
 tags: [build, linux, macos, pest]
 status: draft
-generated: { by: claude-fable/5.2, at: 2026-12-10T22:30:00Z }
+generated: { by: Codex, at: 2026-12-20T18:00:00Z }
 sources:
   - id: debian
     resource: install-debian-trixie.sh
@@ -23,7 +23,7 @@ sources:
 
 # Overview
 
-`config.m4`: `PHP_REQUIRE_CXX`, `PKG_CHECK_MODULES(Qt6Widgets Qt6Gui Qt6Core Qt6Multimedia Qt6MultimediaWidgets Qt6OpenGL Qt6OpenGLWidgets Qt6WebEngineCore Qt6WebEngineWidgets >= 6.4)`. `PHP_EVAL_INCLINE/LIBLINE` keep only `-I/-l/-L`, so Qt's full `QT_CFLAGS` (with `-D`, `-F`) go in as extension cflags and, built shared, `QT_LIBS` (with `-framework`) as `QT_SHARED_LIBADD`; compiled into PHP, `-l`/`-L` go through `PHP_EVAL_LIBLINE`, frameworks through `PHP_ADD_FRAMEWORK` and their `-F` into `EXTRA_LDFLAGS_PROGRAM` (PHP's program link lines never use `PHP_FRAMEWORKPATH`). Socket arguments need ext/sockets: inside php-src its header is always present, so `runtime.cpp` keys on `HAVE_SOCKETS`. Compiled `-std=c++17 -DQT_NO_KEYWORDS`.[^config]
+`config.m4`: `PHP_REQUIRE_CXX`, `PKG_CHECK_MODULES(Qt6Widgets Qt6Gui Qt6Core Qt6Multimedia Qt6MultimediaWidgets Qt6OpenGL Qt6OpenGLWidgets Qt6WebEngineCore Qt6WebEngineWidgets >= 6.4)`. `PHP_EVAL_INCLINE/LIBLINE` keep only `-I/-l/-L`, so Qt's full `QT_CFLAGS` (with `-D`, `-F`) go in as extension cflags and, built shared, `QT_LIBS` (with `-framework`) as `QT_SHARED_LIBADD`; compiled into PHP, `-l`/`-L` go through `PHP_EVAL_LIBLINE`, frameworks through `PHP_ADD_FRAMEWORK` and their `-F` into `EXTRA_LDFLAGS_PROGRAM` (PHP's program link lines never use `PHP_FRAMEWORKPATH`). Socket arguments need ext/sockets. When the header exists, `runtime.cpp` enables its struct declarations even for a shared sockets module. It looks up the Socket class at runtime. Compiled `-std=c++17 -DQT_NO_KEYWORDS`.[^config]
 
 Linux (`install-debian-trixie.sh`): needs `qt6-base-dev`, `qt6-multimedia-dev`, `libqt6multimediawidgets6`, `qt6-webengine-dev`, `g++`, php-dev, and on Qt 6.5 or newer `qt6-base-private-dev` (QtGui's private headers declare the Wayland window interface; `config.m4` adds their include path, `<includedir>/QtGui/<version>` and `<includedir>/QtCore/<version>`, and stops without them); the preflight refuses to build when pkg-config lacks the Multimedia, OpenGL widget or WebEngine modules (`qt6-base-dev` carries Qt6OpenGL and Qt6OpenGLWidgets) or `$(qtpaths6 --query QT_INSTALL_PLUGINS)/multimedia` holds no backend plugin (`libqt6multimedia6`; `qtpaths6` is in `qt6-base-dev-tools`). Builds in place, installs `qt.so`, writes `30-qt.ini`, removes build artifacts. ≈ 12 s on a Pi 5.[^debian]
 
@@ -36,6 +36,8 @@ fnk 'rm -rf ~/qt'
 rsync -az --delete --exclude .git --exclude vendor --exclude composer.lock ./ angel@<pi>:/home/angel/qt/
 fnk 'cd ~/qt && bash install-debian-trixie.sh'
 ```
+
+A pushed `v*` tag dispatches the APT build with the extension name and tag. The package builder uses the build and test dependencies in `composer.json`, then runs Pest 5 under Xvfb against the installed NTS and ZTS packages where available. No Homebrew release is dispatched.
 
 Verify (Linux over SSH: `export DISPLAY=:0 XDG_RUNTIME_DIR=/run/user/1000`):
 

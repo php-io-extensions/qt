@@ -30,6 +30,11 @@ final class QVulkanInstance
 
     public function destroy(): void {}
 
+#if SIZEOF_ZEND_LONG == 4
+    /** A 64-bit VkSurfaceKHR, as a decimal string when it exceeds PHP_INT_MAX. */
+    public static function surfaceForWindow(QWindow $window): int|string {}
+#else
     /** The VkSurfaceKHR address Qt made for a VulkanSurface window whose instance is this one; 0 when none. */
     public static function surfaceForWindow(QWindow $window): int {}
+#endif
 }

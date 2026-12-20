@@ -11,6 +11,7 @@
 # include "config.h"
 #endif
 
+#include <cstddef>
 #include <type_traits>
 
 #include <QtCore/QByteArray>
@@ -54,7 +55,7 @@ ZEND_END_MODULE_GLOBALS(qt)
 ZEND_EXTERN_MODULE_GLOBALS(qt)
 #define PHPQT_G(v) ZEND_MODULE_GLOBALS_ACCESSOR(qt, v)
 
-/* Plain layout for XtOffsetOf: the Qt members live behind pointers. */
+/* Plain layout for offsetof: the Qt members live behind pointers. */
 typedef struct {
 	QPointer<QObject> *guard;      /* nulls itself when Qt deletes the object; NULL before adoption */
 	QObject *raw;                  /* the address the identity map is keyed by */
@@ -68,7 +69,7 @@ typedef struct {
 
 static inline phpqt_object *phpqt_object_from(zend_object *obj)
 {
-	return (phpqt_object *) ((char *) obj - XtOffsetOf(phpqt_object, std));
+	return (phpqt_object *) ((char *) obj - offsetof(phpqt_object, std));
 }
 
 /*
@@ -88,7 +89,7 @@ typedef struct {
 
 static inline phpqt_value_object *phpqt_value_from(zend_object *obj)
 {
-	return (phpqt_value_object *) ((char *) obj - XtOffsetOf(phpqt_value_object, std));
+	return (phpqt_value_object *) ((char *) obj - offsetof(phpqt_value_object, std));
 }
 
 /* QMetaObject\Connection */
@@ -100,7 +101,7 @@ typedef struct {
 
 static inline phpqt_connection *phpqt_connection_from(zend_object *obj)
 {
-	return (phpqt_connection *) ((char *) obj - XtOffsetOf(phpqt_connection, std));
+	return (phpqt_connection *) ((char *) obj - offsetof(phpqt_connection, std));
 }
 
 extern zend_class_entry *phpqt_ce_QtException;
@@ -439,7 +440,7 @@ zend_long phpqt_enum_value(zend_object *obj_or_null, zend_long fallback);
 void phpqt_return_enum(zval *rv, zend_class_entry *ce, zend_long value);
 bool phpqt_fd_from_zval(zval *zfd, uint32_t arg_num, int *fd);
 bool phpqt_require_callable(zval *callable, uint32_t arg_num);
-bool phpqt_long_fits(zend_long value, zend_long min, zend_long max, uint32_t arg_num);
+bool phpqt_long_fits(zend_long value, zend_long min, int64_t max, uint32_t arg_num);
 bool phpqt_string_list(HashTable *ht, QStringList *out, uint32_t arg_num);
 bool phpqt_int_list(HashTable *ht, QList<int> *out, uint32_t arg_num);
 class QVariant;

@@ -9,27 +9,33 @@ jobs:
   build:
     name: PHP ${{ matrix.php }} ${{ matrix.ts }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-    # Linux cells run in an image with PHP and Qt preinstalled (.github/ci/Dockerfile), so they
-    # download nothing from an Ubuntu mirror. An empty image runs the cell on the host (macOS).
-    container: ${{ matrix.os == 'ubuntu-24.04' && format('usftechacg/php-qt:{0}-{1}', matrix.php, matrix.ts) || '' }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, macos-15]
-        php: ['8.4', '8.5']
+        php: ['8.4', '8.5', '8.6']
         ts: [nts, zts]
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up PHP (macOS)
-        if: runner.os == 'macOS'
+      - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          tools: none
+          tools: composer
         env:
           phpts: ${{ matrix.ts == 'zts' && 'ts' || 'nts' }}
+
+      - name: Install Qt (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          packages=$(php -r '
+            $apt = json_decode(file_get_contents("composer.json"), true)["extra"]["venusian"]["system"]["apt"];
+            echo implode(" ", [...$apt["build"], ...$apt["test"]]);
+          ')
+          sudo apt-get install -y --no-install-recommends pkg-config $packages
 
       - name: Install Qt (macOS)
         if: runner.os == 'macOS'
@@ -45,3 +51,14 @@ jobs:
         run: |
           php -n -d extension="$PWD/modules/qt.so" -r 'exit(extension_loaded("qt") ? 0 : 1);'
           php -n -d extension="$PWD/modules/qt.so" --ri qt
+
+      # The suite opens windows: an X server of its own on Linux, the runner's session on macOS.
+      # Its child PHPs load qt from ini as an installed package has it, so the scan path adds an ini for this build.
+      - name: Test
+        run: |
+          composer install --no-interaction --no-progress
+          mkdir -p "$RUNNER_TEMP/qt-ini"
+          echo "extension=$PWD/modules/qt.so" > "$RUNNER_TEMP/qt-ini/30-qt.ini"
+          export PHP_INI_SCAN_DIR=":$RUNNER_TEMP/qt-ini" PHPQT_PROBE_EXT="$PWD/modules/qt.so" XDEBUG_MODE=off
+          if [ "$RUNNER_OS" = Linux ]; then DISPLAY_RUN="xvfb-run -a"; else DISPLAY_RUN=""; fi
+          $DISPLAY_RUN php -d memory_limit=512M vendor/bin/pest --ci

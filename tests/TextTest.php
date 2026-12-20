@@ -168,8 +168,10 @@ it('moves a cursor by blocks, characters and laid-out rows', function (): void {
         ->and($row)->toBeGreaterThan($last->position())
         ->and($row)->toBeLessThan($end)
         ->and($past)->toBeTrue()
-        ->and(fn () => $cursor->movePosition(QTextCursor\MoveOperation::START, QTextCursor\MoveMode::MOVE_ANCHOR, 2 ** 40))->toThrow(ValueError::class, 'between')
         ->and(QTextCursor\MoveOperation::PREVIOUS_ROW->value)->toBe(24);
+    if (PHP_INT_SIZE > 4) {
+        expect(fn () => $cursor->movePosition(QTextCursor\MoveOperation::START, QTextCursor\MoveMode::MOVE_ANCHOR, 2 ** 40))->toThrow(ValueError::class, 'between');
+    }
 
     $edit->deleteLater();
     QCoreApplication::sendPostedEvents(null, QEvent\Type::DEFERRED_DELETE->value);
@@ -191,7 +193,7 @@ it('hands out a plain text edit\'s viewport, which resizes with it', function ()
     });
     $viewport->installEventFilter($filter);
     $edit->resize(260, 120);
-    processUntil(fn (): bool => $resized > 0);
+    processUntil(function () use (&$resized): bool { return $resized > 0; });
     $width = $viewport->size()->width();
     $edit->close();
 

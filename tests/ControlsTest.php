@@ -77,8 +77,14 @@ it('frames a line edit, limits its length and shows a clear button', function ()
     expect($edit->isClearButtonEnabled())->toBeFalse();
 });
 
-it('refuses a max length outside C int as a ValueError', function (): void {
-    expect(fn () => (new QLineEdit())->setMaxLength(PHP_INT_MAX))->toThrow(ValueError::class);
+it('accepts the C int maximum for QLineEdit::maxLength and rejects values beyond it', function (): void {
+    $widget = new QLineEdit();
+    $limit = 2147483647;
+    $widget->setMaxLength($limit);
+    expect($widget->maxLength())->toBe($limit);
+    if (PHP_INT_SIZE > 4) {
+        expect(fn () => $widget->setMaxLength($limit + 1))->toThrow(ValueError::class);
+    }
 });
 
 it('adds an icon action at each position of a line edit, owned by the line edit', function (): void {
@@ -264,8 +270,15 @@ it('drops the default indent a style-sheet frame adds once the indent is 0', fun
         ->and($x)->toBeGreaterThan(0.0);
 });
 
-it('refuses an indent outside C int as a ValueError', function (): void {
-    expect(fn () => (new QLabel())->setIndent(PHP_INT_MIN))->toThrow(ValueError::class);
+it('accepts the C int minimum for QLabel::indent and rejects values beyond it', function (): void {
+    $widget = new QLabel();
+    $limit = (-2147483647 - 1);
+    $widget->setIndent($limit);
+    // Qt 6.4 stores the indent in a narrower field. The binding must still pass the C int through.
+    expect($widget->indent())->toBe(str_starts_with(qVersion(), '6.4.') ? 0 : $limit);
+    if (PHP_INT_SIZE > 4) {
+        expect(fn () => $widget->setIndent($limit - 1))->toThrow(ValueError::class);
+    }
 });
 
 it('describes a font and puts it on a widget', function (): void {
@@ -518,8 +531,10 @@ it('takes any weight on the font scale, and Qt answers sizes and weights off it'
     // Qt clamps a weight to its 1..1000 scale and keeps the size it had, warning for each.
     expect($weights)->toBe([650, 1, 1000])
         ->and($font->pointSizeF())->toBe(12.0)
-        ->and((new QFont('Helvetica', -1, 450))->weight())->toBe(450)
-        ->and(fn () => $font->setWeight(2 ** 40))->toThrow(ValueError::class, 'between');
+        ->and((new QFont('Helvetica', -1, 450))->weight())->toBe(450);
+    if (PHP_INT_SIZE > 4) {
+        expect(fn () => $font->setWeight(2 ** 40))->toThrow(ValueError::class, 'between');
+    }
 });
 
 it('refuses a pixmap before a QGuiApplication instead of aborting', function (): void {

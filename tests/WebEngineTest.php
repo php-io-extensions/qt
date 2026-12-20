@@ -2,6 +2,12 @@
 
 declare(strict_types=1);
 
+// The APT build runs these local fixtures as root inside a disposable container.
+if (PHP_OS_FAMILY === 'Linux' && getenv('COMPOSER_ALLOW_SUPERUSER') === '1'
+    && function_exists('posix_geteuid') && posix_geteuid() === 0) {
+    putenv('QTWEBENGINE_DISABLE_SANDBOX=1');
+}
+
 beforeEach(fn () => testApplication());
 
 it('loads HTML with a base URL, signals loadStarted and loadFinished(true), and reads title and URL', function (): void {
@@ -14,7 +20,7 @@ it('loads HTML with a base URL, signals loadStarted and loadFinished(true), and 
     QObject::connect($view, 'titleChanged(QString)', function (string $title) use (&$events): void { $events[] = "title:{$title}"; });
 
     $view->setHtml('<title>Hello</title><p>hi</p>', new QUrl('https://example.test/page'));
-    processUntil(fn () => in_array('ok', $events, true) || in_array('failed', $events, true), 20000);
+    processUntil(function () use (&$events): bool { return in_array('ok', $events, true) || in_array('failed', $events, true); }, 20000);
 
     expect($events)->toContain('started', 'ok', 'title:Hello')
         ->and($view->title())->toBe('Hello')
@@ -33,7 +39,7 @@ it('signals loadFinished(false) for a page it cannot load', function (): void {
     QObject::connect($view, 'loadFinished(bool)', function (bool $ok) use (&$result): void { $result = $ok; });
 
     $view->load(new QUrl('file:///nonexistent/stargazer-webengine-test.html'));
-    processUntil(fn () => $result !== null, 20000);
+    processUntil(function () use (&$result): bool { return $result !== null; }, 20000);
 
     expect($result)->toBeFalse();
 });
@@ -53,7 +59,7 @@ it('delivers QWebEngineLoadingInfo through the page loadingChanged signal, start
     expect($page)->toBeInstanceOf(QWebEnginePage::class)->and($page->isLoading())->toBeFalse();
 
     $view->setHtml('<title>Page</title><p>hi</p>', new QUrl('https://example.test/base'));
-    processUntil(fn () => count(array_filter($seen, fn ($i) => $i->status() === QWebEngineLoadingInfo\LoadStatus::LOAD_SUCCEEDED_STATUS)) > 0, 20000);
+    processUntil(function () use (&$seen): bool { return count(array_filter($seen, fn ($i) => $i->status() === QWebEngineLoadingInfo\LoadStatus::LOAD_SUCCEEDED_STATUS)) > 0; }, 20000);
 
     $statuses = array_map(fn ($i) => $i->status(), $seen);
     expect($statuses[0])->toBe(QWebEngineLoadingInfo\LoadStatus::LOAD_STARTED_STATUS)
@@ -76,7 +82,7 @@ it('reports LoadFailedStatus with an error string for a page it cannot load', fu
     });
 
     $view->load(new QUrl('file:///nonexistent/webengine-test.html'));
-    processUntil(fn () => $failed !== null, 20000);
+    processUntil(function () use (&$failed): bool { return $failed !== null; }, 20000);
 
     expect($failed)->toBeInstanceOf(QWebEngineLoadingInfo::class)
         ->and($failed->errorString())->not->toBe('')
@@ -89,7 +95,7 @@ it('runs JavaScript in the page and hands the result to the callback, in each wo
     $loaded = null;
     QObject::connect($view, 'loadFinished(bool)', function (bool $ok) use (&$loaded): void { $loaded = $ok; });
     $view->setHtml('<title>Script</title><p id="p">hi</p>', new QUrl('https://example.test/script'));
-    processUntil(fn () => $loaded !== null, 20000);
+    processUntil(function () use (&$loaded): bool { return $loaded !== null; }, 20000);
 
     $results = [];
     $page->runJavaScript('document.getElementById("p").textContent + " there"', 0, function (mixed $result) use (&$results): void {
@@ -102,7 +108,7 @@ it('runs JavaScript in the page and hands the result to the callback, in each wo
     $page->runJavaScript('typeof window.ownGlobal', 1, function (mixed $result) use (&$results): void {
         $results['world'] = $result;
     });
-    processUntil(fn () => count($results) === 3, 20000);
+    processUntil(function () use (&$results): bool { return count($results) === 3; }, 20000);
 
     expect($loaded)->toBeTrue()
         ->and($results['text'])->toBe('hi there')
@@ -119,7 +125,7 @@ it('hands each console message of a QWebEngineConsolePage to PHP, with its level
     $view->setPage($page);
 
     $view->setHtml("<script>\nconsole.log('first');\nconsole.warn('second');\nconsole.error(JSON.stringify({a: 1}));\n</script>", new QUrl('https://example.test/console'));
-    processUntil(fn () => count($messages) === 3, 20000);
+    processUntil(function () use (&$messages): bool { return count($messages) === 3; }, 20000);
 
     expect($view->page())->toBe($page)
         ->and($page)->toBeInstanceOf(QWebEnginePage::class)
@@ -186,7 +192,7 @@ it('runs a page\'s scripts when the document is made and when it is ready, and t
     $inserted = $scripts->count();
 
     $view->setHtml('<p id="p">hi</p>', new QUrl('https://example.test/scripts'));
-    processUntil(fn () => count($messages) === 2, 20000);
+    processUntil(function () use (&$messages): bool { return count($messages) === 2; }, 20000);
     $removed = [$scripts->remove($early), $scripts->remove($early), $scripts->count()];
     $scripts->clear();
 

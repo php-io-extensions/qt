@@ -165,7 +165,7 @@ void phpqt_value_setup(zend_class_entry *ce)
 
 	if (!handlers_ready) {
 		memcpy(&phpqt_value_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-		phpqt_value_handlers.offset = XtOffsetOf(phpqt_value_object, std);
+		phpqt_value_handlers.offset = offsetof(phpqt_value_object, std);
 		phpqt_value_handlers.free_obj = phpqt_value_free;
 		phpqt_value_handlers.clone_obj = nullptr;
 		phpqt_value_handlers.compare = zend_objects_not_comparable;

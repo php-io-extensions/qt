@@ -5,7 +5,7 @@ description: QWebEngineView (Qt WebEngine, Chromium) as a widget; loading report
 resource: src/QWebEngine.cpp
 tags: [qt, webengine, web]
 status: draft
-generated: { by: claude-opus/5.5, at: 2026-11-27T18:00:00Z }
+generated: { by: Codex, at: 2026-12-20T18:00:00Z }
 sources:
   - id: source
     resource: src/QWebEngine.cpp
@@ -43,7 +43,7 @@ State arrives through signals ([signals](/architecture/signals.md)):
 
 Build: `config.m4` requires `Qt6WebEngineCore >= 6.4 Qt6WebEngineWidgets >= 6.4`. Homebrew: `qtwebengine` (its `QtWebEngineProcess.app` helper ships in QtWebEngineCore.framework). Debian trixie: `qt6-webengine-dev`.[^config]
 
-On macOS Qt 6.11.2 both cases pass, but each wait runs to its guard timer: the signals arrive while `processEvents(WaitForMoreEvents)` waits, without waking it.[^test]
+The wait predicates capture the signal results by reference so each pass sees the latest value. The APT suite runs as root in an isolated container and disables the Chromium sandbox for its local test pages.[^test]
 
 [^source]: QWebEngineView
 [^config]: Module check

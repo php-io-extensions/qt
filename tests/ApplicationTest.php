@@ -142,8 +142,10 @@ it('processes events with and without a time limit', function (): void {
     QCoreApplication::processEvents(QEventLoop\ProcessEventsFlag::EXCLUDE_USER_INPUT_EVENTS->value | QEventLoop\ProcessEventsFlag::EXCLUDE_SOCKET_NOTIFIERS->value);
 
     // A negative time limit is Qt's to read; only an int's range is the C type's.
-    expect(fn () => QCoreApplication::processEvents(0, -1))->not->toThrow(Throwable::class)
-        ->and(fn () => QCoreApplication::processEvents(0, 2 ** 40))->toThrow(ValueError::class, 'between');
+    expect(fn () => QCoreApplication::processEvents(0, -1))->not->toThrow(Throwable::class);
+    if (PHP_INT_SIZE > 4) {
+        expect(fn () => QCoreApplication::processEvents(0, 2 ** 40))->toThrow(ValueError::class, 'between');
+    }
 });
 
 it('returns from the dispatcher at once after wakeUp', function (): void {
