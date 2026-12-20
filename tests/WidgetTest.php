@@ -2,18 +2,7 @@
 
 declare(strict_types=1);
 
-use QEventLoop\ProcessEventsFlag;
-
 beforeEach(fn () => testApplication());
-
-/** Process events for $seconds. */
-function processFor(float $seconds): void
-{
-    $until = microtime(true) + $seconds;
-    while (microtime(true) < $until) {
-        QCoreApplication::processEvents(ProcessEventsFlag::ALL_EVENTS, 10);
-    }
-}
 
 it('creates a main window with title, size and central widget', function (): void {
     $window = new QMainWindow();
@@ -61,7 +50,7 @@ it('deletes a delete-on-close window after close and reports it', function (): v
     $window->show();
     expect($window->close())->toBeTrue();
 
-    processFor(0.05);
+    QCoreApplication::sendPostedEvents(null, QEvent\Type::DEFERRED_DELETE->value);
     expect($destroyed)->toBeTrue()
         ->and(fn () => $window->windowTitle())->toThrow(QtException::class, 'has been deleted');
 });

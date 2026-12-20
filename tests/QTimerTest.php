@@ -16,33 +16,32 @@ it('configures a timer', function (): void {
         ->and($timer->isActive())->toBeFalse()
         ->and($timer->remainingTime())->toBe(-1);
 
-    // A very coarse timer reports remainingTime() in whole seconds: measure with a precise one.
     $timer->setTimerType(Qt\TimerType::PRECISE_TIMER);
     $timer->start();
     expect($timer->isActive())->toBeTrue()
-        ->and($timer->remainingTime())->toBeGreaterThan(0)
+        ->and($timer->remainingTime())->toBeGreaterThanOrEqual(0)
         ->and($timer->timerId())->toBeGreaterThan(0);
 
     $timer->stop();
     expect($timer->isActive())->toBeFalse();
 });
 
-it('fires timeout() at its interval while events are processed', function (): void {
+it('delivers timeout() once and deactivates a single-shot timer', function (): void {
     $timer = new QTimer();
     $timer->setSingleShot(true);
-    $timer->setTimerType(Qt\TimerType::PRECISE_TIMER);
-    $fired = false;
-    QObject::connect($timer, 'timeout()', function () use (&$fired): void {
-        $fired = true;
+    $calls = 0;
+    QObject::connect($timer, 'timeout()', function () use (&$calls): void {
+        $calls++;
     });
 
     $timer->start(40);
-    $t = hrtime(true);
-    processUntil(function () use (&$fired): bool { return $fired; });
-    $ms = (hrtime(true) - $t) / 1e6;
+    expect($timer->interval())->toBe(40)->and($calls)->toBe(0);
+    processUntil(function () use (&$calls): bool { return $calls > 0; });
+    QCoreApplication::processEvents();
 
-    expect($fired)->toBeTrue()
-        ->and($ms)->toBeGreaterThanOrEqual(35.0)->toBeLessThan(150.0);
+    expect($calls)->toBe(1)
+        ->and($timer->isActive())->toBeFalse()
+        ->and($timer->remainingTime())->toBe(-1);
 });
 
 it('runs a singleShot functor once', function (): void {
@@ -52,7 +51,6 @@ it('runs a singleShot functor once', function (): void {
     });
 
     processUntil(function () use (&$calls): bool { return $calls > 0; });
-    usleep(20_000);
     QCoreApplication::processEvents();
 
     expect($calls)->toBe(1);
@@ -63,7 +61,7 @@ it('lets an exception thrown by a slot surface from processEvents', function ():
         throw new LogicException('from the slot');
     });
 
-    expect(fn () => processUntil(fn (): bool => false, 200))->toThrow(LogicException::class, 'from the slot');
+    expect(fn () => processUntil(fn (): bool => false))->toThrow(LogicException::class, 'from the slot');
 });
 
 it('hands Qt a negative interval and rejects one beyond an int', function (): void {

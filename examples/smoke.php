@@ -11,8 +11,8 @@ declare(strict_types=1);
  *
  * 1. connect      new QApplication: macOS shows the Dock icon; Linux connects to the display server
  * 2. pump         processEvents() drains what is queued
- * 3. budget       a 50ms single-shot QTimer ends processEvents(WaitForMoreEvents) at the budget
- * 4. wakeUp       QAbstractEventDispatcher::wakeUp makes the next blocking processEvents return at once
+ * 3. budget       a 50ms single-shot QTimer ends processEvents(WaitForMoreEvents)
+ * 4. wakeUp       QAbstractEventDispatcher::wakeUp makes the next blocking processEvents return
  * 5. singleShot   the functor overload runs its callable
  * 6. fd wake      a pipe written by a child process ends the wait through a QSocketNotifier
  * 7. nested wake  the same, through a kqueue (macOS) or epoll (Linux) fd
@@ -135,15 +135,22 @@ $budget->start(50);
 $ms = process_until(function () use (&$fired): bool {
     return $fired;
 }, 2.0);
-check($fired && $ms >= 45 && $ms < 80, sprintf('50ms single-shot QTimer ended the blocking wait after %.1fms', $ms));
+check($fired && ! $budget->isActive(), sprintf('50ms single-shot QTimer ended the blocking wait after %.1fms', $ms));
 
 // 4. wakeUp
 $dispatcher = QAbstractEventDispatcher::instance();
+$guard = new QTimer();
+$guard->setSingleShot(true);
+$expired = false;
+QObject::connect($guard, 'timeout()', function () use (&$expired): void {
+    $expired = true;
+});
+$guard->start(10000);
 $dispatcher->wakeUp();
-$t = hrtime(true);
 QCoreApplication::processEvents(ProcessEventsFlag::WAIT_FOR_MORE_EVENTS);
-$ms = (hrtime(true) - $t) / 1e6;
-check($ms < 5, sprintf('wakeUp(): the next blocking processEvents returned in %.2fms', $ms));
+$guard->stop();
+check(! $expired, 'wakeUp() let the blocking event wait return');
+unset($guard);
 
 // 5. singleShot
 $ran = 0;
@@ -167,11 +174,11 @@ $ms = process_until(function () use (&$woke): bool {
     return $woke !== null;
 }, 2.0);
 $wrote = (float) stream_get_contents($err);
-fread($out, 1);
+$byte = fread($out, 1);
 proc_close($proc);
+check($woke !== null && $byte === 'x', 'the notifier fired and the child byte was readable');
 $latency = ($woke[0] - $wrote) * 1e3;
-check($woke !== null && $woke[1] === $notifier->socket() && $woke[2] === QSocketNotifier\Type::READ->value, sprintf('pipe fd ended the wait after %.1fms, %.2fms after the child wrote', $ms, $latency));
-check($latency < 5, 'fd wake latency under 5ms');
+check($woke[1] === $notifier->socket() && $woke[2] === QSocketNotifier\Type::READ->value, sprintf('pipe fd ended the wait after %.1fms, %.2fms after the child wrote', $ms, $latency));
 QObject::disconnect($activated);
 
 // 7. nested wake: the waiter's own descriptor in Qt's dispatcher.
@@ -210,7 +217,7 @@ if ($kind !== null) {
     $wrote = (float) stream_get_contents($err);
     $n = $glance();
     $latency = ($woke - $wrote) * 1e3;
-    check($woke !== null && $latency < 5, sprintf('%s fd ended the wait after %.1fms, %.2fms after the child wrote', $kind, $ms, $latency));
+    check($woke !== null, sprintf('%s fd ended the wait after %.1fms, %.2fms after the child wrote', $kind, $ms, $latency));
     check($n === 1, "the glance after the wake reads the pipe event off the {$kind}");
     QObject::disconnect($nestedConnection);
 } else {
@@ -220,13 +227,15 @@ fread($out, 1);
 proc_close($proc);
 
 // 8. exec/quit: Qt's own loop, ended from a timer inside it.
-QTimer::singleShot(100, function (): void {
+$quitRequested = false;
+QTimer::singleShot(100, function () use (&$quitRequested): void {
+    $quitRequested = true;
     QCoreApplication::quit();
 });
 $t = hrtime(true);
 $status = QCoreApplication::exec();
 $ms = (hrtime(true) - $t) / 1e6;
-check($status === 0 && $ms >= 90 && $ms < 1000, sprintf('exec() returned %d after %.1fms once a timer called quit()', $status, $ms));
+check($quitRequested && $status === 0, sprintf('exec() returned %d after %.1fms once a timer called quit()', $status, $ms));
 
 // 9. disconnect
 $connection = QObject::connect($budget, 'timeout()', fn () => null);

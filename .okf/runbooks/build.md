@@ -5,7 +5,7 @@ description: Debian installer on the Pi, Homebrew installer on the Mac, Pest, sm
 resource: install-debian-trixie.sh
 tags: [build, linux, macos, pest]
 status: draft
-generated: { by: Codex, at: 2026-12-20T18:00:00Z }
+generated: { by: Codex, at: 2026-12-20T19:38:59Z }
 sources:
   - id: debian
     resource: install-debian-trixie.sh
@@ -57,6 +57,8 @@ PHP_INI_SCAN_DIR=$PWD/ini PHPQT_PROBE_EXT=$PWD/probe/modules/qt.so php -d memory
 ```
 
 Each probe test runs its code in a child twice: the site kept (the refusal), then `PHPQT_PROBE_OFF=<id>` (the crash, by signal). The main-thread cases need a ZTS PHP with ext-parallel; the libgmalloc cases and the macOS-only sites skip on Linux. Never ship a probe build.
+
+Timer and dispatcher tests check callback delivery, timer state and return from a blocking wait. A child watchdog bounds the dispatcher test without posting a competing event. Elapsed times in the smoke output are diagnostic only.
 
 Smoke steps: QApplication up (macOS: Dock icon via `lsappinfo`; Linux: display server connected); pump; 50 ms single-shot QTimer budget; `wakeUp()`; `singleShot` functor; pipe-fd wake through QSocketNotifier; kqueue (macOS) / epoll (Linux) fd nested in Qt's dispatcher; `exec()` ended by `quit()`; disconnect; application destroyed.[^smoke]
 

@@ -496,10 +496,8 @@ it('lays a width-capped, centred wrapping label out for the width it gets once i
         $area->setWidget($content);
         $area->resize(900, 400);
         $area->show();
-        $until = microtime(true) + 0.5;
-        while (microtime(true) < $until) {
-            QCoreApplication::processEvents();
-        }
+        processUntil(fn (): bool => $area->windowHandle()?->isExposed() === true);
+        QCoreApplication::sendPostedEvents(null, QEvent\Type::LAYOUT_REQUEST->value);
         $blockBottom = $block->geometry()->y() + $block->geometry()->height();
         $result = ['gap' => $credit->geometry()->y() - $blockBottom, 'width' => $capped->width(), 'text' => $label->geometry()->height()];
         $area->close();

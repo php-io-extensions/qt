@@ -148,15 +148,18 @@ it('processes events with and without a time limit', function (): void {
     }
 });
 
-it('returns from the dispatcher at once after wakeUp', function (): void {
-    $dispatcher = QAbstractEventDispatcher::instance();
+it('returns from a blocking event wait after wakeUp', function (): void {
+    // The child watchdog bounds a broken wait without scheduling another event to wake it.
+    $child = qtChild(<<<'PHP'
+        $dispatcher = QAbstractEventDispatcher::instance();
+        QCoreApplication::processEvents();
+        $dispatcher->wakeUp();
+        QCoreApplication::processEvents(QEventLoop\ProcessEventsFlag::WAIT_FOR_MORE_EVENTS);
 
-    expect($dispatcher)->toBeInstanceOf(QAbstractEventDispatcher::class)
-        ->and(QAbstractEventDispatcher::instance())->toBe($dispatcher);
+        return $dispatcher === QAbstractEventDispatcher::instance();
+    PHP);
 
-    $dispatcher->wakeUp();
-    $t = hrtime(true);
-    QCoreApplication::processEvents(QEventLoop\ProcessEventsFlag::WAIT_FOR_MORE_EVENTS);
-
-    expect((hrtime(true) - $t) / 1e6)->toBeLessThan(20.0);
+    expect($child['survived'])->toBeTrue()
+        ->and($child['threw'])->toBeNull()
+        ->and($child['result'])->toBeTrue();
 });

@@ -100,7 +100,10 @@ QObject::connect($about, 'triggered(bool)', function () use ($window): void {
 $window->show();
 $window->activateWindow();
 $window->raise();
-process(0.5);
+$deadline = microtime(true) + 10;
+while (! in_array('WINDOW_ACTIVATE', $log, true) && microtime(true) < $deadline) {
+    QCoreApplication::processEvents(ProcessEventsFlag::ALL_EVENTS, 10);
+}
 check($window->isVisible(), 'window is up');
 check(in_array('WINDOW_ACTIVATE', $log, true), 'the filter saw it activate');
 check($bar->parentWidget() === $window && $view->title() === 'View', 'menu bar holds App and View');
@@ -118,7 +121,7 @@ if ($hold > 0) {
 
 // 4. close
 $window->close();
-process(0.1);
+QCoreApplication::sendPostedEvents(null, QEvent\Type::DEFERRED_DELETE->value);
 check(in_array('CLOSE', $log, true), 'the filter saw the close');
 check(in_array('destroyed', $log, true), 'Qt deleted the window and destroyed() fired');
 

@@ -2,6 +2,8 @@
 
 ## 2026-12-20
 
+* [Timer and dispatcher checks](runbooks/build.md) assert event delivery and state independently of scheduler latency. Widget tests dispatch pending deletion and layout events instead of waiting a fixed time.
+
 * 0.12.0 adds [APT release dispatch and Pest 5](runbooks/build.md). CI builds NTS and ZTS for PHP 8.4 through 8.6. Shared ext-sockets builds resolve Socket objects at runtime, and [wrapper offsets](architecture/object-model.md) use standard `offsetof` for PHP 8.6.
 * On 32-bit PHP, event masks use a wide upper bound, [URL options](api/video.md) preserve the sign bit and [Vulkan surfaces](api/surface.md) keep all 64 bits. The suite checks native integer boundaries, signed pixel values and nonzero addresses.
 * [Video](api/video.md) and [WebEngine](api/web-engine.md) tests observe live callback results under Xvfb. [Box layout](api/layout.md) tests use the documented negative append index on Qt 6.4.2.
