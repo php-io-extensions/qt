@@ -49,6 +49,8 @@ QObject::connect($notifier, 'activated(QSocketDescriptor,QSocketNotifier::Type)'
 - Qt 6.4 or newer with its development files: Core, Gui, Widgets, OpenGL, OpenGLWidgets, Multimedia, MultimediaWidgets, WebEngineCore and WebEngineWidgets, found through `pkg-config`.
 - A Qt Multimedia backend plugin, which both installers require: AVFoundation on macOS (in Homebrew's qt), the FFmpeg plugin of `libqt6multimedia6` on Debian. On macOS the installer also requires the Vulkan headers, without which Qt declares no `QVulkanInstance`.
 
+**Ubuntu 24.04 armhf** — Loading a page with `QWebEngineView` can terminate PHP with `SIGBUS` in the system Qt WebEngine 6.4.2 library. Avoid WebEngine on this target. The WebEngine suite is skipped on Linux armhf.
+
 ```bash
 # Debian, Ubuntu, Raspberry Pi OS
 sudo apt install build-essential g++ pkg-config php8.4-dev qt6-base-dev qt6-base-dev-tools qt6-base-private-dev libqt6opengl6-dev libvulkan-dev \
@@ -99,7 +101,7 @@ $ php --ri qt
 qt
 
 qt support => enabled
-Version => 0.12.0
+Version => 0.12.1
 Qt => 6.11.2 (built 6.11.2)
 ```
 

@@ -5,7 +5,7 @@ description: Debian installer on the Pi, Homebrew installer on the Mac, Pest, sm
 resource: install-debian-trixie.sh
 tags: [build, linux, macos, pest]
 status: draft
-generated: { by: Codex, at: 2026-12-20T19:38:59Z }
+generated: { by: Codex, at: 2026-12-20T21:28:39Z }
 sources:
   - id: debian
     resource: install-debian-trixie.sh
@@ -37,7 +37,7 @@ rsync -az --delete --exclude .git --exclude vendor --exclude composer.lock ./ an
 fnk 'cd ~/qt && bash install-debian-trixie.sh'
 ```
 
-A pushed `v*` tag dispatches the APT build with the extension name and tag. The package builder uses the build and test dependencies in `composer.json`, then runs Pest 5 under Xvfb against the installed NTS and ZTS packages where available. No Homebrew release is dispatched.
+PHP and the APT builder read `PHP_QT_VERSION` from `php_qt.h`. Keep the release tag and the version assertion in `tests/SurfaceTest.php` in sync with that header. A pushed `v*` tag dispatches the APT build with the extension name and tag. The package builder uses the build and test dependencies in `composer.json`, then runs Pest 5 under Xvfb against the installed NTS and ZTS packages where available. No Homebrew release is dispatched.
 
 Verify (Linux over SSH: `export DISPLAY=:0 XDG_RUNTIME_DIR=/run/user/1000`):
 

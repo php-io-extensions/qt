@@ -2,6 +2,10 @@
 
 ## 2026-12-20
 
+* Bumped [ext-qt](runbooks/build.md) to 0.12.1 for the APT release with the updated test suite.
+
+* The [WebEngine tests](api/web-engine.md) skip Linux armhf due to a native crash on Noble. Other targets check navigation, reload and cancellation. Pixel and [URL mask](api/video.md) assertions construct the high bits with integer shifts to avoid out-of-range float casts on 32-bit PHP.
+
 * [Timer and dispatcher checks](runbooks/build.md) assert event delivery and state independently of scheduler latency. Widget tests dispatch pending deletion and layout events instead of waiting a fixed time.
 
 * 0.12.0 adds [APT release dispatch and Pest 5](runbooks/build.md). CI builds NTS and ZTS for PHP 8.4 through 8.6. Shared ext-sockets builds resolve Socket objects at runtime, and [wrapper offsets](architecture/object-model.md) use standard `offsetof` for PHP 8.6.

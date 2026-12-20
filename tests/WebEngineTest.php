@@ -2,13 +2,20 @@
 
 declare(strict_types=1);
 
-// The APT build runs these local fixtures as root inside a disposable container.
-if (PHP_OS_FAMILY === 'Linux' && getenv('COMPOSER_ALLOW_SUPERUSER') === '1'
-    && function_exists('posix_geteuid') && posix_geteuid() === 0) {
-    putenv('QTWEBENGINE_DISABLE_SANDBOX=1');
-}
+beforeEach(function (): void {
+    // A 32-bit PHP process can also run on an aarch64 kernel.
+    if (PHP_OS_FAMILY === 'Linux' && PHP_INT_SIZE === 4 && preg_match('/^(arm|aarch64)/', php_uname('m'))) {
+        $this->markTestSkipped('WebEngine excluded on armhf: Noble Qt 6.4.2 can raise SIGBUS during page load');
+    }
 
-beforeEach(fn () => testApplication());
+    // The APT build runs these local fixtures as root inside a disposable container.
+    if (PHP_OS_FAMILY === 'Linux' && getenv('COMPOSER_ALLOW_SUPERUSER') === '1'
+        && function_exists('posix_geteuid') && posix_geteuid() === 0) {
+        putenv('QTWEBENGINE_DISABLE_SANDBOX=1');
+    }
+
+    testApplication();
+});
 
 it('loads HTML with a base URL, signals loadStarted and loadFinished(true), and reads title and URL', function (): void {
     $view = new QWebEngineView();
@@ -26,11 +33,62 @@ it('loads HTML with a base URL, signals loadStarted and loadFinished(true), and 
         ->and($view->title())->toBe('Hello')
         ->and($view->url()->toString())->toBe('https://example.test/page');
 
-    $view->stop();
-    $view->reload();
-    $view->back();
-    $view->forward();
     $view->close();
+});
+
+it('navigates between local documents and reloads the edited document', function (): void {
+    $view = new QWebEngineView();
+    $finished = null;
+    QObject::connect($view, 'loadFinished(bool)', function (bool $ok) use (&$finished): void {
+        $finished = $ok;
+    });
+    $navigate = function (Closure $action, QUrl $url, string $title) use ($view, &$finished): void {
+        $finished = null;
+        $action();
+        processUntil(function () use (&$finished): bool { return $finished !== null; }, 20000);
+        expect($finished)->toBeTrue()
+            ->and($view->url()->toString())->toBe($url->toString())
+            ->and($view->title())->toBe($title);
+    };
+
+    $dir = sys_get_temp_dir().'/qt-pages-'.bin2hex(random_bytes(8));
+    mkdir($dir);
+    try {
+        file_put_contents("$dir/index.html", '<title>Contents</title>');
+        file_put_contents("$dir/chapter.html", '<title>Chapter</title>');
+        $index = QUrl::fromLocalFile("$dir/index.html");
+        $chapter = QUrl::fromLocalFile("$dir/chapter.html");
+        $navigate(fn () => $view->load($index), $index, 'Contents');
+        $navigate(fn () => $view->load($chapter), $chapter, 'Chapter');
+        $navigate($view->back(...), $index, 'Contents');
+        $navigate($view->forward(...), $chapter, 'Chapter');
+        file_put_contents("$dir/chapter.html", '<title>Revised chapter</title>');
+        $navigate($view->reload(...), $chapter, 'Revised chapter');
+    } finally {
+        unlink("$dir/index.html");
+        unlink("$dir/chapter.html");
+        rmdir($dir);
+    }
+});
+
+it('stops a pending page request and reports that the load did not finish', function (): void {
+    // Listen locally without serving a response so the load stays pending.
+    $server = stream_socket_server('tcp://127.0.0.1:0');
+    try {
+        $view = new QWebEngineView();
+        $finished = null;
+        QObject::connect($view, 'loadFinished(bool)', function (bool $ok) use (&$finished): void {
+            $finished = $ok;
+        });
+        $view->load(new QUrl('http://'.stream_socket_get_name($server, false).'/'));
+        processUntil(fn () => $view->page()->isLoading(), 20000);
+        expect($view->page()->isLoading())->toBeTrue();
+        $view->stop();
+        processUntil(function () use (&$finished): bool { return $finished !== null; }, 20000);
+        expect($finished)->toBeFalse()->and($view->page()->isLoading())->toBeFalse();
+    } finally {
+        fclose($server);
+    }
 });
 
 it('signals loadFinished(false) for a page it cannot load', function (): void {

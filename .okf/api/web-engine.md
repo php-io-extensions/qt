@@ -5,7 +5,7 @@ description: QWebEngineView (Qt WebEngine, Chromium) as a widget; loading report
 resource: src/QWebEngine.cpp
 tags: [qt, webengine, web]
 status: draft
-generated: { by: Codex, at: 2026-12-20T18:00:00Z }
+generated: { by: Codex, at: 2026-12-20T21:19:15Z }
 sources:
   - id: source
     resource: src/QWebEngine.cpp
@@ -43,7 +43,9 @@ State arrives through signals ([signals](/architecture/signals.md)):
 
 Build: `config.m4` requires `Qt6WebEngineCore >= 6.4 Qt6WebEngineWidgets >= 6.4`. Homebrew: `qtwebengine` (its `QtWebEngineProcess.app` helper ships in QtWebEngineCore.framework). Debian trixie: `qt6-webengine-dev`.[^config]
 
-The wait predicates capture the signal results by reference so each pass sees the latest value. The APT suite runs as root in an isolated container and disables the Chromium sandbox for its local test pages.[^test]
+The wait predicates capture the signal results by reference so each pass sees the latest value. The APT suite runs as root in an isolated container and disables the Chromium sandbox for its local test pages. Navigation tests check the URL and title after back, forward and reload. A loopback listener keeps a request pending until stop cancels it.[^test]
+
+The WebEngine suite skips Linux armhf. Ubuntu Noble’s armhf Qt 6.4.2 can raise SIGBUS in Chromium’s Mojo port setup when a view loads a page. This also occurs in a native C++ application. The extension leaves the renderer process model unchanged.[^test]
 
 [^source]: QWebEngineView
 [^config]: Module check

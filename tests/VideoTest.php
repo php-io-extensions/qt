@@ -73,7 +73,7 @@ it('accepts zero and combined QUrl formatting flags and rejects values outside u
     $url = new QUrl('https://example.test/a b#section');
     expect($url->toString(0))->toBe('https://example.test/a b#section')
         ->and($url->toString(QUrl::FULLY_ENCODED | QUrl::REMOVE_FRAGMENT))->toBe('https://example.test/a%20b')
-        ->and($url->toString((int) 0x80000000 | QUrl::REMOVE_FRAGMENT))->toBe('https://example.test/a b');
+        ->and($url->toString((1 << 31) | QUrl::REMOVE_FRAGMENT))->toBe('https://example.test/a b');
     if (PHP_INT_SIZE > 4) {
         expect(fn () => $url->toString(-1))->toThrow(ValueError::class)
             ->and(fn () => $url->toString(1 << 32))->toThrow(ValueError::class);
