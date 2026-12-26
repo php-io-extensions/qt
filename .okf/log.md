@@ -1,5 +1,21 @@
 # Log
 
+## 2026-12-25
+
+* The suite loads ext-qt and nothing else. `OpenGLWidgetTest` reads `isValid`, `defaultFramebufferObject` and `format` where it called ext-opengl; `VulkanInstanceTest` adopts the `VkInstance` of an instance Qt made itself where it built one through ext-vulkan, and gains a test of `create()` making its own; `ImageTest` drops the address taken from ext-fb, which the byte array test beside it covers. On macOS Qt 6.11.2: 322 passed with only ext-qt loaded.
+* The two focus tests assert Qt's contract in both window states: `QWidget::focusWidget()` of the window follows `setFocus()` and Tab whether or not the window system made the window active, and `QApplication::focusWidget()` and `hasFocus()` agree with `isActiveWindow()`. The skip and the macOS exception they carried are gone.
+* `WebEngineTest` skips on 32-bit ARM only under Qt 6.4, where the SIGBUS was seen; it turns Chromium's sandbox off for root, which is who runs a suite in a container.
+* CI is one job per system: nine Linux jobs, each release (Trixie, Noble, Resolute) on each CPU (x86, Arm64, 32-bit ARM) in the release's own container with the PHPs its users install, and three macOS jobs on the runners `RUNNER_MACOS_15`, `RUNNER_MACOS_26` and `RUNNER_MACOS_27` name. Each job builds every PHP once, keeps the modules while the sources stand, and runs the suite under a time limit. On Linux `NativeInterfaceTest` runs again on Qt's minimal platform and on its wayland platform under a headless compositor. The first PHP of each job is also built with `--enable-qt-probes` and runs `tests/Probes`. A tag starts no suite.
+
+## 2026-12-24
+
+* [ext-qt](runbooks/build.md) is 0.12.2, for the bindings below.
+
+* [Bindings](api/surface.md): `QWidget::setLayoutDirection` and the `Qt\LayoutDirection` enum. A row laid out right to left puts its first widget at the right.
+* [Bindings](api/surface.md): `QIcon::pixmap(QSize $size, QIcon\Mode $mode, QIcon\State $state)` with both enums, and `QPainter::setCompositionMode` with `QPainter\CompositionMode`. `NCompositionModes`, Qt's count of the modes, is newer than Qt 6.4 and left out, as `NThemeIcons` is.
+* On Ubuntu 24.04 (Qt 6.4.2) `QPlainTextEdit::paste()` ends the process when the clipboard is empty, so `ControlsTest`'s cut, copy and paste test needs something copied there. Qt 6.11 pastes nothing.
+* [Bindings](api/surface.md): `QHeightForWidthWidget`, the `QWidget::hasHeightForWidth` and `heightForWidth` trampoline, with its refusal site `qapp-height-for-width-widget` and probe.
+
 ## 2026-12-20
 
 * Bumped [ext-qt](runbooks/build.md) to 0.12.1 for the APT release with the updated test suite.

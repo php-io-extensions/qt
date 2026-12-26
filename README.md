@@ -101,7 +101,7 @@ $ php --ri qt
 qt
 
 qt support => enabled
-Version => 0.12.1
+Version => 0.12.2
 Qt => 6.11.2 (built 6.11.2)
 ```
 
@@ -133,6 +133,7 @@ style them, drive the common controls and play video:
 | `QObject` (filters) | `installEventFilter`, `removeEventFilter` |
 | `QOpenGLWidget`, `QOpenGLPainter`, `QSurfaceFormat` | constructor, `makeCurrent`, `doneCurrent`, `isValid`, `defaultFramebufferObject`, `update`, `setFormat`, `format`; `QSurfaceFormat` version, profile and renderable type (`defaultFormat`, `setDefaultFormat`); trampoline: `new QOpenGLPainter(callable, ?QWidget)` runs PHP from `paintGL()` |
 | `QPaintWidget`, `QRegion` | trampoline: `new QPaintWidget(callable $paint, ?QWidget $parent)`; its `paintEvent()` calls `$paint(QPainter $painter, QRect $rect)` with a painter begun on the widget, lent for the call. `QWidget::repaint(QRegion)` paints a region at once; `QRegion` is built with `united(QRect)`; `QPainter::drawImage(QRect, QImage, QRect)` draws part of an image |
+| `QHeightForWidthWidget` | trampoline: `new QHeightForWidthWidget(callable $heightForWidth, ?QWidget $parent)`; its `hasHeightForWidth()` is true and its `heightForWidth()` calls `$heightForWidth(int $width): int`. Qt asks the widget only while it has no layout of its own |
 | `QEventFilter` | trampoline: `new QEventFilter(callable)`; hands every event of each watched object to PHP as `($watched, QEvent $event)` and returns PHP's bool to Qt, the event alive only during the call |
 | `QEvent`, `QInputEvent`, `QMouseEvent`, `QKeyEvent`, `QWheelEvent`, `QContextMenuEvent` | `type`, `accept`, `ignore`, `isAccepted`, `spontaneous`; `modifiers`, `timestamp`, `deviceType` (`QInputDevice\DeviceType`); mouse `button`, `buttons`, `position`, `globalPosition`; key `key` (a `Qt\Key` value), `text`, `isAutoRepeat`, `nativeScanCode`, `nativeVirtualKey`, `matches` (a `QKeySequence\StandardKey`); `QInputMethodEvent` (constructor with the preedit text and its `QInputMethodEvent\Attribute` list, `setCommitString`, `commitString`, `preeditString`; boxed as its class by a filter); wheel `pixelDelta`, `angleDelta`, `position`, `globalPosition`, `source` (`Qt\MouseEventSource`); context menu `reason` (`QContextMenuEvent\Reason`), `pos`, `globalPos`; constructors for the mouse, key, wheel and context-menu events, and a plain `QEvent` of a type Qt sends as one (window activation, the change notices, …; other types are a ValueError), sent with `QCoreApplication::sendEvent` |
 | Hit tests, hints | `QApplication::widgetAt`, `QApplication::focusWidget`, `QApplication::activeModalWidget`, `QWidget::mapFromGlobal`, `QGuiApplication::styleHints()` → `QStyleHints` `mousePressAndHoldInterval`, `startDragDistance`, `mouseDoubleClickInterval`, `mouseDoubleClickDistance`, `colorScheme` (Qt 6.5), `setColorScheme`, `unsetColorScheme` (Qt 6.8), with `Qt\ColorScheme` |
@@ -171,7 +172,7 @@ style them, drive the common controls and play video:
 | `QGraphicsObject`, `QGraphicsScene`, `QGraphicsView`, `QGraphicsVideoItem`, `QSizeF` | `QGraphicsObject` is abstract; scene: constructor, `addItem` (the scene takes the item), `setSceneRect` (`QRectF`); view: constructor, `setScene`, `setBackgroundBrush`, `setHorizontalScrollBarPolicy`, `setVerticalScrollBarPolicy`; video item: constructor (parent item), `setSize` (`QSizeF`), a `setVideoOutput` target with no native window; `QSizeF` value: `width`, `height`, `isValid` |
 
 Enums: `QEventLoop\ProcessEventsFlag`, `Qt\TimerType`, `QSocketNotifier\Type`,
-`QAction\MenuRole`, `Qt\Orientation`, `Qt\AspectRatioMode`, `Qt\ScrollBarPolicy`,
+`QAction\MenuRole`, `Qt\Orientation`, `Qt\AspectRatioMode`, `Qt\ScrollBarPolicy`, `Qt\LayoutDirection`, `QIcon\Mode`, `QIcon\State`, `QPainter\CompositionMode`,
 `Qt\ToolButtonStyle`, `Qt\CaseSensitivity`, `QComboBox\InsertPolicy`, `QComboBox\SizeAdjustPolicy`, `QCompleter\CompletionMode`, `QToolButton\ToolButtonPopupMode`,
 `QSizePolicy\Policy`, `QLineEdit\EchoMode`, `QFont\Weight`, `QTextCursor\MoveMode`, `QTextCursor\MoveOperation`, `QPlainTextEdit\LineWrapMode`,
 `QFontDatabase\SystemFont`, `Qt\TextElideMode`, `Qt\TextInteractionFlag`, `QFrame\Shape`,

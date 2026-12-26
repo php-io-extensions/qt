@@ -39,6 +39,13 @@ enum ScrollBarPolicy: int
     case ALWAYS_ON = 2;
 }
 
+enum LayoutDirection: int
+{
+    case LEFT_TO_RIGHT = 0;
+    case RIGHT_TO_LEFT = 1;
+    case LAYOUT_DIRECTION_AUTO = 2;
+}
+
 enum TextFormat: int
 {
     case PLAIN_TEXT = 0;

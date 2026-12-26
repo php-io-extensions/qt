@@ -2,6 +2,7 @@
     "symbols": {},
     "glue": {
         "QPaintWidget": {"methods": ["__construct"], "forwards": "QWidget::paintEvent trampoline"},
+        "QHeightForWidthWidget": {"methods": ["__construct"], "forwards": "QWidget::hasHeightForWidth, heightForWidth trampolines"},
         "QtException": {"methods": []},
         "QObject": {"methods": ["pointer"], "forwards": "address hand-off"},
         "QMetaObject\\Connection": {"methods": ["isValid"], "forwards": "QMetaObject::Connection::operator bool"},
@@ -37,6 +38,7 @@
     },
     "sites": {
         "qapp-paint-widget": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/ApplicationFirstTest.php"},
+        "qapp-height-for-width-widget": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/ApplicationFirstTest.php"},
         "qapp-web-engine-view": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/ApplicationFirstTest.php"},
         "qapp-font-metrics": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/ApplicationFirstTest.php"},
         "qapp-font-info": {"kind": "refusal", "outcome": 2, "probe": "tests/Probes/ApplicationFirstTest.php"},

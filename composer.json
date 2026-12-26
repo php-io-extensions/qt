@@ -51,6 +51,7 @@
                         "xauth",
                         "fonts-dejavu-core",
                         "libgl1-mesa-dri",
+                        "mesa-vulkan-drivers",
                         "gstreamer1.0-plugins-base",
                         "gstreamer1.0-plugins-good",
                         "gstreamer1.0-libav"
@@ -58,7 +59,13 @@
                 },
                 "brew": {
                     "build": [
-                        "qt"
+                        "qt",
+                        "pkgconf",
+                        "vulkan-headers"
+                    ],
+                    "test": [
+                        "vulkan-loader",
+                        "molten-vk"
                     ]
                 }
             }

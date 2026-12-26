@@ -28,6 +28,8 @@ static_assert(Qt::IgnoreAspectRatio == 0 && Qt::KeepAspectRatio == 1 && Qt::Keep
 	"Qt::AspectRatioMode values differ from the stub's Qt\\AspectRatioMode enum");
 static_assert(Qt::ScrollBarAsNeeded == 0 && Qt::ScrollBarAlwaysOff == 1 && Qt::ScrollBarAlwaysOn == 2,
 	"Qt::ScrollBarPolicy values differ from the stub's Qt\\ScrollBarPolicy enum");
+static_assert(Qt::LeftToRight == 0 && Qt::RightToLeft == 1 && Qt::LayoutDirectionAuto == 2,
+	"Qt::LayoutDirection values differ from the stub's Qt\\LayoutDirection enum");
 static_assert(Qt::PlainText == 0 && Qt::RichText == 1 && Qt::AutoText == 2 && Qt::MarkdownText == 3,
 	"Qt::TextFormat values differ from the stub's Qt\\TextFormat enum");
 static_assert(Qt::TextDate == 0 && Qt::ISODate == 1 && Qt::RFC2822Date == 8 && Qt::ISODateWithMs == 9,
@@ -159,6 +161,7 @@ zend_class_entry *phpqt_ce_QLineEdit;
 zend_class_entry *phpqt_ce_QPlainTextEdit;
 zend_class_entry *phpqt_ce_Qt_AspectRatioMode;
 zend_class_entry *phpqt_ce_Qt_ScrollBarPolicy;
+zend_class_entry *phpqt_ce_Qt_LayoutDirection;
 zend_class_entry *phpqt_ce_QFont_Weight;
 zend_class_entry *phpqt_ce_QFont;
 zend_class_entry *phpqt_ce_QFontMetricsF;
@@ -251,6 +254,8 @@ zend_class_entry *phpqt_ce_QStringListModel;
 zend_class_entry *phpqt_ce_QCompleter;
 zend_class_entry *phpqt_ce_QIcon;
 zend_class_entry *phpqt_ce_QIcon_ThemeIcon;
+zend_class_entry *phpqt_ce_QIcon_Mode;
+zend_class_entry *phpqt_ce_QIcon_State;
 zend_class_entry *phpqt_ce_Qt_ColorScheme;
 zend_class_entry *phpqt_ce_Qt_TextElideMode;
 zend_class_entry *phpqt_ce_QCursor;
@@ -286,6 +291,7 @@ void phpqt_register_enums()
 	phpqt_ce_Qt_TextElideMode = register_class_Qt_TextElideMode();
 	phpqt_ce_Qt_AspectRatioMode = register_class_Qt_AspectRatioMode();
 	phpqt_ce_Qt_ScrollBarPolicy = register_class_Qt_ScrollBarPolicy();
+	phpqt_ce_Qt_LayoutDirection = register_class_Qt_LayoutDirection();
 	phpqt_ce_Qt_TextFormat = register_class_Qt_TextFormat();
 	phpqt_ce_Qt_TransformationMode = register_class_Qt_TransformationMode();
 	phpqt_ce_Qt_DateFormat = register_class_Qt_DateFormat();

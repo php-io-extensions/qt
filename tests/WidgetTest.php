@@ -339,15 +339,16 @@ it('moves Tab focus in the order setTabOrder gives', function (): void {
     $window->show();
     $window->activateWindow();
     $a->setFocus();
-    processUntil(fn (): bool => QApplication::focusWidget() === $a);
-    if (QApplication::focusWidget() !== $a) {
-        $window->close();
-        $this->markTestSkipped('The window did not become active (macOS keeps another app in front), so no widget has focus to move.');
-    }
+    processUntil(fn (): bool => $window->focusWidget() === $a);
+    $first = $window->focusWidget();
 
     QCoreApplication::sendEvent($a, new QKeyEvent(QEvent\Type::KEY_PRESS, Qt\Key::TAB->value, 0));
 
-    expect(QApplication::focusWidget())->toBe($c)
+    // The window's own focus widget moves whether or not the window system made this window the active one;
+    // the application's focus widget is that same widget in an active window, and none otherwise.
+    expect($first)->toBe($a)
+        ->and($window->focusWidget())->toBe($c)
+        ->and(QApplication::focusWidget())->toBe($window->isActiveWindow() ? $c : null)
         ->and($b->hasFocus())->toBeFalse();
     $window->close();
 });

@@ -44,3 +44,16 @@ final class QPaintWidget extends QWidget
     /** @param callable $paint called as $paint(QPainter $painter, QRect $rect): void from paintEvent() */
     public function __construct(callable $paint, ?QWidget $parent = null) {}
 }
+
+/**
+ * A QWidget whose hasHeightForWidth() is true and whose heightForWidth() calls PHP with the
+ * width Qt asks about: the trampoline a layout needs to give a widget the height its width
+ * calls for. Qt asks the widget itself only while it has no layout of its own.
+ *
+ * @not-serializable
+ */
+final class QHeightForWidthWidget extends QWidget
+{
+    /** @param callable $heightForWidth called as $heightForWidth(int $width): int from heightForWidth() */
+    public function __construct(callable $heightForWidth, ?QWidget $parent = null) {}
+}

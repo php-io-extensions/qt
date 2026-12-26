@@ -334,6 +334,18 @@ ZEND_METHOD(QWidget, setAttribute)
 	widget->setAttribute(static_cast<Qt::WidgetAttribute>(phpqt_enum_value(attribute, 0)), on);
 }
 
+ZEND_METHOD(QWidget, setLayoutDirection)
+{
+	zend_object *direction;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(direction, phpqt_ce_Qt_LayoutDirection)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_THIS(QWidget, widget);
+
+	widget->setLayoutDirection(static_cast<Qt::LayoutDirection>(phpqt_enum_value(direction, 0)));
+}
+
 ZEND_METHOD(QWidget, testAttribute)
 {
 	zend_object *attribute;

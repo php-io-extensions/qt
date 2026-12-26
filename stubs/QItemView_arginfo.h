@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 7f2fc6e9fc3c79c9236f4bc3ab9ca71de5bec899 */
+ * Stub hash: d99aa066551ba6a3139c423efa75e21f161e7672 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QAbstractItemDelegate___construct, 0, 0, 0)
 ZEND_END_ARG_INFO()
@@ -38,6 +38,10 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QPainter_setRenderHint, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, hint, QPainter\\RenderHint, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, on, _IS_BOOL, 0, "true")
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QPainter_setCompositionMode, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, mode, QPainter\\CompositionMode, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QPainter_setOpacity, 0, 1, IS_VOID, 0)
@@ -219,6 +223,7 @@ ZEND_METHOD(QPainter, setClipPath);
 ZEND_METHOD(QPainter, save);
 ZEND_METHOD(QPainter, restore);
 ZEND_METHOD(QPainter, setRenderHint);
+ZEND_METHOD(QPainter, setCompositionMode);
 ZEND_METHOD(QPainter, setOpacity);
 ZEND_METHOD(QPainter, setPen);
 ZEND_METHOD(QPainter, setBrush);
@@ -289,6 +294,7 @@ static const zend_function_entry class_QPainter_methods[] = {
 	ZEND_ME(QPainter, save, arginfo_class_QPainter_save, ZEND_ACC_PUBLIC)
 	ZEND_ME(QPainter, restore, arginfo_class_QPainter_restore, ZEND_ACC_PUBLIC)
 	ZEND_ME(QPainter, setRenderHint, arginfo_class_QPainter_setRenderHint, ZEND_ACC_PUBLIC)
+	ZEND_ME(QPainter, setCompositionMode, arginfo_class_QPainter_setCompositionMode, ZEND_ACC_PUBLIC)
 	ZEND_ME(QPainter, setOpacity, arginfo_class_QPainter_setOpacity, ZEND_ACC_PUBLIC)
 	ZEND_ME(QPainter, setPen, arginfo_class_QPainter_setPen, ZEND_ACC_PUBLIC)
 	ZEND_ME(QPainter, setBrush, arginfo_class_QPainter_setBrush, ZEND_ACC_PUBLIC)
@@ -439,6 +445,165 @@ static zend_class_entry *register_class_QPainter_RenderHint(void)
 	zval enum_case_NON_COSMETIC_BRUSH_PATTERNS_value;
 	ZVAL_LONG(&enum_case_NON_COSMETIC_BRUSH_PATTERNS_value, 128);
 	zend_enum_add_case_cstr(class_entry, "NON_COSMETIC_BRUSH_PATTERNS", &enum_case_NON_COSMETIC_BRUSH_PATTERNS_value);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_QPainter_CompositionMode(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("QPainter\\CompositionMode", IS_LONG, NULL);
+
+	zval enum_case_SOURCE_OVER_value;
+	ZVAL_LONG(&enum_case_SOURCE_OVER_value, 0);
+	zend_enum_add_case_cstr(class_entry, "SOURCE_OVER", &enum_case_SOURCE_OVER_value);
+
+	zval enum_case_DESTINATION_OVER_value;
+	ZVAL_LONG(&enum_case_DESTINATION_OVER_value, 1);
+	zend_enum_add_case_cstr(class_entry, "DESTINATION_OVER", &enum_case_DESTINATION_OVER_value);
+
+	zval enum_case_CLEAR_value;
+	ZVAL_LONG(&enum_case_CLEAR_value, 2);
+	zend_enum_add_case_cstr(class_entry, "CLEAR", &enum_case_CLEAR_value);
+
+	zval enum_case_SOURCE_value;
+	ZVAL_LONG(&enum_case_SOURCE_value, 3);
+	zend_enum_add_case_cstr(class_entry, "SOURCE", &enum_case_SOURCE_value);
+
+	zval enum_case_DESTINATION_value;
+	ZVAL_LONG(&enum_case_DESTINATION_value, 4);
+	zend_enum_add_case_cstr(class_entry, "DESTINATION", &enum_case_DESTINATION_value);
+
+	zval enum_case_SOURCE_IN_value;
+	ZVAL_LONG(&enum_case_SOURCE_IN_value, 5);
+	zend_enum_add_case_cstr(class_entry, "SOURCE_IN", &enum_case_SOURCE_IN_value);
+
+	zval enum_case_DESTINATION_IN_value;
+	ZVAL_LONG(&enum_case_DESTINATION_IN_value, 6);
+	zend_enum_add_case_cstr(class_entry, "DESTINATION_IN", &enum_case_DESTINATION_IN_value);
+
+	zval enum_case_SOURCE_OUT_value;
+	ZVAL_LONG(&enum_case_SOURCE_OUT_value, 7);
+	zend_enum_add_case_cstr(class_entry, "SOURCE_OUT", &enum_case_SOURCE_OUT_value);
+
+	zval enum_case_DESTINATION_OUT_value;
+	ZVAL_LONG(&enum_case_DESTINATION_OUT_value, 8);
+	zend_enum_add_case_cstr(class_entry, "DESTINATION_OUT", &enum_case_DESTINATION_OUT_value);
+
+	zval enum_case_SOURCE_ATOP_value;
+	ZVAL_LONG(&enum_case_SOURCE_ATOP_value, 9);
+	zend_enum_add_case_cstr(class_entry, "SOURCE_ATOP", &enum_case_SOURCE_ATOP_value);
+
+	zval enum_case_DESTINATION_ATOP_value;
+	ZVAL_LONG(&enum_case_DESTINATION_ATOP_value, 10);
+	zend_enum_add_case_cstr(class_entry, "DESTINATION_ATOP", &enum_case_DESTINATION_ATOP_value);
+
+	zval enum_case_XOR_value;
+	ZVAL_LONG(&enum_case_XOR_value, 11);
+	zend_enum_add_case_cstr(class_entry, "XOR", &enum_case_XOR_value);
+
+	zval enum_case_PLUS_value;
+	ZVAL_LONG(&enum_case_PLUS_value, 12);
+	zend_enum_add_case_cstr(class_entry, "PLUS", &enum_case_PLUS_value);
+
+	zval enum_case_MULTIPLY_value;
+	ZVAL_LONG(&enum_case_MULTIPLY_value, 13);
+	zend_enum_add_case_cstr(class_entry, "MULTIPLY", &enum_case_MULTIPLY_value);
+
+	zval enum_case_SCREEN_value;
+	ZVAL_LONG(&enum_case_SCREEN_value, 14);
+	zend_enum_add_case_cstr(class_entry, "SCREEN", &enum_case_SCREEN_value);
+
+	zval enum_case_OVERLAY_value;
+	ZVAL_LONG(&enum_case_OVERLAY_value, 15);
+	zend_enum_add_case_cstr(class_entry, "OVERLAY", &enum_case_OVERLAY_value);
+
+	zval enum_case_DARKEN_value;
+	ZVAL_LONG(&enum_case_DARKEN_value, 16);
+	zend_enum_add_case_cstr(class_entry, "DARKEN", &enum_case_DARKEN_value);
+
+	zval enum_case_LIGHTEN_value;
+	ZVAL_LONG(&enum_case_LIGHTEN_value, 17);
+	zend_enum_add_case_cstr(class_entry, "LIGHTEN", &enum_case_LIGHTEN_value);
+
+	zval enum_case_COLOR_DODGE_value;
+	ZVAL_LONG(&enum_case_COLOR_DODGE_value, 18);
+	zend_enum_add_case_cstr(class_entry, "COLOR_DODGE", &enum_case_COLOR_DODGE_value);
+
+	zval enum_case_COLOR_BURN_value;
+	ZVAL_LONG(&enum_case_COLOR_BURN_value, 19);
+	zend_enum_add_case_cstr(class_entry, "COLOR_BURN", &enum_case_COLOR_BURN_value);
+
+	zval enum_case_HARD_LIGHT_value;
+	ZVAL_LONG(&enum_case_HARD_LIGHT_value, 20);
+	zend_enum_add_case_cstr(class_entry, "HARD_LIGHT", &enum_case_HARD_LIGHT_value);
+
+	zval enum_case_SOFT_LIGHT_value;
+	ZVAL_LONG(&enum_case_SOFT_LIGHT_value, 21);
+	zend_enum_add_case_cstr(class_entry, "SOFT_LIGHT", &enum_case_SOFT_LIGHT_value);
+
+	zval enum_case_DIFFERENCE_value;
+	ZVAL_LONG(&enum_case_DIFFERENCE_value, 22);
+	zend_enum_add_case_cstr(class_entry, "DIFFERENCE", &enum_case_DIFFERENCE_value);
+
+	zval enum_case_EXCLUSION_value;
+	ZVAL_LONG(&enum_case_EXCLUSION_value, 23);
+	zend_enum_add_case_cstr(class_entry, "EXCLUSION", &enum_case_EXCLUSION_value);
+
+	zval enum_case_RASTER_OP_SOURCE_OR_DESTINATION_value;
+	ZVAL_LONG(&enum_case_RASTER_OP_SOURCE_OR_DESTINATION_value, 24);
+	zend_enum_add_case_cstr(class_entry, "RASTER_OP_SOURCE_OR_DESTINATION", &enum_case_RASTER_OP_SOURCE_OR_DESTINATION_value);
+
+	zval enum_case_RASTER_OP_SOURCE_AND_DESTINATION_value;
+	ZVAL_LONG(&enum_case_RASTER_OP_SOURCE_AND_DESTINATION_value, 25);
+	zend_enum_add_case_cstr(class_entry, "RASTER_OP_SOURCE_AND_DESTINATION", &enum_case_RASTER_OP_SOURCE_AND_DESTINATION_value);
+
+	zval enum_case_RASTER_OP_SOURCE_XOR_DESTINATION_value;
+	ZVAL_LONG(&enum_case_RASTER_OP_SOURCE_XOR_DESTINATION_value, 26);
+	zend_enum_add_case_cstr(class_entry, "RASTER_OP_SOURCE_XOR_DESTINATION", &enum_case_RASTER_OP_SOURCE_XOR_DESTINATION_value);
+
+	zval enum_case_RASTER_OP_NOT_SOURCE_AND_NOT_DESTINATION_value;
+	ZVAL_LONG(&enum_case_RASTER_OP_NOT_SOURCE_AND_NOT_DESTINATION_value, 27);
+	zend_enum_add_case_cstr(class_entry, "RASTER_OP_NOT_SOURCE_AND_NOT_DESTINATION", &enum_case_RASTER_OP_NOT_SOURCE_AND_NOT_DESTINATION_value);
+
+	zval enum_case_RASTER_OP_NOT_SOURCE_OR_NOT_DESTINATION_value;
+	ZVAL_LONG(&enum_case_RASTER_OP_NOT_SOURCE_OR_NOT_DESTINATION_value, 28);
+	zend_enum_add_case_cstr(class_entry, "RASTER_OP_NOT_SOURCE_OR_NOT_DESTINATION", &enum_case_RASTER_OP_NOT_SOURCE_OR_NOT_DESTINATION_value);
+
+	zval enum_case_RASTER_OP_NOT_SOURCE_XOR_DESTINATION_value;
+	ZVAL_LONG(&enum_case_RASTER_OP_NOT_SOURCE_XOR_DESTINATION_value, 29);
+	zend_enum_add_case_cstr(class_entry, "RASTER_OP_NOT_SOURCE_XOR_DESTINATION", &enum_case_RASTER_OP_NOT_SOURCE_XOR_DESTINATION_value);
+
+	zval enum_case_RASTER_OP_NOT_SOURCE_value;
+	ZVAL_LONG(&enum_case_RASTER_OP_NOT_SOURCE_value, 30);
+	zend_enum_add_case_cstr(class_entry, "RASTER_OP_NOT_SOURCE", &enum_case_RASTER_OP_NOT_SOURCE_value);
+
+	zval enum_case_RASTER_OP_NOT_SOURCE_AND_DESTINATION_value;
+	ZVAL_LONG(&enum_case_RASTER_OP_NOT_SOURCE_AND_DESTINATION_value, 31);
+	zend_enum_add_case_cstr(class_entry, "RASTER_OP_NOT_SOURCE_AND_DESTINATION", &enum_case_RASTER_OP_NOT_SOURCE_AND_DESTINATION_value);
+
+	zval enum_case_RASTER_OP_SOURCE_AND_NOT_DESTINATION_value;
+	ZVAL_LONG(&enum_case_RASTER_OP_SOURCE_AND_NOT_DESTINATION_value, 32);
+	zend_enum_add_case_cstr(class_entry, "RASTER_OP_SOURCE_AND_NOT_DESTINATION", &enum_case_RASTER_OP_SOURCE_AND_NOT_DESTINATION_value);
+
+	zval enum_case_RASTER_OP_NOT_SOURCE_OR_DESTINATION_value;
+	ZVAL_LONG(&enum_case_RASTER_OP_NOT_SOURCE_OR_DESTINATION_value, 33);
+	zend_enum_add_case_cstr(class_entry, "RASTER_OP_NOT_SOURCE_OR_DESTINATION", &enum_case_RASTER_OP_NOT_SOURCE_OR_DESTINATION_value);
+
+	zval enum_case_RASTER_OP_SOURCE_OR_NOT_DESTINATION_value;
+	ZVAL_LONG(&enum_case_RASTER_OP_SOURCE_OR_NOT_DESTINATION_value, 34);
+	zend_enum_add_case_cstr(class_entry, "RASTER_OP_SOURCE_OR_NOT_DESTINATION", &enum_case_RASTER_OP_SOURCE_OR_NOT_DESTINATION_value);
+
+	zval enum_case_RASTER_OP_CLEAR_DESTINATION_value;
+	ZVAL_LONG(&enum_case_RASTER_OP_CLEAR_DESTINATION_value, 35);
+	zend_enum_add_case_cstr(class_entry, "RASTER_OP_CLEAR_DESTINATION", &enum_case_RASTER_OP_CLEAR_DESTINATION_value);
+
+	zval enum_case_RASTER_OP_SET_DESTINATION_value;
+	ZVAL_LONG(&enum_case_RASTER_OP_SET_DESTINATION_value, 36);
+	zend_enum_add_case_cstr(class_entry, "RASTER_OP_SET_DESTINATION", &enum_case_RASTER_OP_SET_DESTINATION_value);
+
+	zval enum_case_RASTER_OP_NOT_DESTINATION_value;
+	ZVAL_LONG(&enum_case_RASTER_OP_NOT_DESTINATION_value, 37);
+	zend_enum_add_case_cstr(class_entry, "RASTER_OP_NOT_DESTINATION", &enum_case_RASTER_OP_NOT_DESTINATION_value);
 
 	return class_entry;
 }

@@ -18,12 +18,14 @@
 #include "checks/QListView_ResizeMode.inc"
 #include "checks/QListView_Movement.inc"
 #include "checks/QPainter_RenderHint.inc"
+#include "checks/QPainter_CompositionMode.inc"
 
 zend_class_entry *phpqt_ce_QAbstractItemDelegate;
 zend_class_entry *phpqt_ce_QStyledItemDelegate;
 zend_class_entry *phpqt_ce_QStyleOptionViewItem;
 zend_class_entry *phpqt_ce_QPainter;
 zend_class_entry *phpqt_ce_QPainter_RenderHint;
+zend_class_entry *phpqt_ce_QPainter_CompositionMode;
 zend_class_entry *phpqt_ce_QPainterPath;
 zend_class_entry *phpqt_ce_QListView;
 zend_class_entry *phpqt_ce_QListView_ViewMode;
@@ -39,6 +41,7 @@ void phpqt_register_QItemView()
 	phpqt_ce_QListView_ResizeMode = register_class_QListView_ResizeMode();
 	phpqt_ce_QListView_Movement = register_class_QListView_Movement();
 	phpqt_ce_QPainter_RenderHint = register_class_QPainter_RenderHint();
+	phpqt_ce_QPainter_CompositionMode = register_class_QPainter_CompositionMode();
 
 	phpqt_ce_QAbstractItemDelegate = register_class_QAbstractItemDelegate(phpqt_ce_QObject);
 	phpqt_object_setup(phpqt_ce_QAbstractItemDelegate);
@@ -323,6 +326,18 @@ ZEND_METHOD(QPainter, setRenderHint)
 	PHPQT_VALUE_THIS(QPainter, painter);
 
 	painter->setRenderHint(static_cast<QPainter::RenderHint>(phpqt_enum_value(hint, 0)), on);
+}
+
+ZEND_METHOD(QPainter, setCompositionMode)
+{
+	zend_object *mode;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(mode, phpqt_ce_QPainter_CompositionMode)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_VALUE_THIS(QPainter, painter);
+
+	painter->setCompositionMode(static_cast<QPainter::CompositionMode>(phpqt_enum_value(mode, 0)));
 }
 
 ZEND_METHOD(QPainter, setOpacity)

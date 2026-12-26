@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 beforeEach(function (): void {
-    // A 32-bit PHP process can also run on an aarch64 kernel.
-    if (PHP_OS_FAMILY === 'Linux' && PHP_INT_SIZE === 4 && preg_match('/^(arm|aarch64)/', php_uname('m'))) {
-        $this->markTestSkipped('WebEngine excluded on armhf: Noble Qt 6.4.2 can raise SIGBUS during page load');
+    // Qt 6.4's WebEngine can raise SIGBUS during a page load on 32-bit ARM (a 32-bit PHP also runs on an aarch64 kernel).
+    if (PHP_OS_FAMILY === 'Linux' && PHP_INT_SIZE === 4 && preg_match('/^(arm|aarch64)/', php_uname('m'))
+        && str_starts_with(qVersion(), '6.4.')) {
+        $this->markTestSkipped('Qt 6.4 WebEngine raises SIGBUS during page load on 32-bit ARM');
     }
 
-    // The APT build runs these local fixtures as root inside a disposable container.
-    if (PHP_OS_FAMILY === 'Linux' && getenv('COMPOSER_ALLOW_SUPERUSER') === '1'
-        && function_exists('posix_geteuid') && posix_geteuid() === 0) {
+    // Chromium refuses its sandbox to root, which is who runs a suite inside a container.
+    if (PHP_OS_FAMILY === 'Linux' && function_exists('posix_geteuid') && posix_geteuid() === 0) {
         putenv('QTWEBENGINE_DISABLE_SANDBOX=1');
     }
 

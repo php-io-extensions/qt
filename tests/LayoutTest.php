@@ -66,6 +66,33 @@ it('lays widgets out in a box, a grid, and reads sizes back', function (): void 
     $host->close();
 });
 
+it('lays a row out from the right under a right-to-left layout direction', function (): void {
+    $host = new QWidget();
+    $row = new QHBoxLayout($host);
+    $row->setContentsMargins(0, 0, 0, 0);
+    $row->setSpacing(0);
+    $first = new QWidget();
+    $second = new QWidget();
+    $first->setFixedSize(40, 20);
+    $second->setFixedSize(40, 20);
+    $row->addWidget($first);
+    $row->addWidget($second);
+    $row->addStretch(1);
+    $host->resize(200, 20);
+    $host->show();
+    QCoreApplication::processEvents();
+    expect($first->geometry()->x())->toBe(0)->and($second->geometry()->x())->toBe(40);
+
+    $host->setLayoutDirection(Qt\LayoutDirection::RIGHT_TO_LEFT);
+    QCoreApplication::processEvents();
+    expect($first->geometry()->x())->toBe(160)->and($second->geometry()->x())->toBe(120);
+
+    $host->setLayoutDirection(Qt\LayoutDirection::LEFT_TO_RIGHT);
+    QCoreApplication::processEvents();
+    expect($first->geometry()->x())->toBe(0);
+    $host->close();
+});
+
 it('moves a widget absolutely when its parent has no layout', function (): void {
     $host = new QWidget();
     $child = new QWidget($host);

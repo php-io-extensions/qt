@@ -27,7 +27,7 @@ it('shows a completer popup under an editable combo, a new list re-shows it, and
     $combo->setCompleter(null);
     $combo->setInsertPolicy(QComboBox\InsertPolicy::NO_INSERT);
     $model = new QStringListModel($window);
-    $model->setStringList(['/Users/angel', '/Users/Shared', '/Users/Guest']);
+    $model->setStringList(['/usr/bin', '/usr/lib', '/usr/share']);
     $completer = new QCompleter($model, $window);
     $completer->setWidget($combo->lineEdit());
     $completer->setCompletionMode(QCompleter\CompletionMode::UNFILTERED_POPUP_COMPLETION);
@@ -37,21 +37,21 @@ it('shows a completer popup under an editable combo, a new list re-shows it, and
     $window->show();
     processUntil(fn (): bool => $window->isVisible());
 
-    $combo->setEditText('/Us');
-    $completer->setCompletionPrefix('/Us');
+    $combo->setEditText('/us');
+    $completer->setCompletionPrefix('/us');
     $completer->complete();
     processUntil(fn (): bool => $completer->popup()?->isVisible() === true);
 
     expect($combo->isEditable())->toBeTrue()
         ->and($combo->lineEdit())->toBeInstanceOf(QLineEdit::class)
-        ->and($combo->currentText())->toBe('/Us')
+        ->and($combo->currentText())->toBe('/us')
         ->and($combo->insertPolicy())->toBe(QComboBox\InsertPolicy::NO_INSERT)
         ->and($completer->completionMode())->toBe(QCompleter\CompletionMode::UNFILTERED_POPUP_COMPLETION)
-        ->and($completer->completionPrefix())->toBe('/Us')
+        ->and($completer->completionPrefix())->toBe('/us')
         ->and($completer->popup()->isVisible())->toBeTrue()
-        ->and($model->stringList())->toBe(['/Users/angel', '/Users/Shared', '/Users/Guest']);
+        ->and($model->stringList())->toBe(['/usr/bin', '/usr/lib', '/usr/share']);
 
-    $model->setStringList(['/Users/angel']);
+    $model->setStringList(['/usr/bin']);
     $completer->complete();
     processUntil(fn (): bool => $completer->popup()->isVisible());
     expect($completer->popup()->isVisible())->toBeTrue();

@@ -9,6 +9,7 @@
 
 zend_class_entry *phpqt_ce_QPaintDelegate;
 zend_class_entry *phpqt_ce_QPaintWidget;
+zend_class_entry *phpqt_ce_QHeightForWidthWidget;
 
 /*
  * The trampoline QObject::installEventFilter() needs: Qt hands eventFilter() every event of
@@ -201,6 +202,45 @@ private:
 	QPointer<PhpDelegateCall> paint_call;
 };
 
+/*
+ * The trampoline a layout needs to give a widget the height its width calls for:
+ * hasHeightForWidth() is true, and heightForWidth() hands PHP the width Qt asks about and
+ * returns PHP's int. The call is the widget's child, so it goes with the widget.
+ */
+class PhpHeightForWidthWidget : public QWidget {
+public:
+	PhpHeightForWidthWidget(zval *height, QWidget *parent) : QWidget(parent), height_call(new PhpDelegateCall(height, this)) {}
+
+	bool hasHeightForWidth() const override
+	{
+		return true;
+	}
+
+	int heightForWidth(int width) const override
+	{
+		if (height_call.isNull()) {
+			return QWidget::heightForWidth(width);
+		}
+
+		zval argv[1];
+		zval retval;
+		int height = -1;
+
+		ZVAL_LONG(&argv[0], width);
+
+		if (height_call->call(1, argv, &retval)) {
+			height = static_cast<int>(zval_get_long(&retval));
+		}
+
+		zval_ptr_dtor(&retval);
+
+		return height;
+	}
+
+private:
+	QPointer<PhpDelegateCall> height_call;
+};
+
 void phpqt_register_QtGlue()
 {
 	phpqt_ce_QEventFilter = register_class_QEventFilter(phpqt_ce_QObject);
@@ -211,6 +251,39 @@ void phpqt_register_QtGlue()
 
 	phpqt_ce_QPaintWidget = register_class_QPaintWidget(phpqt_ce_QWidget);
 	phpqt_object_setup(phpqt_ce_QPaintWidget);
+
+	phpqt_ce_QHeightForWidthWidget = register_class_QHeightForWidthWidget(phpqt_ce_QWidget);
+	phpqt_object_setup(phpqt_ce_QHeightForWidthWidget);
+}
+
+ZEND_METHOD(QHeightForWidthWidget, __construct)
+{
+	zval *height;
+	zend_object *parent = nullptr;
+	bool failed;
+
+	ZEND_PARSE_PARAMETERS_START(1, 2)
+		Z_PARAM_ZVAL(height)
+		Z_PARAM_OPTIONAL
+		Z_PARAM_OBJ_OF_CLASS_OR_NULL(parent, phpqt_ce_QWidget)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_REQUIRE_MAIN_THREAD();
+
+	if (!phpqt_require_callable(height, 1)) {
+		RETURN_THROWS();
+	}
+	/* Qt aborts with qFatal ("Must construct a QApplication before a QWidget"). */
+	if (!PHPQT_PROBE_OFF("qapp-height-for-width-widget") && (qobject_cast<QApplication *>(QCoreApplication::instance()) == nullptr)) {
+		zend_throw_exception(phpqt_ce_QtException, "QHeightForWidthWidget needs a QApplication first", 0); /* binding:qapp-height-for-width-widget */
+		RETURN_THROWS();
+	}
+
+	QWidget *qparent = static_cast<QWidget *>(phpqt_arg(parent, 2, &failed));
+	if (failed) {
+		RETURN_THROWS();
+	}
+
+	phpqt_adopt(Z_OBJ_P(ZEND_THIS), new PhpHeightForWidthWidget(height, qparent));
 }
 
 ZEND_METHOD(QPaintWidget, __construct)

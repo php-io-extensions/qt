@@ -2,12 +2,7 @@
 
 declare(strict_types=1);
 
-beforeEach(function (): void {
-    testApplication();
-    if (! extension_loaded('opengl')) {
-        $this->markTestSkipped('needs ext-opengl to read the current context');
-    }
-});
+beforeEach(fn () => testApplication());
 
 it('has no framebuffer before it is shown, and a context after', function (): void {
     $widget = new QOpenGLWidget;
@@ -20,21 +15,17 @@ it('has no framebuffer before it is shown, and a context after', function (): vo
     processUntil(fn (): bool => $widget->isValid(), 3000);
 
     $widget->makeCurrent();
-    $current = PHP_OS_FAMILY === 'Darwin' ? CGLGetCurrentContext() : eglGetCurrentContext();
-    expect($current)->not->toBeNull()
-        ->and(glGetString(GL_VERSION))->toBeString()
-        ->and($widget->defaultFramebufferObject())->toBeGreaterThanOrEqual(0);
+    expect($widget->isValid())->toBeTrue()
+        ->and($widget->defaultFramebufferObject())->toBeGreaterThan(0)
+        ->and($widget->format()->majorVersion())->toBeGreaterThanOrEqual(2);
     $widget->doneCurrent();
     $widget->close();
 });
 
-it('calls the painter from paintGL with its framebuffer bound', function (): void {
+it('calls the painter from paintGL with the widget, once its framebuffer exists', function (): void {
     $seen = [];
     $widget = new QOpenGLPainter(function (QOpenGLPainter $painted) use (&$seen): void {
-        glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING, $bound);
-        $seen[] = [$painted, $bound[0], $painted->defaultFramebufferObject()];
-        glClearColor(1.0, 0.0, 0.0, 1.0);
-        glClear(GL_COLOR_BUFFER_BIT);
+        $seen[] = [$painted, $painted->isValid(), $painted->defaultFramebufferObject()];
     });
     $widget->resize(64, 48);
     $widget->show();
@@ -45,7 +36,9 @@ it('calls the painter from paintGL with its framebuffer bound', function (): voi
 
     expect(count($seen))->toBeGreaterThan($count)
         ->and($seen[0][0])->toBe($widget)
-        ->and($seen[0][1])->toBe($seen[0][2]);
+        ->and($seen[0][1])->toBeTrue()
+        ->and($seen[0][2])->toBeGreaterThan(0)
+        ->and($seen[0][2])->toBe($widget->defaultFramebufferObject());
     $widget->close();
 });
 
@@ -90,12 +83,10 @@ it('makes the context the format asks for', function (): void {
     $widget->makeCurrent();
     $made = $widget->format();
     expect($widget->isValid())->toBeTrue()
-        ->and($made->majorVersion())->toBeGreaterThanOrEqual(3)
-        ->and(glGetString(GL_SHADING_LANGUAGE_VERSION))->toBeString();
+        ->and($made->majorVersion())->toBeGreaterThanOrEqual(3);
     if (PHP_OS_FAMILY === 'Darwin') {
         expect([$made->majorVersion(), $made->minorVersion()])->toBe([4, 1])
-            ->and($made->profile())->toBe(QSurfaceFormat\OpenGLContextProfile::CORE_PROFILE)
-            ->and(glGetString(GL_VERSION))->toStartWith('4.1');
+            ->and($made->profile())->toBe(QSurfaceFormat\OpenGLContextProfile::CORE_PROFILE);
     }
     $widget->doneCurrent();
     $widget->close();

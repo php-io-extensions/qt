@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 70c8d87643d0d7772d6c623d60513d377edf35af */
+ * Stub hash: 8c69f8253a873e67e4841e1b4403a8eb0561213d */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QInputMethodEvent_Attribute___construct, 0, 0, 4)
 	ZEND_ARG_OBJ_INFO(0, type, QInputMethodEvent\\AttributeType, 0)
@@ -153,6 +153,12 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QIcon___construct, 0, 0, 1)
 ZEND_END_ARG_INFO()
 
 #define arginfo_class_QIcon_isNull arginfo_class_QMimeData_hasText
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QIcon_pixmap, 0, 1, QPixmap, 0)
+	ZEND_ARG_OBJ_INFO(0, size, QSize, 0)
+	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, mode, QIcon\\Mode, 0, "QIcon\\Mode::NORMAL")
+	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, state, QIcon\\State, 0, "QIcon\\State::OFF")
+ZEND_END_ARG_INFO()
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QIcon_fromTheme, 0, 1, QIcon, 0)
@@ -345,6 +351,7 @@ ZEND_METHOD(QPixmap, fill);
 ZEND_METHOD(QPixmap, toImage);
 ZEND_METHOD(QIcon, __construct);
 ZEND_METHOD(QIcon, isNull);
+ZEND_METHOD(QIcon, pixmap);
 #if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
 ZEND_METHOD(QIcon, fromTheme);
 #endif
@@ -469,6 +476,7 @@ static const zend_function_entry class_QPixmap_methods[] = {
 static const zend_function_entry class_QIcon_methods[] = {
 	ZEND_ME(QIcon, __construct, arginfo_class_QIcon___construct, ZEND_ACC_PUBLIC)
 	ZEND_ME(QIcon, isNull, arginfo_class_QIcon_isNull, ZEND_ACC_PUBLIC)
+	ZEND_ME(QIcon, pixmap, arginfo_class_QIcon_pixmap, ZEND_ACC_PUBLIC)
 #if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
 	ZEND_ME(QIcon, fromTheme, arginfo_class_QIcon_fromTheme, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 #endif
@@ -973,6 +981,44 @@ static zend_class_entry *register_class_QKeySequence_StandardKey(void)
 	zval enum_case_CANCEL_value;
 	ZVAL_LONG(&enum_case_CANCEL_value, 70);
 	zend_enum_add_case_cstr(class_entry, "CANCEL", &enum_case_CANCEL_value);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_QIcon_Mode(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("QIcon\\Mode", IS_LONG, NULL);
+
+	zval enum_case_NORMAL_value;
+	ZVAL_LONG(&enum_case_NORMAL_value, 0);
+	zend_enum_add_case_cstr(class_entry, "NORMAL", &enum_case_NORMAL_value);
+
+	zval enum_case_DISABLED_value;
+	ZVAL_LONG(&enum_case_DISABLED_value, 1);
+	zend_enum_add_case_cstr(class_entry, "DISABLED", &enum_case_DISABLED_value);
+
+	zval enum_case_ACTIVE_value;
+	ZVAL_LONG(&enum_case_ACTIVE_value, 2);
+	zend_enum_add_case_cstr(class_entry, "ACTIVE", &enum_case_ACTIVE_value);
+
+	zval enum_case_SELECTED_value;
+	ZVAL_LONG(&enum_case_SELECTED_value, 3);
+	zend_enum_add_case_cstr(class_entry, "SELECTED", &enum_case_SELECTED_value);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_QIcon_State(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("QIcon\\State", IS_LONG, NULL);
+
+	zval enum_case_ON_value;
+	ZVAL_LONG(&enum_case_ON_value, 0);
+	zend_enum_add_case_cstr(class_entry, "ON", &enum_case_ON_value);
+
+	zval enum_case_OFF_value;
+	ZVAL_LONG(&enum_case_OFF_value, 1);
+	zend_enum_add_case_cstr(class_entry, "OFF", &enum_case_OFF_value);
 
 	return class_entry;
 }

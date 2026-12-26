@@ -4,35 +4,19 @@ declare(strict_types=1);
 
 beforeEach(function (): void {
     testApplication();
-    if (! extension_loaded('vulkan')) {
-        $this->markTestSkipped('needs ext-vulkan for a VkInstance');
-    }
     // Qt loads the Vulkan loader by name ("vulkan"): on macOS Homebrew's lies outside dyld's search path, so name it.
     if (PHP_OS_FAMILY === 'Darwin' && getenv('QT_VULKAN_LIB') === false) {
         putenv('QT_VULKAN_LIB='.trim((string) shell_exec('pkg-config --variable=libdir vulkan')).'/libvulkan.1.dylib');
     }
 });
 
-/** A VkInstance with the surface extensions Qt needs on this platform. */
-function vkInstanceForQt(): VkInstance
+/** An instance Qt made itself, with the surface extensions its platform needs: the VkInstance others adopt. */
+function vkInstanceMadeByQt(): QVulkanInstance
 {
-    $app = new VkApplicationInfo();
-    $app->apiVersion = VK_API_VERSION_1_1;
-    $info = new VkInstanceCreateInfo();
-    $info->pApplicationInfo = $app;
-    vkEnumerateInstanceExtensionProperties(null, $count, null);
-    vkEnumerateInstanceExtensionProperties(null, $count, $available);
-    $names = array_map(fn (VkExtensionProperties $e): string => $e->extensionName, $available);
-    $wanted = [VK_KHR_SURFACE_EXTENSION_NAME, PHP_OS_FAMILY === 'Darwin' ? VK_EXT_METAL_SURFACE_EXTENSION_NAME : VK_KHR_WAYLAND_SURFACE_EXTENSION_NAME, VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME];
-    if (in_array(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME, $names, true)) {
-        $wanted[] = VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME;
-        $info->flags |= VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR;
-    }
-    $info->ppEnabledExtensionNames = array_values(array_intersect($wanted, $names));
-    $info->enabledExtensionCount = count($info->ppEnabledExtensionNames);
-    vkCreateInstance($info, 0, $instance) === VK_SUCCESS || throw new RuntimeException('vkCreateInstance');
+    $maker = new QVulkanInstance();
+    $maker->create() || throw new RuntimeException('QVulkanInstance::create() failed with VkResult '.$maker->errorCode());
 
-    return $instance;
+    return $maker;
 }
 
 it('refuses to create without a QGuiApplication', function (): void {
@@ -44,27 +28,41 @@ it('refuses to create without a QGuiApplication', function (): void {
     expect($out)->toBe('QVulkanInstance::create() needs a QGuiApplication first');
 });
 
-it('adopts an existing VkInstance', function (): void {
-    $vk = vkInstanceForQt();
+it('makes a VkInstance of its own on create()', function (): void {
     $instance = new QVulkanInstance();
     $unset = $instance->vkInstance();
-    $instance->setVkInstance($vk->pointer());
 
     expect($unset)->toBe(0)
+        ->and($instance->isValid())->toBeFalse()
         ->and($instance->create())->toBeTrue()
         ->and($instance->isValid())->toBeTrue()
-        ->and($instance->errorCode())->toBe(VK_SUCCESS)
-        ->and($instance->vkInstance())->toBe($vk->pointer());
+        ->and($instance->errorCode())->toBe(0)
+        ->and($instance->vkInstance())->not->toBe(0);
     $instance->destroy();
 
     expect($instance->isValid())->toBeFalse();
-    vkDestroyInstance($vk, 0);
+});
+
+it('adopts an existing VkInstance, and leaves it standing on destroy()', function (): void {
+    $maker = vkInstanceMadeByQt();
+    $instance = new QVulkanInstance();
+    $instance->setVkInstance($maker->vkInstance());
+
+    expect($instance->create())->toBeTrue()
+        ->and($instance->isValid())->toBeTrue()
+        ->and($instance->errorCode())->toBe(0)
+        ->and($instance->vkInstance())->toBe($maker->vkInstance());
+    $instance->destroy();
+
+    expect($instance->isValid())->toBeFalse()
+        ->and($maker->isValid())->toBeTrue();
+    $maker->destroy();
 });
 
 it('makes a surface for a VulkanSurface window', function (): void {
-    $vk = vkInstanceForQt();
+    $maker = vkInstanceMadeByQt();
     $instance = new QVulkanInstance();
-    $instance->setVkInstance($vk->pointer());
+    $instance->setVkInstance($maker->vkInstance());
     $instance->create();
     $window = new QWindow();
     $window->setSurfaceType(QSurface\SurfaceType::VULKAN_SURFACE);
@@ -79,6 +77,7 @@ it('makes a surface for a VulkanSurface window', function (): void {
         ->and($window->vulkanInstance())->toBe($instance);
     $window->close();
     $instance->destroy();
+    $maker->destroy();
 });
 
 it('answers no surface for a window with no instance', function (): void {
@@ -89,9 +88,9 @@ it('answers no surface for a window with no instance', function (): void {
 });
 
 it('detaches every window from an instance whose PHP object goes', function (): void {
-    $vk = vkInstanceForQt();
+    $maker = vkInstanceMadeByQt();
     $instance = new QVulkanInstance();
-    $instance->setVkInstance($vk->pointer());
+    $instance->setVkInstance($maker->vkInstance());
     $instance->create();
     $window = new QWindow();
     $window->setSurfaceType(QSurface\SurfaceType::VULKAN_SURFACE);
@@ -101,13 +100,13 @@ it('detaches every window from an instance whose PHP object goes', function (): 
     unset($instance);
 
     expect($window->vulkanInstance())->toBeNull();
-    vkDestroyInstance($vk, 0);
+    $maker->destroy();
 });
 
 it('gives up the platform window, and Qt\'s surface with it, on destroy()', function (): void {
-    $vk = vkInstanceForQt();
+    $maker = vkInstanceMadeByQt();
     $instance = new QVulkanInstance();
-    $instance->setVkInstance($vk->pointer());
+    $instance->setVkInstance($maker->vkInstance());
     $instance->create();
     $window = new QWindow();
     $window->setSurfaceType(QSurface\SurfaceType::VULKAN_SURFACE);
@@ -124,5 +123,5 @@ it('gives up the platform window, and Qt\'s surface with it, on destroy()', func
         ->and(QVulkanInstance::surfaceForWindow($window))->toBe(0);
     $window->setVulkanInstance(null);
     $instance->destroy();
-    vkDestroyInstance($vk, 0);
+    $maker->destroy();
 });

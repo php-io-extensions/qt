@@ -30,6 +30,8 @@
 
 /* After the Qt headers: the class constants spell QTableWidgetItem::Type and UserType, QTreeWidgetItem's the same. */
 #include "../stubs/QGui_arginfo.h"
+#include "checks/QIcon_Mode.inc"
+#include "checks/QIcon_State.inc"
 /* QIcon::ThemeIcon is Qt 6.7's: its stub enum and checks exist only on a Qt that has it. */
 #if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
 #include "checks/QIcon_ThemeIcon.inc"
@@ -199,6 +201,8 @@ void phpqt_register_QGui()
 #if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
 	phpqt_ce_QIcon_ThemeIcon = register_class_QIcon_ThemeIcon();
 #endif
+	phpqt_ce_QIcon_Mode = register_class_QIcon_Mode();
+	phpqt_ce_QIcon_State = register_class_QIcon_State();
 	phpqt_ce_QIcon = register_class_QIcon();
 	phpqt_value_setup(phpqt_ce_QIcon);
 
@@ -729,6 +733,30 @@ ZEND_METHOD(QIcon, isNull)
 	PHPQT_VALUE_THIS(QIcon, icon);
 
 	RETURN_BOOL(icon->isNull());
+}
+
+ZEND_METHOD(QIcon, pixmap)
+{
+	zend_object *size_obj;
+	zend_object *mode = nullptr;
+	zend_object *state = nullptr;
+
+	ZEND_PARSE_PARAMETERS_START(1, 3)
+		Z_PARAM_OBJ_OF_CLASS(size_obj, phpqt_ce_QSize)
+		Z_PARAM_OPTIONAL
+		Z_PARAM_OBJ_OF_CLASS(mode, phpqt_ce_QIcon_Mode)
+		Z_PARAM_OBJ_OF_CLASS(state, phpqt_ce_QIcon_State)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_VALUE_THIS(QIcon, icon);
+
+	QSize *size = static_cast<QSize *>(phpqt_value_arg(size_obj, 1));
+	if (size == nullptr) {
+		RETURN_THROWS();
+	}
+
+	phpqt_return_pixmap(return_value, icon->pixmap(*size,
+		static_cast<QIcon::Mode>(phpqt_enum_value(mode, QIcon::Normal)),
+		static_cast<QIcon::State>(phpqt_enum_value(state, QIcon::Off))));
 }
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 7a9a535309f5b235b2aef5a1b3a7d618ea721257 */
+ * Stub hash: 253fed24b668ee854371c60913435e042af66cc1 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QWidget___construct, 0, 0, 0)
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, parent, QWidget, 1, "null")
@@ -119,6 +119,10 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QWidget_setAttribute, 0, 1, IS_VOID, 0)
 	ZEND_ARG_OBJ_INFO(0, attribute, Qt\\WidgetAttribute, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, on, _IS_BOOL, 0, "true")
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QWidget_setLayoutDirection, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, direction, Qt\\LayoutDirection, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QWidget_testAttribute, 0, 1, _IS_BOOL, 0)
@@ -295,6 +299,7 @@ ZEND_METHOD(QWidget, mapToGlobal);
 ZEND_METHOD(QWidget, accessibleName);
 ZEND_METHOD(QWidget, setAccessibleName);
 ZEND_METHOD(QWidget, setAttribute);
+ZEND_METHOD(QWidget, setLayoutDirection);
 ZEND_METHOD(QWidget, testAttribute);
 ZEND_METHOD(QWidget, setLayout);
 ZEND_METHOD(QWidget, layout);
@@ -377,6 +382,7 @@ static const zend_function_entry class_QWidget_methods[] = {
 	ZEND_ME(QWidget, accessibleName, arginfo_class_QWidget_accessibleName, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, setAccessibleName, arginfo_class_QWidget_setAccessibleName, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, setAttribute, arginfo_class_QWidget_setAttribute, ZEND_ACC_PUBLIC)
+	ZEND_ME(QWidget, setLayoutDirection, arginfo_class_QWidget_setLayoutDirection, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, testAttribute, arginfo_class_QWidget_testAttribute, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, setLayout, arginfo_class_QWidget_setLayout, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, layout, arginfo_class_QWidget_layout, ZEND_ACC_PUBLIC)

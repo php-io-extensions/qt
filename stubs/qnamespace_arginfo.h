@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 829330363367dd26e6d58213fe37ced9921eb63b */
+ * Stub hash: 551b5f926f5de8cb3b0591416433530ada424ceb */
 
 static zend_class_entry *register_class_Qt_DateFormat(void)
 {
@@ -92,6 +92,25 @@ static zend_class_entry *register_class_Qt_ScrollBarPolicy(void)
 	zval enum_case_ALWAYS_ON_value;
 	ZVAL_LONG(&enum_case_ALWAYS_ON_value, 2);
 	zend_enum_add_case_cstr(class_entry, "ALWAYS_ON", &enum_case_ALWAYS_ON_value);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Qt_LayoutDirection(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("Qt\\LayoutDirection", IS_LONG, NULL);
+
+	zval enum_case_LEFT_TO_RIGHT_value;
+	ZVAL_LONG(&enum_case_LEFT_TO_RIGHT_value, 0);
+	zend_enum_add_case_cstr(class_entry, "LEFT_TO_RIGHT", &enum_case_LEFT_TO_RIGHT_value);
+
+	zval enum_case_RIGHT_TO_LEFT_value;
+	ZVAL_LONG(&enum_case_RIGHT_TO_LEFT_value, 1);
+	zend_enum_add_case_cstr(class_entry, "RIGHT_TO_LEFT", &enum_case_RIGHT_TO_LEFT_value);
+
+	zval enum_case_LAYOUT_DIRECTION_AUTO_value;
+	ZVAL_LONG(&enum_case_LAYOUT_DIRECTION_AUTO_value, 2);
+	zend_enum_add_case_cstr(class_entry, "LAYOUT_DIRECTION_AUTO", &enum_case_LAYOUT_DIRECTION_AUTO_value);
 
 	return class_entry;
 }

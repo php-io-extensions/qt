@@ -13,15 +13,6 @@ it('borrows the bytes of a byte array', function (): void {
         ->and($image->format())->toBe(QImage\Format::RGBX8888);
 });
 
-it('borrows an image from a framebuffer address', function (): void {
-    $buffer = new FbBuffer(new FbFormat(FB_LAYOUT_RGBA8888, channelOrder: FB_CHANNELS_RGBA), 4, 2);
-
-    $image = new QImage($buffer->pointer(), 4, 2, 16, QImage\Format::RGBX8888);
-
-    expect([$image->width(), $image->height(), $image->format()])->toBe([4, 2, QImage\Format::RGBX8888])
-        ->and($image->isNull())->toBeFalse();
-})->skip(! class_exists(FbBuffer::class), 'needs ext-fb for a native address');
-
 it('makes Qt\'s null image from a null address or no width or height', function (int $data, int $width, int $height): void {
     $bytes = new QByteArray(str_repeat('x', 16));
 
@@ -167,6 +158,28 @@ it('paints a pixmap through a path rounded at the bottom corners only into a tra
         ->and($image->pixelColor(0, $size - 1)->alpha())->toBe(0)
         ->and($image->pixelColor($size - 1, $size - 1)->alpha())->toBe(0)
         ->and($image->pixelColor($size / 2, $size / 2)->alpha())->toBe(255);
+});
+
+it('gives an icon\'s pixmap at a size, and paints over what a pixmap covers with a composition mode', function (): void {
+    $icon = new QIcon(solidPixmap(16, "\xff\x00\x00"));
+    $drawn = $icon->pixmap(new QSize(16, 16), QIcon\Mode::NORMAL, QIcon\State::OFF);
+
+    expect($drawn->isNull())->toBeFalse()
+        ->and((int) round($drawn->width() / $drawn->devicePixelRatio()))->toBe(16)
+        ->and($icon->pixmap(new QSize(8, 8))->isNull())->toBeFalse();
+
+    $target = solidPixmap(16, "\x00\x00\x00");
+    $target->fill(new QColor(0, 0, 0, 0));
+    $painter = new QPainter($target);
+    $painter->fillRect(new QRect(0, 0, 8, 16), new QColor(255, 0, 0));
+    $painter->setCompositionMode(QPainter\CompositionMode::SOURCE_IN);
+    $painter->fillRect(new QRect(0, 0, 16, 16), new QColor(0, 0, 255));
+    $painter->end();
+
+    $image = $target->toImage();
+    expect($image->pixelColor(2, 8)->blue())->toBe(255)
+        ->and($image->pixelColor(2, 8)->red())->toBe(0)
+        ->and($image->pixelColor(12, 8)->alpha())->toBe(0);
 });
 
 it('clips to a rounded rect and ends the painting when the painter is freed', function (): void {

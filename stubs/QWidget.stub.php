@@ -98,6 +98,8 @@ class QWidget extends QObject
 
     public function setAttribute(Qt\WidgetAttribute $attribute, bool $on = true): void {}
 
+    public function setLayoutDirection(Qt\LayoutDirection $direction): void {}
+
     public function testAttribute(Qt\WidgetAttribute $attribute): bool {}
 
     public function setLayout(QLayout $layout): void {}

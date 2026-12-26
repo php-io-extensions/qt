@@ -618,9 +618,8 @@ it('focuses a line edit, selects all in it, and undoes and redoes an edit', func
     $edit = new QLineEdit('hello world', $window);
     $window->show();
     $window->activateWindow();
-    processUntil(fn (): bool => $window->isActiveWindow());   // focus lands in the active window only
     $edit->setFocus();
-    QCoreApplication::processEvents();
+    processUntil(fn (): bool => $window->focusWidget() === $edit);
 
     $edit->selectAll();
     $selected = $edit->selectedText();
@@ -631,8 +630,9 @@ it('focuses a line edit, selects all in it, and undoes and redoes an edit', func
     $edit->redo();
 
     expect($selected)->toBe('hello world')
-        ->and(QApplication::focusWidget() === $edit || PHP_OS_FAMILY === 'Darwin')->toBeTrue()
-        ->and($edit->hasFocus() || PHP_OS_FAMILY === 'Darwin')->toBeTrue();
+        ->and($window->focusWidget())->toBe($edit)
+        ->and($edit->hasFocus())->toBe($window->isActiveWindow())
+        ->and(QApplication::focusWidget())->toBe($window->isActiveWindow() ? $edit : null);
 
     $window->close();
 });
