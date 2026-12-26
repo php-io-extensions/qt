@@ -6,6 +6,8 @@
 * The two focus tests assert Qt's contract in both window states: `QWidget::focusWidget()` of the window follows `setFocus()` and Tab whether or not the window system made the window active, and `QApplication::focusWidget()` and `hasFocus()` agree with `isActiveWindow()`. The skip and the macOS exception they carried are gone.
 * `WebEngineTest` skips on 32-bit ARM only under Qt 6.4, where the SIGBUS was seen; it turns Chromium's sandbox off for root, which is who runs a suite in a container.
 * CI is one job per system: nine Linux jobs, each release (Trixie, Noble, Resolute) on each CPU (x86, Arm64, 32-bit ARM) in the release's own container with the PHPs its users install, and three macOS jobs on the runners `RUNNER_MACOS_15`, `RUNNER_MACOS_26` and `RUNNER_MACOS_27` name. Each job builds every PHP once, keeps the modules while the sources stand, and runs the suite under a time limit. On Linux `NativeInterfaceTest` runs again on Qt's minimal platform and on its wayland platform under a headless compositor. The first PHP of each job is also built with `--enable-qt-probes` and runs `tests/Probes`. A tag starts no suite.
+* On Ubuntu 24.04 (Qt 6.4.2) under Xvfb, `tests/Pest.php` turns Qt's xcb OpenGL integration off for the video widget, and Qt then ends the process when a `QOpenGLWidget` is shown (seen in CI on x86, Arm64 and 32-bit ARM). The four `OpenGLWidgetTest` tests that show one skip there and nowhere else.
+* The Linux jobs install the packages under `depends` as well, which is where Qt's wayland platform plugin comes from.
 
 ## 2026-12-24
 

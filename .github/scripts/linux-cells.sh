@@ -10,8 +10,8 @@
 #   system       php<series> from the release itself, or from packages.sury.org where the release
 #                does not carry that series; a series neither has for this release and CPU is
 #                not built, and the summary says so
-# The Debian packages the build and the suite need are the ones composer.json lists under
-# extra.venusian.system.apt (build, test); the extensions the suite needs are its ext-* entries
+# The Debian packages the build, the installed extension and the suite need are the ones
+# composer.json lists under extra.venusian.system.apt (build, depends, test); the extensions the suite needs are its ext-* entries
 # under require-dev, each installed from the apt repository as a user gets it. Nothing but the
 # extension under test is compiled here, and a module already in /cells/modules (restored from
 # the workflow's cache) is not compiled again.
@@ -74,7 +74,7 @@ composer_json() {
         $composer = json_decode(file_get_contents("composer.json"), true, 512, JSON_THROW_ON_ERROR);
         $system = $composer["extra"]["venusian"]["system"]["apt"] ?? [];
         if ($argv[1] === "packages") {
-            echo implode(" ", array_merge($system["build"] ?? [], $system["test"] ?? []));
+            echo implode(" ", array_merge($system["build"] ?? [], $system["depends"] ?? [], $system["test"] ?? []));
         }
         if ($argv[1] === "extensions") {
             foreach (array_keys($composer["require-dev"] ?? []) as $package) {

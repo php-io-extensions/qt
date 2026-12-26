@@ -4,6 +4,17 @@ declare(strict_types=1);
 
 beforeEach(fn () => testApplication());
 
+/**
+ * True where tests/Pest.php turned Qt's xcb OpenGL integration off (Qt 6.4 under Xvfb): no
+ * QOpenGLWidget gets a context there, and Qt 6.4 ends the process when one is shown.
+ */
+function openGLIsOff(): bool
+{
+    return getenv('QT_XCB_GL_INTEGRATION') === 'none';
+}
+
+const OPENGL_OFF = 'Qt 6.4 under Xvfb runs with its xcb OpenGL integration off (tests/Pest.php)';
+
 it('has no framebuffer before it is shown, and a context after', function (): void {
     $widget = new QOpenGLWidget;
 
@@ -20,7 +31,7 @@ it('has no framebuffer before it is shown, and a context after', function (): vo
         ->and($widget->format()->majorVersion())->toBeGreaterThanOrEqual(2);
     $widget->doneCurrent();
     $widget->close();
-});
+})->skip(fn (): bool => openGLIsOff(), OPENGL_OFF);
 
 it('calls the painter from paintGL with the widget, once its framebuffer exists', function (): void {
     $seen = [];
@@ -40,7 +51,7 @@ it('calls the painter from paintGL with the widget, once its framebuffer exists'
         ->and($seen[0][2])->toBeGreaterThan(0)
         ->and($seen[0][2])->toBe($widget->defaultFramebufferObject());
     $widget->close();
-});
+})->skip(fn (): bool => openGLIsOff(), OPENGL_OFF);
 
 it('holds a surface format\'s version, profile and renderable type', function (): void {
     $format = new QSurfaceFormat;
@@ -90,7 +101,7 @@ it('makes the context the format asks for', function (): void {
     }
     $widget->doneCurrent();
     $widget->close();
-});
+})->skip(fn (): bool => openGLIsOff(), OPENGL_OFF);
 
 it('refuses a painter that is not callable', function (): void {
     new QOpenGLPainter('not a function');
@@ -131,7 +142,7 @@ it('lets Qt delete a painter whose callable holds the last reference to its pare
     unlink($script);
 
     expect($code)->toBe(0, $err)->and($out)->toBe('ok');
-});
+})->skip(fn (): bool => openGLIsOff(), OPENGL_OFF);
 
 it('defers deleting an ancestor of an outer slot that an inner slot\'s teardown frees', function (): void {
     // Qt deletes painter P1 (under host A); freeing P1's callable frees B, which is deleted and
