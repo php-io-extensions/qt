@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 8e83f23887759b6bddba83d607aab842e223bb8d */
+ * Stub hash: 671a8ca84bea677ae0cec38bcabb3150bfe1dc1e */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QEvent___construct, 0, 0, 1)
 	ZEND_ARG_OBJ_INFO(0, type, QEvent\\Type, 0)
@@ -130,6 +130,49 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_QContextMenuEvent_globalPos arginfo_class_QWheelEvent_pixelDelta
 
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QDropEvent___construct, 0, 0, 5)
+	ZEND_ARG_OBJ_INFO(0, pos, QPointF, 0)
+	ZEND_ARG_TYPE_INFO(0, actions, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, data, QMimeData, 0)
+	ZEND_ARG_TYPE_INFO(0, buttons, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, modifiers, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, type, QEvent\\Type, 0, "QEvent\\Type::DROP")
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_QDropEvent_position arginfo_class_QMouseEvent_position
+
+#define arginfo_class_QDropEvent_possibleActions arginfo_class_QInputEvent_modifiers
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QDropEvent_dropAction, 0, 0, Qt\\DropAction, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QDropEvent_setDropAction, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, action, Qt\\DropAction, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QDropEvent_mimeData, 0, 0, QMimeData, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QDragMoveEvent___construct, 0, 0, 5)
+	ZEND_ARG_OBJ_INFO(0, pos, QPoint, 0)
+	ZEND_ARG_TYPE_INFO(0, actions, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, data, QMimeData, 0)
+	ZEND_ARG_TYPE_INFO(0, buttons, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, modifiers, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, type, QEvent\\Type, 0, "QEvent\\Type::DRAG_MOVE")
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QDragEnterEvent___construct, 0, 0, 5)
+	ZEND_ARG_OBJ_INFO(0, pos, QPoint, 0)
+	ZEND_ARG_TYPE_INFO(0, actions, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, data, QMimeData, 0)
+	ZEND_ARG_TYPE_INFO(0, buttons, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, modifiers, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QDragLeaveEvent___construct, 0, 0, 0)
+ZEND_END_ARG_INFO()
+
 #define arginfo_class_QStyleHints_mousePressAndHoldInterval arginfo_class_QInputEvent_modifiers
 
 #define arginfo_class_QStyleHints_startDragDistance arginfo_class_QInputEvent_modifiers
@@ -189,6 +232,15 @@ ZEND_METHOD(QContextMenuEvent, __construct);
 ZEND_METHOD(QContextMenuEvent, reason);
 ZEND_METHOD(QContextMenuEvent, pos);
 ZEND_METHOD(QContextMenuEvent, globalPos);
+ZEND_METHOD(QDropEvent, __construct);
+ZEND_METHOD(QDropEvent, position);
+ZEND_METHOD(QDropEvent, possibleActions);
+ZEND_METHOD(QDropEvent, dropAction);
+ZEND_METHOD(QDropEvent, setDropAction);
+ZEND_METHOD(QDropEvent, mimeData);
+ZEND_METHOD(QDragMoveEvent, __construct);
+ZEND_METHOD(QDragEnterEvent, __construct);
+ZEND_METHOD(QDragLeaveEvent, __construct);
 ZEND_METHOD(QStyleHints, mousePressAndHoldInterval);
 ZEND_METHOD(QStyleHints, startDragDistance);
 ZEND_METHOD(QStyleHints, mouseDoubleClickInterval);
@@ -263,6 +315,31 @@ static const zend_function_entry class_QContextMenuEvent_methods[] = {
 	ZEND_ME(QContextMenuEvent, reason, arginfo_class_QContextMenuEvent_reason, ZEND_ACC_PUBLIC)
 	ZEND_ME(QContextMenuEvent, pos, arginfo_class_QContextMenuEvent_pos, ZEND_ACC_PUBLIC)
 	ZEND_ME(QContextMenuEvent, globalPos, arginfo_class_QContextMenuEvent_globalPos, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_QDropEvent_methods[] = {
+	ZEND_ME(QDropEvent, __construct, arginfo_class_QDropEvent___construct, ZEND_ACC_PUBLIC)
+	ZEND_ME(QDropEvent, position, arginfo_class_QDropEvent_position, ZEND_ACC_PUBLIC)
+	ZEND_ME(QDropEvent, possibleActions, arginfo_class_QDropEvent_possibleActions, ZEND_ACC_PUBLIC)
+	ZEND_ME(QDropEvent, dropAction, arginfo_class_QDropEvent_dropAction, ZEND_ACC_PUBLIC)
+	ZEND_ME(QDropEvent, setDropAction, arginfo_class_QDropEvent_setDropAction, ZEND_ACC_PUBLIC)
+	ZEND_ME(QDropEvent, mimeData, arginfo_class_QDropEvent_mimeData, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_QDragMoveEvent_methods[] = {
+	ZEND_ME(QDragMoveEvent, __construct, arginfo_class_QDragMoveEvent___construct, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_QDragEnterEvent_methods[] = {
+	ZEND_ME(QDragEnterEvent, __construct, arginfo_class_QDragEnterEvent___construct, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_QDragLeaveEvent_methods[] = {
+	ZEND_ME(QDragLeaveEvent, __construct, arginfo_class_QDragLeaveEvent___construct, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -347,6 +424,46 @@ static zend_class_entry *register_class_QContextMenuEvent(zend_class_entry *clas
 
 	INIT_CLASS_ENTRY(ce, "QContextMenuEvent", class_QContextMenuEvent_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_QInputEvent, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_QDropEvent(zend_class_entry *class_entry_QEvent)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "QDropEvent", class_QDropEvent_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_QEvent, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_QDragMoveEvent(zend_class_entry *class_entry_QDropEvent)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "QDragMoveEvent", class_QDragMoveEvent_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_QDropEvent, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_QDragEnterEvent(zend_class_entry *class_entry_QDragMoveEvent)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "QDragEnterEvent", class_QDragEnterEvent_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_QDragMoveEvent, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_QDragLeaveEvent(zend_class_entry *class_entry_QEvent)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "QDragLeaveEvent", class_QDragLeaveEvent_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_QEvent, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;
 }

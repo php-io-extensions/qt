@@ -279,6 +279,75 @@ it('makes an input method event, sets its commit string and hands it to a filter
     expect($seen)->toBe([[QInputMethodEvent::class, 'é']]);
 });
 
+it('hands a filter what is dragged over a widget and dropped on it, with its files', function (): void {
+    $files = new QMimeData();
+    expect($files->hasUrls())->toBeFalse()->and($files->urls())->toBe([]);
+    $files->setUrls([QUrl::fromLocalFile('/tmp/one two'), new QUrl('https://example.org/x'), 'no URL']);
+    $urls = $files->urls();
+    expect($files->hasUrls())->toBeTrue()->and($urls)->toHaveCount(2)
+        ->and($urls[0]->isLocalFile())->toBeTrue()->and($urls[0]->toLocalFile())->toBe('/tmp/one two')
+        ->and($urls[1]->isLocalFile())->toBeFalse()->and($urls[1]->toLocalFile())->toBe('');
+
+    $widget = new QWidget();
+    $widget->setAttribute(Qt\WidgetAttribute::ACCEPT_DROPS);
+    $seen = [];
+    $filter = new QEventFilter(function (QObject $watched, QEvent $event) use (&$seen): bool {
+        if ($event instanceof QDropEvent) {
+            $seen[] = [get_class($event), $event->type(), $event->position()->x(), $event->mimeData()->urls()[0]->toLocalFile()];
+            $event->setDropAction(Qt\DropAction::COPY_ACTION);
+            $event->accept();
+
+            return true;
+        }
+        if ($event instanceof QDragLeaveEvent) {
+            $seen[] = [get_class($event)];
+        }
+
+        return false;
+    });
+    $widget->installEventFilter($filter);
+
+    $actions = Qt\DropAction::COPY_ACTION->value | Qt\DropAction::MOVE_ACTION->value;
+    $enter = new QDragEnterEvent(new QPoint(1, 2), $actions, $files, 0, 0);
+    QCoreApplication::sendEvent($widget, $enter);
+    QCoreApplication::sendEvent($widget, new QDragMoveEvent(new QPoint(3, 4), $actions, $files, 0, 0));
+    $drop = new QDropEvent(new QPointF(5.5, 6.0), $actions, $files, 0, 0);
+    // The event keeps the data it was made with.
+    unset($files);
+    gc_collect_cycles();
+    expect($drop->possibleActions())->toBe($actions)->and($drop->mimeData()->hasUrls())->toBeTrue();
+    QCoreApplication::sendEvent($widget, $drop);
+    expect($enter->isAccepted())->toBeTrue()->and($drop->isAccepted())->toBeTrue()->and($drop->dropAction())->toBe(Qt\DropAction::COPY_ACTION)
+        ->and($seen)->toBe([
+            [QDragEnterEvent::class, Type::DRAG_ENTER, 1.0, '/tmp/one two'],
+            [QDragMoveEvent::class, Type::DRAG_MOVE, 3.0, '/tmp/one two'],
+            [QDropEvent::class, Type::DROP, 5.5, '/tmp/one two'],
+        ]);
+
+    // A widget is told of a leave only while it has taken a drag.
+    $seen = [];
+    QCoreApplication::sendEvent($widget, new QDragEnterEvent(new QPoint(1, 2), $actions, $drop->mimeData(), 0, 0));
+    QCoreApplication::sendEvent($widget, new QDragLeaveEvent());
+    expect(array_column($seen, 0))->toBe([QDragEnterEvent::class, QDragLeaveEvent::class]);
+});
+
+it('moves a file to the trash, or says why it cannot', function (): void {
+    $missing = new QFile(sys_get_temp_dir().'/ext-qt-no-such-file');
+    expect($missing->fileName())->toEndWith('/ext-qt-no-such-file')
+        ->and($missing->moveToTrash())->toBeFalse()
+        ->and($missing->errorString())->not->toBe('');
+
+    $path = getenv('HOME').'/ext-qt-trash-'.getmypid().'.txt';
+    file_put_contents($path, 'x');
+    $file = new QFile($path);
+    $isMoved = $file->moveToTrash();
+    $now = $file->fileName();
+    expect($isMoved)->toBeTrue()->and(is_file($path))->toBeFalse()->and($now)->not->toBe($path)->and(is_file($now))->toBeTrue();
+    // The test leaves nothing in the person's trash.
+    unlink($now);
+    @unlink(dirname($now, 2).'/info/'.basename($now).'.trashinfo');
+});
+
 it('leaves a watched object its filter released to Qt, which still sends it the event', function (): void {
     // Qt sends the timer its own event: no PHP call holds the timer, so the filter's argument is its last wrapper.
     $run = qtChild(<<<'PHP'

@@ -77,7 +77,7 @@ it('exposes every function, class, enum and method the stubs declare', function 
 });
 
 it('reports its version and the Qt runtime', function (): void {
-    expect(phpversion('qt'))->toBe('0.12.2')
+    expect(phpversion('qt'))->toBe('0.12.3')
         ->and(qVersion())->toStartWith('6.');
 });
 

@@ -62,6 +62,13 @@ class QGuiApplication extends QCoreApplication
     /** Null, with Qt's warning, before a QGuiApplication exists. */
     public static function clipboard(): ?QClipboard {}
 
+    /**
+     * The screens of the window system, the primary one first; empty before a QGuiApplication exists.
+     *
+     * @return list<QScreen>
+     */
+    public static function screens(): array {}
+
     /** A copy of the application palette. */
     public static function palette(): QPalette {}
 

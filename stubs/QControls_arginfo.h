@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 5c8362e043f1c958abd12c78f22aad7050b4b16d */
+ * Stub hash: 9e1d28d97c0959fc6910a06dac8b63ee7518b72b */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QLabel___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, text, IS_STRING, 0, "\"\"")
@@ -762,7 +762,34 @@ ZEND_END_ARG_INFO()
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QSplitterHandle_splitter, 0, 0, QSplitter, 1)
 ZEND_END_ARG_INFO()
 
+#define arginfo_class_QTabBar___construct arginfo_class_QAbstractSlider___construct
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QTabBar_tabButton, 0, 2, QWidget, 1)
+	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, position, QTabBar\\ButtonPosition, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QTabBar_moveTab, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, from, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, to, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
 #define arginfo_class_QTabWidget___construct arginfo_class_QToolButton___construct
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QTabWidget_tabBar, 0, 0, QTabBar, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_QTabWidget_tabsClosable arginfo_class_QLabel_wordWrap
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QTabWidget_setTabsClosable, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, closeable, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_QTabWidget_isMovable arginfo_class_QLabel_wordWrap
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QTabWidget_setMovable, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, movable, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QTabWidget_addTab, 0, 2, IS_LONG, 0)
 	ZEND_ARG_OBJ_INFO(0, page, QWidget, 0)
@@ -1052,7 +1079,15 @@ ZEND_METHOD(QSplitter, setStretchFactor);
 ZEND_METHOD(QSplitter, handle);
 ZEND_METHOD(QSplitterHandle, __construct);
 ZEND_METHOD(QSplitterHandle, splitter);
+ZEND_METHOD(QTabBar, __construct);
+ZEND_METHOD(QTabBar, tabButton);
+ZEND_METHOD(QTabBar, moveTab);
 ZEND_METHOD(QTabWidget, __construct);
+ZEND_METHOD(QTabWidget, tabBar);
+ZEND_METHOD(QTabWidget, tabsClosable);
+ZEND_METHOD(QTabWidget, setTabsClosable);
+ZEND_METHOD(QTabWidget, isMovable);
+ZEND_METHOD(QTabWidget, setMovable);
 ZEND_METHOD(QTabWidget, addTab);
 ZEND_METHOD(QTabWidget, insertTab);
 ZEND_METHOD(QTabWidget, removeTab);
@@ -1415,8 +1450,20 @@ static const zend_function_entry class_QSplitterHandle_methods[] = {
 	ZEND_FE_END
 };
 
+static const zend_function_entry class_QTabBar_methods[] = {
+	ZEND_ME(QTabBar, __construct, arginfo_class_QTabBar___construct, ZEND_ACC_PRIVATE)
+	ZEND_ME(QTabBar, tabButton, arginfo_class_QTabBar_tabButton, ZEND_ACC_PUBLIC)
+	ZEND_ME(QTabBar, moveTab, arginfo_class_QTabBar_moveTab, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
 static const zend_function_entry class_QTabWidget_methods[] = {
 	ZEND_ME(QTabWidget, __construct, arginfo_class_QTabWidget___construct, ZEND_ACC_PUBLIC)
+	ZEND_ME(QTabWidget, tabBar, arginfo_class_QTabWidget_tabBar, ZEND_ACC_PUBLIC)
+	ZEND_ME(QTabWidget, tabsClosable, arginfo_class_QTabWidget_tabsClosable, ZEND_ACC_PUBLIC)
+	ZEND_ME(QTabWidget, setTabsClosable, arginfo_class_QTabWidget_setTabsClosable, ZEND_ACC_PUBLIC)
+	ZEND_ME(QTabWidget, isMovable, arginfo_class_QTabWidget_isMovable, ZEND_ACC_PUBLIC)
+	ZEND_ME(QTabWidget, setMovable, arginfo_class_QTabWidget_setMovable, ZEND_ACC_PUBLIC)
 	ZEND_ME(QTabWidget, addTab, arginfo_class_QTabWidget_addTab, ZEND_ACC_PUBLIC)
 	ZEND_ME(QTabWidget, insertTab, arginfo_class_QTabWidget_insertTab, ZEND_ACC_PUBLIC)
 	ZEND_ME(QTabWidget, removeTab, arginfo_class_QTabWidget_removeTab, ZEND_ACC_PUBLIC)
@@ -1628,6 +1675,21 @@ static zend_class_entry *register_class_QToolButton_ToolButtonPopupMode(void)
 	zval enum_case_INSTANT_POPUP_value;
 	ZVAL_LONG(&enum_case_INSTANT_POPUP_value, 2);
 	zend_enum_add_case_cstr(class_entry, "INSTANT_POPUP", &enum_case_INSTANT_POPUP_value);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_QTabBar_ButtonPosition(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("QTabBar\\ButtonPosition", IS_LONG, NULL);
+
+	zval enum_case_LEFT_SIDE_value;
+	ZVAL_LONG(&enum_case_LEFT_SIDE_value, 0);
+	zend_enum_add_case_cstr(class_entry, "LEFT_SIDE", &enum_case_LEFT_SIDE_value);
+
+	zval enum_case_RIGHT_SIDE_value;
+	ZVAL_LONG(&enum_case_RIGHT_SIDE_value, 1);
+	zend_enum_add_case_cstr(class_entry, "RIGHT_SIDE", &enum_case_RIGHT_SIDE_value);
 
 	return class_entry;
 }
@@ -1952,6 +2014,16 @@ static zend_class_entry *register_class_QSplitterHandle(zend_class_entry *class_
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "QSplitterHandle", class_QSplitterHandle_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_QWidget, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_QTabBar(zend_class_entry *class_entry_QWidget)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "QTabBar", class_QTabBar_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_QWidget, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;

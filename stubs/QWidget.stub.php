@@ -22,6 +22,15 @@ class QWidget extends QObject
 
     public function setVisible(bool $visible): void {}
 
+    public function showFullScreen(): void {}
+
+    public function showNormal(): void {}
+
+    public function isFullScreen(): bool {}
+
+    /** The screen the widget is on; null for a widget with no window that is on none. */
+    public function screen(): ?QScreen {}
+
     /**
      * repaint(const QRegion &): paints $region at once, as a paint event, and returns when it is
      * painted. Qt paints nothing outside the region.

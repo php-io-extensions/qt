@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: a2ad8f233bacac5cfe64cf3b71f5a96bd97405cc */
+ * Stub hash: b5f4274eb7e91ff7a071937ec8fe58b2d85a37c3 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QUrl___construct, 0, 0, 1)
 	ZEND_ARG_TYPE_INFO(0, url, IS_STRING, 0)
@@ -15,6 +15,11 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QUrl_toString, 0, 0, IS_ST
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QUrl_isValid, 0, 0, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_QUrl_isLocalFile arginfo_class_QUrl_isValid
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QUrl_toLocalFile, 0, 0, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QAudioOutput___construct, 0, 0, 0)
@@ -79,8 +84,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QMediaPlayer_setLoops, 0, 
 	ZEND_ARG_TYPE_INFO(0, loops, IS_LONG, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QMediaPlayer_errorString, 0, 0, IS_STRING, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_class_QMediaPlayer_errorString arginfo_class_QUrl_toLocalFile
 
 #define arginfo_class_QMediaPlayer_hasVideo arginfo_class_QUrl_isValid
 
@@ -102,6 +106,8 @@ ZEND_METHOD(QUrl, __construct);
 ZEND_METHOD(QUrl, fromLocalFile);
 ZEND_METHOD(QUrl, toString);
 ZEND_METHOD(QUrl, isValid);
+ZEND_METHOD(QUrl, isLocalFile);
+ZEND_METHOD(QUrl, toLocalFile);
 ZEND_METHOD(QAudioOutput, __construct);
 ZEND_METHOD(QAudioOutput, setMuted);
 ZEND_METHOD(QAudioOutput, isMuted);
@@ -134,6 +140,8 @@ static const zend_function_entry class_QUrl_methods[] = {
 	ZEND_ME(QUrl, fromLocalFile, arginfo_class_QUrl_fromLocalFile, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(QUrl, toString, arginfo_class_QUrl_toString, ZEND_ACC_PUBLIC)
 	ZEND_ME(QUrl, isValid, arginfo_class_QUrl_isValid, ZEND_ACC_PUBLIC)
+	ZEND_ME(QUrl, isLocalFile, arginfo_class_QUrl_isLocalFile, ZEND_ACC_PUBLIC)
+	ZEND_ME(QUrl, toLocalFile, arginfo_class_QUrl_toLocalFile, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 

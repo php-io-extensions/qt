@@ -4,7 +4,7 @@
 
 /**
  * A Qt event. One handed to a QEventFilter callback is Qt's own and lives only during the call:
- * reading it afterwards throws. One made in PHP (QMouseEvent, QKeyEvent, QWheelEvent, QContextMenuEvent) is PHP's, for
+ * reading it afterwards throws. One made in PHP (QMouseEvent, QKeyEvent, QWheelEvent, QContextMenuEvent, QDropEvent) is PHP's, for
  * QCoreApplication::sendEvent().
  *
  * @not-serializable
@@ -155,6 +155,56 @@ class QContextMenuEvent extends QInputEvent
 
     /** On the screen. */
     public function globalPos(): QPoint {}
+}
+
+/**
+ * What is dragged, let go over a widget with Qt\WidgetAttribute::ACCEPT_DROPS. The masks are 32-bit ints.
+ *
+ * @not-serializable
+ */
+class QDropEvent extends QEvent
+{
+    /** $actions: Qt::DropActions; $buttons Qt::MouseButtons; $modifiers Qt::KeyboardModifiers. A wider value is a ValueError. */
+    public function __construct(QPointF $pos, int $actions, QMimeData $data, int $buttons, int $modifiers, QEvent\Type $type = QEvent\Type::DROP) {}
+
+    /** In the receiving widget. */
+    public function position(): QPointF {}
+
+    /** Qt::DropActions as an int: what the drag's source allows. */
+    public function possibleActions(): int {}
+
+    public function dropAction(): Qt\DropAction {}
+
+    public function setDropAction(Qt\DropAction $action): void {}
+
+    /** The drag's data, its source's own: read it during the call. */
+    public function mimeData(): QMimeData {}
+}
+
+/**
+ * @not-serializable
+ */
+class QDragMoveEvent extends QDropEvent
+{
+    public function __construct(QPoint $pos, int $actions, QMimeData $data, int $buttons, int $modifiers, QEvent\Type $type = QEvent\Type::DRAG_MOVE) {}
+}
+
+/**
+ * Accepted by the widget that goes on to get the moves, the leave and the drop.
+ *
+ * @not-serializable
+ */
+class QDragEnterEvent extends QDragMoveEvent
+{
+    public function __construct(QPoint $pos, int $actions, QMimeData $data, int $buttons, int $modifiers) {}
+}
+
+/**
+ * @not-serializable
+ */
+class QDragLeaveEvent extends QEvent
+{
+    public function __construct() {}
 }
 
 /**

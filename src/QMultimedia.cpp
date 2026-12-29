@@ -116,6 +116,22 @@ ZEND_METHOD(QUrl, isValid)
 	RETURN_BOOL(url->isValid());
 }
 
+ZEND_METHOD(QUrl, isLocalFile)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_VALUE_THIS(QUrl, url);
+
+	RETURN_BOOL(url->isLocalFile());
+}
+
+ZEND_METHOD(QUrl, toLocalFile)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_VALUE_THIS(QUrl, url);
+
+	phpqt_return_qstring(return_value, url->toLocalFile());
+}
+
 /* ---- QAudioOutput ------------------------------------------------------ */
 
 /* QObject-parented constructors: QAudioOutput, QMediaPlayer. */

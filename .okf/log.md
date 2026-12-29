@@ -1,5 +1,14 @@
 # Log
 
+## 2026-12-28
+
+* [ext-qt](runbooks/build.md) is 0.12.3, for the bindings below.
+* **Drag and drop**: `QDropEvent`, `QDragMoveEvent`, `QDragEnterEvent`, `QDragLeaveEvent`, `Qt\DropAction`, and the URLs of `QMimeData`; `QUrl::isLocalFile()` and `toLocalFile()`. See [surface](api/surface.md).
+* **Tabs**: `QTabBar` from `QTabWidget::tabBar()`, with its tabs' buttons; closable and movable tabs.
+* **Trash**: `QFile::moveToTrash()`, whose failure `errorString()` tells.
+* **Full screen and screens**: `QWidget::showFullScreen()`, `showNormal()`, `isFullScreen()`, `screen()`; `QGuiApplication::screens()`; `QScreen` with `name`, `geometry`, `devicePixelRatio`, `refreshRate`. Built and installed on Ubuntu 24.04 (Qt 6.4.2, PHP 8.6 ZTS): `SurfaceTest`, `ApplicationTest`, `WidgetTest` and `WindowTest` pass on the installed build under a virtual display. Not built on the Mac.
+* On Ubuntu 24.04 (Qt 6.4.2, PHP 8.6 ZTS): `SurfaceTest`, `ControlsTest`, `EventsTest`, `ValuesTest`, `WidgetTest`, `MenuTest` and `TextTest` pass. `ControlsTest` pastes, which ends the process on Qt 6.4 while nothing has ever been copied on the display.
+
 ## 2026-12-25
 
 * The suite loads ext-qt and nothing else. `OpenGLWidgetTest` reads `isValid`, `defaultFramebufferObject` and `format` where it called ext-opengl; `VulkanInstanceTest` adopts the `VkInstance` of an instance Qt made itself where it built one through ext-vulkan, and gains a test of `create()` making its own; `ImageTest` drops the address taken from ext-fb, which the byte array test beside it covers. On macOS Qt 6.11.2: 322 passed with only ext-qt loaded.

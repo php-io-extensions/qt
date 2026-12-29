@@ -101,7 +101,7 @@ $ php --ri qt
 qt
 
 qt support => enabled
-Version => 0.12.2
+Version => 0.12.3
 Qt => 6.11.2 (built 6.11.2)
 ```
 
@@ -122,6 +122,7 @@ style them, drive the common controls and play video:
 | `QMetaObject\Connection` | `operator bool` as `isValid()` |
 | `QMetaObject` | `invokeMethod` (object, member name, `Qt\ConnectionType`, arguments converted to its parameter types: calls a slot or emits a signal) |
 | `QWidget` | constructor, `createWindowContainer` (static; the container owns the window), `show`, `hide`, `close`, `isVisible`, `setVisible`, `isWindow`, `window`, `windowFlags`, `setWindowFlags`, `windowModality`, `setWindowModality`, `isActiveWindow`, `activateWindow`, `setFocus`, `clearFocus`, `hasFocus`, `focusPolicy`, `setFocusPolicy` (`Qt\FocusPolicy`), `setTabOrder` (static), `raise`, `windowTitle`, `setWindowTitle`, `resize`, `width`, `height`, `size`, `sizeHint`, `pos`, `geometry`, `setGeometry`, `move`, `setMinimumSize`, `minimumWidth`, `minimumHeight`, `setFixedSize`, `setSizePolicy`, `setLayout`, `layout`, `isEnabled`, `setEnabled`, `styleSheet`, `setStyleSheet`, `font`, `setFont`, `setParent` (widgets only), `parentWidget`, `setAttribute`, `testAttribute` |
+| `QScreen` | from `QGuiApplication::screens()` (the primary one first; empty before a `QGuiApplication`) and `QWidget::screen()`: `name`, `geometry`, `devicePixelRatio`, `refreshRate`. A widget enters and leaves full screen with `showFullScreen`, `showNormal`, and answers `isFullScreen` |
 | `QWindow`, `QSurface\SurfaceType` | constructor (needs a `QGuiApplication`), `setSurfaceType`, `surfaceType`, `winId` (the native handle: an `NSView` address on macOS; creates the platform window when it has none), `create`, `show`, `hide`, `destroy`, `isExposed`, `resize`, `close`, `width`, `height`, `devicePixelRatio`, `nativeInterface`, `setVulkanInstance`, `vulkanInstance`; the seven surface types |
 | `QNativeInterface\QX11Application`, `QNativeInterface\QWaylandApplication`, `QNativeInterface\Private\QWaylandWindow` | Linux only. `QGuiApplication::nativeInterface(string $interface)` and `QWindow::nativeInterface(string $interface)` are Qt's `nativeInterface<T>()` with `T` named by its PHP class; null where the platform has no such interface. `QX11Application::display()` is the Xlib `Display` address. On Qt 6.5 or newer: `QWaylandApplication::display()` is the `wl_display` address and `QWaylandWindow::surface()` the window's `wl_surface` address |
 | `QVulkanInstance` | constructor, `setVkInstance` (adopts a `VkInstance` address, e.g. ext-vulkan's `VkInstance::pointer()`), `create`, `isValid`, `errorCode`, `vkInstance`, `destroy`, static `surfaceForWindow` (a `VkSurfaceKHR` handle, returned as a decimal string on 32-bit PHP when it exceeds `PHP_INT_MAX`). Present when Qt was built with Vulkan. On macOS set `QT_VULKAN_LIB` to the loader (`$(pkg-config --variable=libdir vulkan)/libvulkan.1.dylib`): Qt loads it by name and Homebrew's is outside dyld's search path |

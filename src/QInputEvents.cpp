@@ -4,7 +4,12 @@
 #include "../stubs/QInputDevice_arginfo.h"
 
 #include <QtCore/QEvent>
+#include <QtCore/QMimeData>
 #include <QtGui/QContextMenuEvent>
+#include <QtGui/QDragEnterEvent>
+#include <QtGui/QDragLeaveEvent>
+#include <QtGui/QDragMoveEvent>
+#include <QtGui/QDropEvent>
 #include <QtGui/QInputDevice>
 #include <QtGui/QKeyEvent>
 #include <QtGui/QInputMethodEvent>
@@ -19,6 +24,10 @@ zend_class_entry *phpqt_ce_QKeyEvent;
 zend_class_entry *phpqt_ce_QWheelEvent;
 zend_class_entry *phpqt_ce_QContextMenuEvent;
 zend_class_entry *phpqt_ce_QInputMethodEvent;
+zend_class_entry *phpqt_ce_QDropEvent;
+zend_class_entry *phpqt_ce_QDragMoveEvent;
+zend_class_entry *phpqt_ce_QDragEnterEvent;
+zend_class_entry *phpqt_ce_QDragLeaveEvent;
 zend_class_entry *phpqt_ce_QStyleHints;
 zend_class_entry *phpqt_ce_QContextMenuEvent_Reason;
 zend_class_entry *phpqt_ce_QInputDevice_DeviceType;
@@ -50,6 +59,14 @@ void phpqt_register_QInputEvents()
 	phpqt_value_setup(phpqt_ce_QContextMenuEvent);
 	phpqt_ce_QInputMethodEvent = register_class_QInputMethodEvent(phpqt_ce_QEvent);
 	phpqt_value_setup(phpqt_ce_QInputMethodEvent);
+	phpqt_ce_QDropEvent = register_class_QDropEvent(phpqt_ce_QEvent);
+	phpqt_value_setup(phpqt_ce_QDropEvent);
+	phpqt_ce_QDragMoveEvent = register_class_QDragMoveEvent(phpqt_ce_QDropEvent);
+	phpqt_value_setup(phpqt_ce_QDragMoveEvent);
+	phpqt_ce_QDragEnterEvent = register_class_QDragEnterEvent(phpqt_ce_QDragMoveEvent);
+	phpqt_value_setup(phpqt_ce_QDragEnterEvent);
+	phpqt_ce_QDragLeaveEvent = register_class_QDragLeaveEvent(phpqt_ce_QEvent);
+	phpqt_value_setup(phpqt_ce_QDragLeaveEvent);
 
 	phpqt_ce_QStyleHints = register_class_QStyleHints(phpqt_ce_QObject);
 	phpqt_object_setup(phpqt_ce_QStyleHints);
@@ -109,6 +126,14 @@ void phpqt_box_event(zval *rv, QEvent *event)
 		ce = phpqt_ce_QInputEvent;
 	} else if (dynamic_cast<QInputMethodEvent *>(event) != nullptr) {
 		ce = phpqt_ce_QInputMethodEvent;
+	} else if (dynamic_cast<QDragEnterEvent *>(event) != nullptr) {
+		ce = phpqt_ce_QDragEnterEvent;
+	} else if (dynamic_cast<QDragMoveEvent *>(event) != nullptr) {
+		ce = phpqt_ce_QDragMoveEvent;
+	} else if (dynamic_cast<QDropEvent *>(event) != nullptr) {
+		ce = phpqt_ce_QDropEvent;
+	} else if (dynamic_cast<QDragLeaveEvent *>(event) != nullptr) {
+		ce = phpqt_ce_QDragLeaveEvent;
 	}
 
 	object_init_ex(rv, ce);
@@ -753,4 +778,145 @@ ZEND_METHOD(QInputMethodEvent, preeditString)
 	PHPQT_VALUE_THIS(QInputMethodEvent, event);
 
 	phpqt_return_qstring(return_value, event->preeditString());
+}
+
+/* ---- QDropEvent, QDragMoveEvent, QDragEnterEvent, QDragLeaveEvent ------------ */
+
+/* An event PHP made: Qt's holds the data by its bare address, so this keeps the data's PHP object, which owns it. */
+template <typename Event>
+class PhpDragEvent : public Event {
+public:
+	template <typename... Args>
+	PhpDragEvent(zend_object *wrapper, Args &&...args) : Event(std::forward<Args>(args)...), data(wrapper)
+	{
+		GC_ADDREF(data);
+	}
+
+	~PhpDragEvent()
+	{
+		OBJ_RELEASE(data);
+	}
+
+private:
+	zend_object *data;
+};
+
+/* (pos, actions, data, buttons, modifiers[, type]): Point is the native constructor's class of position. */
+template <typename Event, typename Point>
+static void phpqt_construct_drag_event(INTERNAL_FUNCTION_PARAMETERS, zend_class_entry *point_ce, QEvent::Type type)
+{
+	constexpr bool typed = !std::is_same_v<Event, QDragEnterEvent>;
+	zend_object *pos_obj;
+	zend_long actions;
+	zend_object *data_obj;
+	zend_long buttons;
+	zend_long modifiers;
+	zend_object *type_case = nullptr;
+	bool failed;
+
+	ZEND_PARSE_PARAMETERS_START(5, typed ? 6 : 5)
+		Z_PARAM_OBJ_OF_CLASS(pos_obj, point_ce)
+		Z_PARAM_LONG(actions)
+		Z_PARAM_OBJ_OF_CLASS(data_obj, phpqt_ce_QMimeData)
+		Z_PARAM_LONG(buttons)
+		Z_PARAM_LONG(modifiers)
+		Z_PARAM_OPTIONAL
+		Z_PARAM_OBJ_OF_CLASS(type_case, phpqt_ce_QEvent_Type)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!phpqt_value_fresh(Z_OBJ_P(ZEND_THIS))) {
+		RETURN_THROWS();
+	}
+	/* 32-bit flag masks: signed or unsigned spellings of the same bits, nothing wider. */
+	if (!phpqt_long_fits(actions, INT32_MIN, UINT32_MAX, 2) || !phpqt_long_fits(buttons, INT32_MIN, UINT32_MAX, 4) || !phpqt_long_fits(modifiers, INT32_MIN, UINT32_MAX, 5)) {
+		RETURN_THROWS();
+	}
+	Point *pos = static_cast<Point *>(phpqt_value_arg(pos_obj, 1));
+	if (pos == nullptr) {
+		RETURN_THROWS();
+	}
+	QMimeData *data = static_cast<QMimeData *>(phpqt_arg(data_obj, 3, &failed));
+	if (failed) {
+		RETURN_THROWS();
+	}
+
+	auto drop_actions = Qt::DropActions(int(static_cast<uint32_t>(actions)));
+	auto mouse_buttons = Qt::MouseButtons(int(static_cast<uint32_t>(buttons)));
+	auto keyboard_modifiers = Qt::KeyboardModifiers(int(static_cast<uint32_t>(modifiers)));
+	QEvent *event;
+	if constexpr (typed) {
+		event = new PhpDragEvent<Event>(data_obj, *pos, drop_actions, data, mouse_buttons, keyboard_modifiers, static_cast<QEvent::Type>(phpqt_enum_value(type_case, type)));
+	} else {
+		event = new PhpDragEvent<Event>(data_obj, *pos, drop_actions, data, mouse_buttons, keyboard_modifiers);
+	}
+	phpqt_value_hold(Z_OBJ_P(ZEND_THIS), event, true, phpqt_destroy_event);
+}
+
+ZEND_METHOD(QDropEvent, __construct)
+{
+	phpqt_construct_drag_event<QDropEvent, QPointF>(INTERNAL_FUNCTION_PARAM_PASSTHRU, phpqt_ce_QPointF, QEvent::Drop);
+}
+
+ZEND_METHOD(QDragMoveEvent, __construct)
+{
+	phpqt_construct_drag_event<QDragMoveEvent, QPoint>(INTERNAL_FUNCTION_PARAM_PASSTHRU, phpqt_ce_QPoint, QEvent::DragMove);
+}
+
+ZEND_METHOD(QDragEnterEvent, __construct)
+{
+	phpqt_construct_drag_event<QDragEnterEvent, QPoint>(INTERNAL_FUNCTION_PARAM_PASSTHRU, phpqt_ce_QPoint, QEvent::DragEnter);
+}
+
+ZEND_METHOD(QDragLeaveEvent, __construct)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+
+	if (!phpqt_value_fresh(Z_OBJ_P(ZEND_THIS))) {
+		RETURN_THROWS();
+	}
+	phpqt_value_hold(Z_OBJ_P(ZEND_THIS), new QDragLeaveEvent(), true, phpqt_destroy_event);
+}
+
+ZEND_METHOD(QDropEvent, position)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_VALUE_THIS(QDropEvent, event);
+
+	phpqt_return_qpointf(return_value, event->position());
+}
+
+ZEND_METHOD(QDropEvent, possibleActions)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_VALUE_THIS(QDropEvent, event);
+
+	RETURN_LONG((zend_long) event->possibleActions().toInt());
+}
+
+ZEND_METHOD(QDropEvent, dropAction)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_VALUE_THIS(QDropEvent, event);
+
+	phpqt_return_enum(return_value, phpqt_ce_Qt_DropAction, (zend_long) event->dropAction());
+}
+
+ZEND_METHOD(QDropEvent, setDropAction)
+{
+	zend_object *action;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_OBJ_OF_CLASS(action, phpqt_ce_Qt_DropAction)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_VALUE_THIS(QDropEvent, event);
+
+	event->setDropAction(static_cast<Qt::DropAction>(phpqt_enum_value(action, Qt::IgnoreAction)));
+}
+
+ZEND_METHOD(QDropEvent, mimeData)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_VALUE_THIS(QDropEvent, event);
+
+	phpqt_box(return_value, const_cast<QMimeData *>(event->mimeData()));
 }

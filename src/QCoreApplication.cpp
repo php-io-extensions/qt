@@ -5,6 +5,7 @@
 #include <QtCore/QString>
 #include <QtGui/QGuiApplication>
 #include <QtGui/QClipboard>
+#include <QtGui/QScreen>
 #include <QtGui/QPalette>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QStyle>
@@ -367,6 +368,19 @@ ZEND_METHOD(QGuiApplication, clipboard)
 
 	/* Before a QGuiApplication, Qt warns and returns nullptr: boxed as null. */
 	phpqt_box(return_value, QGuiApplication::clipboard());
+}
+
+ZEND_METHOD(QGuiApplication, screens)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_REQUIRE_MAIN_THREAD();
+
+	array_init(return_value);
+	for (QScreen *screen : QGuiApplication::screens()) {
+		zval entry;
+		phpqt_box(&entry, screen);
+		add_next_index_zval(return_value, &entry);
+	}
 }
 
 ZEND_METHOD(QGuiApplication, palette)

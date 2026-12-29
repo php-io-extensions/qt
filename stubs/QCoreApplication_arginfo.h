@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: e259f5d9642ea99c8057078c65c5163dc5b4a7da */
+ * Stub hash: 924965937aaf36f09d486cf4380bd9dc94fc9072 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QCoreApplication___construct, 0, 0, 2)
 	ZEND_ARG_TYPE_INFO(1, argc, IS_LONG, 0)
@@ -63,6 +63,9 @@ ZEND_END_ARG_INFO()
 #define arginfo_class_QGuiApplication_platformName arginfo_class_QCoreApplication_applicationName
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QGuiApplication_clipboard, 0, 0, QClipboard, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QGuiApplication_screens, 0, 0, IS_ARRAY, 0)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QGuiApplication_palette, 0, 0, QPalette, 0)
@@ -130,6 +133,7 @@ ZEND_METHOD(QCoreApplication, testAttribute);
 ZEND_METHOD(QGuiApplication, __construct);
 ZEND_METHOD(QGuiApplication, platformName);
 ZEND_METHOD(QGuiApplication, clipboard);
+ZEND_METHOD(QGuiApplication, screens);
 ZEND_METHOD(QGuiApplication, palette);
 ZEND_METHOD(QGuiApplication, desktopFileName);
 ZEND_METHOD(QGuiApplication, setDesktopFileName);
@@ -169,6 +173,7 @@ static const zend_function_entry class_QGuiApplication_methods[] = {
 	ZEND_ME(QGuiApplication, __construct, arginfo_class_QGuiApplication___construct, ZEND_ACC_PUBLIC)
 	ZEND_ME(QGuiApplication, platformName, arginfo_class_QGuiApplication_platformName, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(QGuiApplication, clipboard, arginfo_class_QGuiApplication_clipboard, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(QGuiApplication, screens, arginfo_class_QGuiApplication_screens, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(QGuiApplication, palette, arginfo_class_QGuiApplication_palette, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(QGuiApplication, desktopFileName, arginfo_class_QGuiApplication_desktopFileName, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
 	ZEND_ME(QGuiApplication, setDesktopFileName, arginfo_class_QGuiApplication_setDesktopFileName, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)

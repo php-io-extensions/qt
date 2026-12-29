@@ -100,6 +100,11 @@ namespace {
         public function toString(int $options = QUrl::PRETTY_DECODED): string {}
 
         public function isValid(): bool {}
+
+        public function isLocalFile(): bool {}
+
+        /** The path; '' for a URL that is no local file. */
+        public function toLocalFile(): string {}
     }
 
     /**

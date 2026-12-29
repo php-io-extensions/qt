@@ -372,6 +372,27 @@ namespace {
     }
 
     /**
+     * A screen of the window system, from QGuiApplication::screens() or QWidget::screen(). Qt owns it,
+     * and deletes it when the screen is taken away.
+     *
+     * @not-serializable
+     */
+    class QScreen extends QObject
+    {
+        private function __construct() {}
+
+        public function name(): string {}
+
+        /** The screen's place and size in the window system's coordinates, in device-independent pixels. */
+        public function geometry(): QRect {}
+
+        public function devicePixelRatio(): float {}
+
+        /** The screen's refresh rate, in hertz. */
+        public function refreshRate(): float {}
+    }
+
+    /**
      * @not-serializable
      */
     class QMimeData extends QObject
@@ -382,6 +403,30 @@ namespace {
 
         /** @return string[] the MIME types the data holds */
         public function formats(): array {}
+
+        public function hasUrls(): bool {}
+
+        /** @return QUrl[] */
+        public function urls(): array {}
+
+        /** @param QUrl[] $urls an entry that is no QUrl is left out */
+        public function setUrls(array $urls): void {}
+    }
+
+    /**
+     * @not-serializable
+     */
+    class QFile extends QObject
+    {
+        public function __construct(string $name) {}
+
+        /** The file's path; after moveToTrash(), its path in the trash where the platform says it. */
+        public function fileName(): string {}
+
+        /** False when it could not be moved: errorString() says why. */
+        public function moveToTrash(): bool {}
+
+        public function errorString(): string {}
     }
 
     /**

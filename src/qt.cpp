@@ -77,6 +77,7 @@ static_assert(int(Qt::ColorScheme::Unknown) == 0 && int(Qt::ColorScheme::Light) 
 #include "checks/Qt_Key.inc"
 #include "checks/Qt_ScrollPhase.inc"
 #include "checks/Qt_MouseEventSource.inc"
+#include "checks/Qt_DropAction.inc"
 
 ZEND_DECLARE_MODULE_GLOBALS(qt)
 
@@ -127,12 +128,14 @@ zend_class_entry *phpqt_ce_QMessageBox_ButtonRole;
 zend_class_entry *phpqt_ce_QMessageBox_Icon;
 zend_class_entry *phpqt_ce_QDir_Filter;
 zend_class_entry *phpqt_ce_QMimeData;
+zend_class_entry *phpqt_ce_QFile;
 zend_class_entry *phpqt_ce_QFileDialog;
 zend_class_entry *phpqt_ce_QFileDialog_FileMode;
 zend_class_entry *phpqt_ce_QFileDialog_AcceptMode;
 zend_class_entry *phpqt_ce_QFileDialog_Option;
 zend_class_entry *phpqt_ce_QClipboard;
 zend_class_entry *phpqt_ce_QClipboard_Mode;
+zend_class_entry *phpqt_ce_QScreen;
 zend_class_entry *phpqt_ce_QKeySequence_StandardKey;
 zend_class_entry *phpqt_ce_QInputMethodEvent_AttributeType;
 zend_class_entry *phpqt_ce_QInputMethodEvent_Attribute;
@@ -204,6 +207,8 @@ zend_class_entry *phpqt_ce_QFrame;
 zend_class_entry *phpqt_ce_QScrollArea;
 zend_class_entry *phpqt_ce_QSplitter;
 zend_class_entry *phpqt_ce_QSplitterHandle;
+zend_class_entry *phpqt_ce_QTabBar;
+zend_class_entry *phpqt_ce_QTabBar_ButtonPosition;
 zend_class_entry *phpqt_ce_QTabWidget;
 zend_class_entry *phpqt_ce_QAbstractItemView;
 zend_class_entry *phpqt_ce_QTableWidget;
@@ -268,6 +273,7 @@ zend_class_entry *phpqt_ce_Qt_ItemDataRole;
 zend_class_entry *phpqt_ce_Qt_Key;
 zend_class_entry *phpqt_ce_Qt_ScrollPhase;
 zend_class_entry *phpqt_ce_Qt_MouseEventSource;
+zend_class_entry *phpqt_ce_Qt_DropAction;
 
 ZEND_FUNCTION(qVersion)
 {
@@ -310,6 +316,7 @@ void phpqt_register_enums()
 	phpqt_ce_Qt_Key = register_class_Qt_Key();
 	phpqt_ce_Qt_ScrollPhase = register_class_Qt_ScrollPhase();
 	phpqt_ce_Qt_MouseEventSource = register_class_Qt_MouseEventSource();
+	phpqt_ce_Qt_DropAction = register_class_Qt_DropAction();
 }
 
 static PHP_GINIT_FUNCTION(qt)

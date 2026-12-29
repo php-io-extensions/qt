@@ -11,6 +11,7 @@
 #include <QtWidgets/QProgressBar>
 #include <QtWidgets/QScrollArea>
 #include <QtWidgets/QSplitter>
+#include <QtWidgets/QTabBar>
 #include <QtWidgets/QTabWidget>
 #include <QtWidgets/QTableWidget>
 #include <QtWidgets/QTreeWidget>
@@ -39,6 +40,7 @@
 #include "checks/QCompleter_CompletionMode.inc"
 #include "checks/QToolButton_ToolButtonPopupMode.inc"
 #include "checks/QLineEdit_ActionPosition.inc"
+#include "checks/QTabBar_ButtonPosition.inc"
 
 static_assert(QPlainTextEdit::NoWrap == 0 && QPlainTextEdit::WidgetWidth == 1,
 	"QPlainTextEdit::LineWrapMode values differ from the stub's QPlainTextEdit\\LineWrapMode enum");
@@ -69,6 +71,7 @@ void phpqt_register_QControls()
 	phpqt_ce_QComboBox_SizeAdjustPolicy = register_class_QComboBox_SizeAdjustPolicy();
 	phpqt_ce_QCompleter_CompletionMode = register_class_QCompleter_CompletionMode();
 	phpqt_ce_QToolButton_ToolButtonPopupMode = register_class_QToolButton_ToolButtonPopupMode();
+	phpqt_ce_QTabBar_ButtonPosition = register_class_QTabBar_ButtonPosition();
 
 	phpqt_ce_QLabel = register_class_QLabel(phpqt_ce_QWidget);
 	phpqt_object_setup(phpqt_ce_QLabel);
@@ -169,6 +172,10 @@ void phpqt_register_QControls()
 	phpqt_ce_QSplitterHandle = register_class_QSplitterHandle(phpqt_ce_QWidget);
 	phpqt_object_setup(phpqt_ce_QSplitterHandle);
 	phpqt_map_class("QSplitterHandle", phpqt_ce_QSplitterHandle);
+
+	phpqt_ce_QTabBar = register_class_QTabBar(phpqt_ce_QWidget);
+	phpqt_object_setup(phpqt_ce_QTabBar);
+	phpqt_map_class("QTabBar", phpqt_ce_QTabBar);
 
 	phpqt_ce_QTabWidget = register_class_QTabWidget(phpqt_ce_QWidget);
 	phpqt_object_setup(phpqt_ce_QTabWidget);
@@ -2312,6 +2319,41 @@ ZEND_METHOD(QSplitterHandle, splitter)
 	phpqt_box(return_value, handle->splitter());
 }
 
+/* ---- QTabBar ----------------------------------------------------------- */
+
+ZEND_METHOD(QTabBar, __construct)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+}
+
+ZEND_METHOD(QTabBar, tabButton)
+{
+	zend_long index;
+	zend_object *position;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(index)
+		Z_PARAM_OBJ_OF_CLASS(position, phpqt_ce_QTabBar_ButtonPosition)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_THIS(QTabBar, bar);
+
+	phpqt_box(return_value, bar->tabButton(static_cast<int>(index), static_cast<QTabBar::ButtonPosition>(phpqt_enum_value(position, QTabBar::LeftSide))));
+}
+
+ZEND_METHOD(QTabBar, moveTab)
+{
+	zend_long from;
+	zend_long to;
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(from)
+		Z_PARAM_LONG(to)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_THIS(QTabBar, bar);
+
+	bar->moveTab(static_cast<int>(from), static_cast<int>(to));
+}
+
 /* ---- QTabWidget -------------------------------------------------------- */
 
 ZEND_METHOD(QTabWidget, __construct)
@@ -2395,6 +2437,18 @@ PHPQT_GETTER_INT(QTabWidget, count, count)
 PHPQT_GETTER_INT(QTabWidget, currentIndex, currentIndex)
 PHPQT_GETTER_BOOL(QTabWidget, documentMode, documentMode)
 PHPQT_SETTER_BOOL(QTabWidget, setDocumentMode, setDocumentMode)
+PHPQT_GETTER_BOOL(QTabWidget, tabsClosable, tabsClosable)
+PHPQT_SETTER_BOOL(QTabWidget, setTabsClosable, setTabsClosable)
+PHPQT_GETTER_BOOL(QTabWidget, isMovable, isMovable)
+PHPQT_SETTER_BOOL(QTabWidget, setMovable, setMovable)
+
+ZEND_METHOD(QTabWidget, tabBar)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QTabWidget, tabs);
+
+	phpqt_box(return_value, tabs->tabBar());
+}
 
 ZEND_METHOD(QTabWidget, setCurrentIndex)
 {

@@ -19,6 +19,8 @@
 #include <QtGui/QPixmap>
 #include <QtGui/QDesktopServices>
 #include <QtGui/QClipboard>
+#include <QtGui/QScreen>
+#include <QtCore/QFile>
 #include <QtCore/QMimeData>
 #include <QtCore/QUrl>
 #include <QtCore/QPointer>
@@ -230,9 +232,15 @@ void phpqt_register_QGui()
 	phpqt_ce_QClipboard = register_class_QClipboard(phpqt_ce_QObject);
 	phpqt_object_setup(phpqt_ce_QClipboard);
 	phpqt_map_class("QClipboard", phpqt_ce_QClipboard);
+	phpqt_ce_QScreen = register_class_QScreen(phpqt_ce_QObject);
+	phpqt_object_setup(phpqt_ce_QScreen);
+	phpqt_map_class("QScreen", phpqt_ce_QScreen);
 	phpqt_ce_QMimeData = register_class_QMimeData(phpqt_ce_QObject);
 	phpqt_object_setup(phpqt_ce_QMimeData);
 	phpqt_map_class("QMimeData", phpqt_ce_QMimeData);
+	phpqt_ce_QFile = register_class_QFile(phpqt_ce_QObject);
+	phpqt_object_setup(phpqt_ce_QFile);
+	phpqt_map_class("QFile", phpqt_ce_QFile);
 }
 
 /* ---- QClipboard -------------------------------------------------------- */
@@ -296,6 +304,45 @@ ZEND_METHOD(QClipboard, mimeData)
 	phpqt_box(return_value, const_cast<QMimeData *>(clipboard->mimeData(static_cast<QClipboard::Mode>(phpqt_enum_value(mode, QClipboard::Clipboard)))));
 }
 
+/* ---- QScreen ----------------------------------------------------------- */
+
+ZEND_METHOD(QScreen, __construct)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+}
+
+ZEND_METHOD(QScreen, name)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QScreen, screen);
+
+	phpqt_return_qstring(return_value, screen->name());
+}
+
+ZEND_METHOD(QScreen, geometry)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QScreen, screen);
+
+	phpqt_return_qrect(return_value, screen->geometry());
+}
+
+ZEND_METHOD(QScreen, devicePixelRatio)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QScreen, screen);
+
+	RETURN_DOUBLE(screen->devicePixelRatio());
+}
+
+ZEND_METHOD(QScreen, refreshRate)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QScreen, screen);
+
+	RETURN_DOUBLE(screen->refreshRate());
+}
+
 /* ---- QMimeData --------------------------------------------------------- */
 
 ZEND_METHOD(QMimeData, __construct)
@@ -324,6 +371,90 @@ ZEND_METHOD(QMimeData, formats)
 		phpqt_return_qstring(&entry, format);
 		add_next_index_zval(return_value, &entry);
 	}
+}
+
+ZEND_METHOD(QMimeData, hasUrls)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QMimeData, data);
+
+	RETURN_BOOL(data->hasUrls());
+}
+
+ZEND_METHOD(QMimeData, urls)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QMimeData, data);
+
+	array_init(return_value);
+	for (const QUrl &url : data->urls()) {
+		zval entry;
+		phpqt_return_url(&entry, url);
+		add_next_index_zval(return_value, &entry);
+	}
+}
+
+ZEND_METHOD(QMimeData, setUrls)
+{
+	HashTable *urls;
+	zval *entry;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_ARRAY_HT(urls)
+	ZEND_PARSE_PARAMETERS_END();
+	PHPQT_THIS(QMimeData, data);
+
+	QList<QUrl> list;
+	ZEND_HASH_FOREACH_VAL(urls, entry) {
+		ZVAL_DEREF(entry);
+		if (Z_TYPE_P(entry) != IS_OBJECT || Z_OBJCE_P(entry) != phpqt_ce_QUrl) {
+			continue;
+		}
+		QUrl *url = static_cast<QUrl *>(phpqt_value_arg(Z_OBJ_P(entry), 1));
+		if (url == nullptr) {
+			RETURN_THROWS();
+		}
+		list.append(*url);
+	} ZEND_HASH_FOREACH_END();
+
+	data->setUrls(list);
+}
+
+/* ---- QFile --------------------------------------------------------------- */
+
+ZEND_METHOD(QFile, __construct)
+{
+	zend_string *name;
+
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_STR(name)
+	ZEND_PARSE_PARAMETERS_END();
+
+	phpqt_adopt(Z_OBJ_P(ZEND_THIS), new QFile(phpqt_qstring(name)));
+}
+
+ZEND_METHOD(QFile, fileName)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QFile, file);
+
+	phpqt_return_qstring(return_value, file->fileName());
+}
+
+ZEND_METHOD(QFile, moveToTrash)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QFile, file);
+
+	RETURN_BOOL(file->moveToTrash());
+}
+
+ZEND_METHOD(QFile, errorString)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QFile, file);
+
+	phpqt_return_qstring(return_value, file->errorString());
 }
 
 void phpqt_value_hold(zend_object *wrapper, void *ptr, bool owned, void (*destroy)(void *), void (*forget)(void *))

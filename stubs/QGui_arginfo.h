@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 8c69f8253a873e67e4841e1b4403a8eb0561213d */
+ * Stub hash: f1611fa52e529c80b2e1b625a6a2fdc3348a28bc */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QInputMethodEvent_Attribute___construct, 0, 0, 4)
 	ZEND_ARG_OBJ_INFO(0, type, QInputMethodEvent\\AttributeType, 0)
@@ -28,6 +28,19 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QClipboard_mimeData, 0, 0, 
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, mode, QClipboard\\Mode, 0, "QClipboard\\Mode::CLIPBOARD")
 ZEND_END_ARG_INFO()
 
+#define arginfo_class_QScreen___construct arginfo_class_QClipboard___construct
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QScreen_name, 0, 0, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QScreen_geometry, 0, 0, QRect, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QScreen_devicePixelRatio, 0, 0, IS_DOUBLE, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_QScreen_refreshRate arginfo_class_QScreen_devicePixelRatio
+
 #define arginfo_class_QMimeData___construct arginfo_class_QClipboard___construct
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QMimeData_hasText, 0, 0, _IS_BOOL, 0)
@@ -35,6 +48,24 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QMimeData_formats, 0, 0, IS_ARRAY, 0)
 ZEND_END_ARG_INFO()
+
+#define arginfo_class_QMimeData_hasUrls arginfo_class_QMimeData_hasText
+
+#define arginfo_class_QMimeData_urls arginfo_class_QMimeData_formats
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QMimeData_setUrls, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, urls, IS_ARRAY, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QFile___construct, 0, 0, 1)
+	ZEND_ARG_TYPE_INFO(0, name, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_QFile_fileName arginfo_class_QScreen_name
+
+#define arginfo_class_QFile_moveToTrash arginfo_class_QMimeData_hasText
+
+#define arginfo_class_QFile_errorString arginfo_class_QScreen_name
 
 #define arginfo_class_QDesktopServices___construct arginfo_class_QClipboard___construct
 
@@ -55,15 +86,13 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QFont___construct, 0, 0, 1)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, italic, _IS_BOOL, 0, "false")
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QFont_family, 0, 0, IS_STRING, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_class_QFont_family arginfo_class_QScreen_name
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QFont_setFamily, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, family, IS_STRING, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QFont_pointSizeF, 0, 0, IS_DOUBLE, 0)
-ZEND_END_ARG_INFO()
+#define arginfo_class_QFont_pointSizeF arginfo_class_QScreen_devicePixelRatio
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QFont_setPointSizeF, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, pointSize, IS_DOUBLE, 0)
@@ -80,13 +109,13 @@ ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QFontMetricsF___construct, 0, 0, 1)
 	ZEND_ARG_OBJ_INFO(0, font, QFont, 0)
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_QFontMetricsF_ascent arginfo_class_QFont_pointSizeF
+#define arginfo_class_QFontMetricsF_ascent arginfo_class_QScreen_devicePixelRatio
 
-#define arginfo_class_QFontMetricsF_descent arginfo_class_QFont_pointSizeF
+#define arginfo_class_QFontMetricsF_descent arginfo_class_QScreen_devicePixelRatio
 
-#define arginfo_class_QFontMetricsF_lineSpacing arginfo_class_QFont_pointSizeF
+#define arginfo_class_QFontMetricsF_lineSpacing arginfo_class_QScreen_devicePixelRatio
 
-#define arginfo_class_QFontMetricsF_averageCharWidth arginfo_class_QFont_pointSizeF
+#define arginfo_class_QFontMetricsF_averageCharWidth arginfo_class_QScreen_devicePixelRatio
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QFontMetricsF_horizontalAdvance, 0, 1, IS_DOUBLE, 0)
 	ZEND_ARG_TYPE_INFO(0, text, IS_STRING, 0)
@@ -135,7 +164,7 @@ ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QPixmap_copy, 0, 0, QPixmap
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, rect, QRect, 1, "null")
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_QPixmap_devicePixelRatio arginfo_class_QFont_pointSizeF
+#define arginfo_class_QPixmap_devicePixelRatio arginfo_class_QScreen_devicePixelRatio
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QPixmap_setDevicePixelRatio, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, scaleFactor, IS_DOUBLE, 0)
@@ -232,14 +261,14 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_class_QImageReader_read arginfo_class_QPixmap_toImage
 
-#define arginfo_class_QImageReader_errorString arginfo_class_QFont_family
+#define arginfo_class_QImageReader_errorString arginfo_class_QScreen_name
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QTableWidgetItem___construct, 0, 0, 0)
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, text, IS_STRING, 0, "\"\"")
 	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, type, IS_LONG, 0, "QTableWidgetItem::TYPE")
 ZEND_END_ARG_INFO()
 
-#define arginfo_class_QTableWidgetItem_text arginfo_class_QFont_family
+#define arginfo_class_QTableWidgetItem_text arginfo_class_QScreen_name
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QTableWidgetItem_setText, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, text, IS_STRING, 0)
@@ -314,9 +343,21 @@ ZEND_METHOD(QClipboard, setText);
 ZEND_METHOD(QClipboard, text);
 ZEND_METHOD(QClipboard, clear);
 ZEND_METHOD(QClipboard, mimeData);
+ZEND_METHOD(QScreen, __construct);
+ZEND_METHOD(QScreen, name);
+ZEND_METHOD(QScreen, geometry);
+ZEND_METHOD(QScreen, devicePixelRatio);
+ZEND_METHOD(QScreen, refreshRate);
 ZEND_METHOD(QMimeData, __construct);
 ZEND_METHOD(QMimeData, hasText);
 ZEND_METHOD(QMimeData, formats);
+ZEND_METHOD(QMimeData, hasUrls);
+ZEND_METHOD(QMimeData, urls);
+ZEND_METHOD(QMimeData, setUrls);
+ZEND_METHOD(QFile, __construct);
+ZEND_METHOD(QFile, fileName);
+ZEND_METHOD(QFile, moveToTrash);
+ZEND_METHOD(QFile, errorString);
 ZEND_METHOD(QDesktopServices, __construct);
 ZEND_METHOD(QDesktopServices, openUrl);
 ZEND_METHOD(QFontDatabase, __construct);
@@ -410,10 +451,30 @@ static const zend_function_entry class_QClipboard_methods[] = {
 	ZEND_FE_END
 };
 
+static const zend_function_entry class_QScreen_methods[] = {
+	ZEND_ME(QScreen, __construct, arginfo_class_QScreen___construct, ZEND_ACC_PRIVATE)
+	ZEND_ME(QScreen, name, arginfo_class_QScreen_name, ZEND_ACC_PUBLIC)
+	ZEND_ME(QScreen, geometry, arginfo_class_QScreen_geometry, ZEND_ACC_PUBLIC)
+	ZEND_ME(QScreen, devicePixelRatio, arginfo_class_QScreen_devicePixelRatio, ZEND_ACC_PUBLIC)
+	ZEND_ME(QScreen, refreshRate, arginfo_class_QScreen_refreshRate, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
 static const zend_function_entry class_QMimeData_methods[] = {
 	ZEND_ME(QMimeData, __construct, arginfo_class_QMimeData___construct, ZEND_ACC_PUBLIC)
 	ZEND_ME(QMimeData, hasText, arginfo_class_QMimeData_hasText, ZEND_ACC_PUBLIC)
 	ZEND_ME(QMimeData, formats, arginfo_class_QMimeData_formats, ZEND_ACC_PUBLIC)
+	ZEND_ME(QMimeData, hasUrls, arginfo_class_QMimeData_hasUrls, ZEND_ACC_PUBLIC)
+	ZEND_ME(QMimeData, urls, arginfo_class_QMimeData_urls, ZEND_ACC_PUBLIC)
+	ZEND_ME(QMimeData, setUrls, arginfo_class_QMimeData_setUrls, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_QFile_methods[] = {
+	ZEND_ME(QFile, __construct, arginfo_class_QFile___construct, ZEND_ACC_PUBLIC)
+	ZEND_ME(QFile, fileName, arginfo_class_QFile_fileName, ZEND_ACC_PUBLIC)
+	ZEND_ME(QFile, moveToTrash, arginfo_class_QFile_moveToTrash, ZEND_ACC_PUBLIC)
+	ZEND_ME(QFile, errorString, arginfo_class_QFile_errorString, ZEND_ACC_PUBLIC)
 	ZEND_FE_END
 };
 
@@ -1700,11 +1761,31 @@ static zend_class_entry *register_class_QClipboard(zend_class_entry *class_entry
 	return class_entry;
 }
 
+static zend_class_entry *register_class_QScreen(zend_class_entry *class_entry_QObject)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "QScreen", class_QScreen_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_QObject, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
 static zend_class_entry *register_class_QMimeData(zend_class_entry *class_entry_QObject)
 {
 	zend_class_entry ce, *class_entry;
 
 	INIT_CLASS_ENTRY(ce, "QMimeData", class_QMimeData_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_QObject, ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_QFile(zend_class_entry *class_entry_QObject)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_CLASS_ENTRY(ce, "QFile", class_QFile_methods);
 	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_QObject, ZEND_ACC_NOT_SERIALIZABLE);
 
 	return class_entry;

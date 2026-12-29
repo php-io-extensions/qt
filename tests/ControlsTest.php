@@ -751,6 +751,32 @@ it('holds tabs with text and switches pages', function (): void {
     expect($tabs->count())->toBe(1)->and($changed)->toBe([1, 0])->and($two->isWindow())->toBeFalse();
 });
 
+it('gives its tabs a close button each, and lets them change places', function (): void {
+    $tabs = new QTabWidget();
+    $pages = [new QWidget(), new QWidget()];
+    $tabs->addTab($pages[0], 'One');
+    $tabs->addTab($pages[1], 'Two');
+    $button = fn (int $index): ?QWidget => $tabs->tabBar()->tabButton($index, QTabBar\ButtonPosition::LEFT_SIDE) ?? $tabs->tabBar()->tabButton($index, QTabBar\ButtonPosition::RIGHT_SIDE);
+    expect($tabs->tabsClosable())->toBeFalse()->and($tabs->isMovable())->toBeFalse()
+        ->and($tabs->tabBar())->toBeInstanceOf(QTabBar::class)->toBe($tabs->tabBar())
+        ->and($button(0))->toBeNull();
+
+    [$closed, $moved] = [[], []];
+    QObject::connect($tabs, 'tabCloseRequested(int)', function (int $index) use (&$closed): void { $closed[] = $index; });
+    QObject::connect($tabs->tabBar(), 'tabMoved(int,int)', function (int $from, int $to) use (&$moved): void { $moved[] = [$from, $to]; });
+    $tabs->setTabsClosable(true);
+    $tabs->setMovable(true);
+    expect($tabs->tabsClosable())->toBeTrue()->and($tabs->isMovable())->toBeTrue()
+        ->and($button(1))->toBeInstanceOf(QAbstractButton::class)->and($button(7))->toBeNull();
+    $button(1)->click();
+    expect($closed)->toBe([1])->and($tabs->count())->toBe(2);
+
+    $tabs->tabBar()->moveTab(0, 1);
+    expect($moved)->toBe([[0, 1]])->and($tabs->widget(1))->toBe($pages[0]);
+    $tabs->tabBar()->moveTab(0, 9);
+    expect($moved)->toBe([[0, 1]]);
+});
+
 it('carries Qt\'s tree item types and holds text, colour and data per column', function (): void {
     $item = new QTreeWidgetItem();
     $item->setText(1, 'x');

@@ -443,3 +443,32 @@ it('sets and reads a tool tip', function (): void {
     $widget->setToolTip('');
     expect($widget->toolTip())->toBe('');
 });
+
+it('shows a widget full screen and normal again, and says which it is', function (): void {
+    $widget = new QWidget();
+    $widget->show();
+
+    expect($widget->isFullScreen())->toBeFalse();
+
+    $widget->showFullScreen();
+    expect($widget->isFullScreen())->toBeTrue()
+        ->and($widget->isVisible())->toBeTrue();
+
+    $widget->showNormal();
+    expect($widget->isFullScreen())->toBeFalse()
+        ->and($widget->isVisible())->toBeTrue();
+
+    $widget->close();
+});
+
+it('gives the screen a shown widget is on, one of the application\'s screens', function (): void {
+    $widget = new QWidget();
+    $widget->show();
+    $screen = $widget->screen();
+
+    expect($screen)->toBeInstanceOf(QScreen::class)
+        ->and(in_array($screen, QGuiApplication::screens(), true))->toBeTrue()
+        ->and($widget->screen())->toBe($screen);
+
+    $widget->close();
+});

@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 253fed24b668ee854371c60913435e042af66cc1 */
+ * Stub hash: 5999a31221b635e694fd4eebb7a2d67f74cad3e9 */
 
 ZEND_BEGIN_ARG_INFO_EX(arginfo_class_QWidget___construct, 0, 0, 0)
 	ZEND_ARG_OBJ_INFO_WITH_DEFAULT_VALUE(0, parent, QWidget, 1, "null")
@@ -24,6 +24,15 @@ ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QWidget_setVisible, 0, 1, IS_VOID, 0)
 	ZEND_ARG_TYPE_INFO(0, visible, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_QWidget_showFullScreen arginfo_class_QWidget_show
+
+#define arginfo_class_QWidget_showNormal arginfo_class_QWidget_show
+
+#define arginfo_class_QWidget_isFullScreen arginfo_class_QWidget_close
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_QWidget_screen, 0, 0, QScreen, 1)
 ZEND_END_ARG_INFO()
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_QWidget_repaint, 0, 1, IS_VOID, 0)
@@ -268,6 +277,10 @@ ZEND_METHOD(QWidget, hide);
 ZEND_METHOD(QWidget, close);
 ZEND_METHOD(QWidget, isVisible);
 ZEND_METHOD(QWidget, setVisible);
+ZEND_METHOD(QWidget, showFullScreen);
+ZEND_METHOD(QWidget, showNormal);
+ZEND_METHOD(QWidget, isFullScreen);
+ZEND_METHOD(QWidget, screen);
 ZEND_METHOD(QWidget, repaint);
 ZEND_METHOD(QWidget, setGraphicsEffect);
 ZEND_METHOD(QWidget, graphicsEffect);
@@ -351,6 +364,10 @@ static const zend_function_entry class_QWidget_methods[] = {
 	ZEND_ME(QWidget, close, arginfo_class_QWidget_close, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, isVisible, arginfo_class_QWidget_isVisible, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, setVisible, arginfo_class_QWidget_setVisible, ZEND_ACC_PUBLIC)
+	ZEND_ME(QWidget, showFullScreen, arginfo_class_QWidget_showFullScreen, ZEND_ACC_PUBLIC)
+	ZEND_ME(QWidget, showNormal, arginfo_class_QWidget_showNormal, ZEND_ACC_PUBLIC)
+	ZEND_ME(QWidget, isFullScreen, arginfo_class_QWidget_isFullScreen, ZEND_ACC_PUBLIC)
+	ZEND_ME(QWidget, screen, arginfo_class_QWidget_screen, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, repaint, arginfo_class_QWidget_repaint, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, setGraphicsEffect, arginfo_class_QWidget_setGraphicsEffect, ZEND_ACC_PUBLIC)
 	ZEND_ME(QWidget, graphicsEffect, arginfo_class_QWidget_graphicsEffect, ZEND_ACC_PUBLIC)

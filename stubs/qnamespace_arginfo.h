@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 551b5f926f5de8cb3b0591416433530ada424ceb */
+ * Stub hash: 9f02def18502017267e5dbb245af596325cc6d60 */
 
 static zend_class_entry *register_class_Qt_DateFormat(void)
 {
@@ -3394,6 +3394,37 @@ static zend_class_entry *register_class_Qt_MouseEventSource(void)
 	zval enum_case_MOUSE_EVENT_SYNTHESIZED_BY_APPLICATION_value;
 	ZVAL_LONG(&enum_case_MOUSE_EVENT_SYNTHESIZED_BY_APPLICATION_value, 3);
 	zend_enum_add_case_cstr(class_entry, "MOUSE_EVENT_SYNTHESIZED_BY_APPLICATION", &enum_case_MOUSE_EVENT_SYNTHESIZED_BY_APPLICATION_value);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Qt_DropAction(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("Qt\\DropAction", IS_LONG, NULL);
+
+	zval enum_case_COPY_ACTION_value;
+	ZVAL_LONG(&enum_case_COPY_ACTION_value, 1);
+	zend_enum_add_case_cstr(class_entry, "COPY_ACTION", &enum_case_COPY_ACTION_value);
+
+	zval enum_case_MOVE_ACTION_value;
+	ZVAL_LONG(&enum_case_MOVE_ACTION_value, 2);
+	zend_enum_add_case_cstr(class_entry, "MOVE_ACTION", &enum_case_MOVE_ACTION_value);
+
+	zval enum_case_LINK_ACTION_value;
+	ZVAL_LONG(&enum_case_LINK_ACTION_value, 4);
+	zend_enum_add_case_cstr(class_entry, "LINK_ACTION", &enum_case_LINK_ACTION_value);
+
+	zval enum_case_ACTION_MASK_value;
+	ZVAL_LONG(&enum_case_ACTION_MASK_value, 255);
+	zend_enum_add_case_cstr(class_entry, "ACTION_MASK", &enum_case_ACTION_MASK_value);
+
+	zval enum_case_TARGET_MOVE_ACTION_value;
+	ZVAL_LONG(&enum_case_TARGET_MOVE_ACTION_value, 32770);
+	zend_enum_add_case_cstr(class_entry, "TARGET_MOVE_ACTION", &enum_case_TARGET_MOVE_ACTION_value);
+
+	zval enum_case_IGNORE_ACTION_value;
+	ZVAL_LONG(&enum_case_IGNORE_ACTION_value, 0);
+	zend_enum_add_case_cstr(class_entry, "IGNORE_ACTION", &enum_case_IGNORE_ACTION_value);
 
 	return class_entry;
 }

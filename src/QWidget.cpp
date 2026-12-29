@@ -8,6 +8,7 @@
 #include <QtGui/QFont>
 #include <QtGui/QCursor>
 #include <QtGui/QWindow>
+#include <QtGui/QScreen>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QLayout>
 #include <QtWidgets/QSizePolicy>
@@ -154,6 +155,38 @@ ZEND_METHOD(QWidget, setVisible)
 	PHPQT_THIS(QWidget, widget);
 
 	widget->setVisible(visible);
+}
+
+ZEND_METHOD(QWidget, showFullScreen)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QWidget, widget);
+
+	widget->showFullScreen();
+}
+
+ZEND_METHOD(QWidget, showNormal)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QWidget, widget);
+
+	widget->showNormal();
+}
+
+ZEND_METHOD(QWidget, isFullScreen)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QWidget, widget);
+
+	RETURN_BOOL(widget->isFullScreen());
+}
+
+ZEND_METHOD(QWidget, screen)
+{
+	ZEND_PARSE_PARAMETERS_NONE();
+	PHPQT_THIS(QWidget, widget);
+
+	phpqt_box(return_value, widget->screen());
 }
 
 ZEND_METHOD(QWidget, repaint)

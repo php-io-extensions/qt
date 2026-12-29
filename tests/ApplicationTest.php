@@ -66,6 +66,32 @@ it('lists the formats the clipboard holds', function (): void {
         ->and((new QMimeData())->formats())->toBe([]);
 });
 
+it('boxes each of the application\'s screens as one QScreen, the same object however often they are listed', function (): void {
+    $screens = QGuiApplication::screens();
+
+    foreach ($screens as $screen) {
+        expect($screen)->toBeInstanceOf(QScreen::class)
+            ->and($screen)->toBeInstanceOf(QObject::class);
+
+        // Each getter is one Qt call; what a screen answers is the machine's, and nothing is expected of it.
+        $screen->name();
+        $screen->geometry();
+        $screen->devicePixelRatio();
+        $screen->refreshRate();
+    }
+
+    expect(QGuiApplication::screens())->toBe($screens);
+});
+
+it('lists no screens before an application', function (): void {
+    $child = qtChild('return QGuiApplication::screens();', app: false);
+
+    expect($child['threw'])->toBeNull()
+        ->and($child['survived'])->toBeTrue()
+        ->and($child['result'])->toBe([])
+        ->and($child['signal'])->toBeNull();
+});
+
 it('gives no clipboard before an application', function (): void {
     $child = qtChild('return QGuiApplication::clipboard();', app: false);
 
